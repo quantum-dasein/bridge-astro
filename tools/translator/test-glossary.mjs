@@ -57,6 +57,8 @@ const cases = [
   ['nizolar kengashiga murojaat', ['совет по спорам'], 'uz'],
   ['Variation va Claim inglizcha qoladi', ['изменение', 'претензия'], 'uz'],
   ['bugun havo yaxshi', [], 'uz'],
+  ['muhandis 3.7 band bo‘yicha qaror qabul qiladi', ['Инженер', 'пункт'], 'uz'],
+  ['qabul qilish dalolatnomasi berildi', ['акт приёмки'], 'uz'],
 ];
 
 let ok = 0;

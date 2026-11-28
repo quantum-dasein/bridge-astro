@@ -59,7 +59,9 @@ import { LANGS, isLang, systemPrompt, termLine } from '../../src/data/tarjimaLan
 // Opus 5.5 не выключаются вовсе, остаётся низкий effort.
 const VARIANTS = {
   'claude-sonnet-5-5': { model: 'claude-sonnet-5-5', effort: 'low', thinking: { type: 'between_tools' }, price: [2, 10, 0.05] },
-  'claude-opus-5-5': { model: 'claude-opus-5-5', effort: 'low', price: [4, 20, 0.05] },
+  // fallbacks — при отказе модели Anthropic сам переспрашивает другую
+  // (только на прямом ключе: шлюз беты не пропускает).
+  'claude-opus-5-5': { model: 'claude-opus-5-5', effort: 'low', fallbacks: true, price: [4, 20, 0.05] },
   // Тот же Opus 5.5, генерирует до 2.5 раза быстрее — за двойную цену.
   'claude-opus-5-5-fast': { model: 'claude-opus-5-5', effort: 'low', speed: 'fast', price: [8, 40, 0.05] },
   'claude-haiku-5-5': { model: 'claude-haiku-5-5', effort: 'low', thinking: { type: 'disabled' }, price: [0.1, 0.5, 0.1] },
@@ -71,9 +73,17 @@ const VARIANTS = {
   // наша постоянная часть короче — поэтому она читает её всякий раз целиком.
   'claude-haiku-4-5': { model: 'claude-haiku-4-5', price: [1, 5, 0.1] },
 };
-// По умолчанию Sonnet 5.5 — см. замер в tools/translator/README.md.
-// Вернуть прежнюю модель — TARJIMA_MODEL=claude-sonnet-5 в Vercel.
-const DEFAULT_VARIANT = VARIANTS[process.env.TARJIMA_MODEL] ? process.env.TARJIMA_MODEL : 'claude-sonnet-5-5';
+// Модель по умолчанию — по замеру 28.11.2026 (tools/translator/bench.mjs, все
+// шесть пар, ~130 кусков на модель): по смыслу Opus 5.5, Sonnet 5.5 и Haiku
+// 5.5 близки, через шлюз Opus 5.5 самый быстрый и ровный (медиана 3.0–3.6 с,
+// 95% — 5–7 с), но вдвое дороже Sonnet. Поэтому: пока платит кредит шлюза
+// (задан TARJIMA_API_KEY) — Opus 5.5; на одном прямом ключе — Sonnet 5.5.
+// Задать явно — TARJIMA_MODEL в Vercel.
+const DEFAULT_VARIANT = VARIANTS[process.env.TARJIMA_MODEL]
+  ? process.env.TARJIMA_MODEL
+  : process.env.TARJIMA_API_KEY
+    ? 'claude-opus-5-5'
+    : 'claude-sonnet-5-5';
 
 const DAILY_LIMIT = Number(process.env.TARJIMA_DAILY_LIMIT) || 5000;
 const TTL = 21600; // 6 часов: занятие кончилось — след сам убрался
@@ -288,6 +298,15 @@ function clientFor(p, last) {
   return clients.get(k);
 }
 
+// Модель изредка повторяет в ответе служебный блок из сообщения (замер
+// 28.11.2026: «<термины> Variation — Variation </термины>» после перевода).
+// Слушатели не должны увидеть его в субтитрах.
+const stripService = (t) =>
+  t
+    .replace(/<(термины|начало)>[\s\S]*?(<\/\1>|$)/g, '')
+    .replace(/<\/?(термины|начало)>/g, '')
+    .trim();
+
 // Шлюз иногда заставляет модель «вызвать» веб-поиск, которого нет, и весь
 // ответ — эта заглушка. Слушателям её показывать нельзя.
 const isToolStub = (t) =>
@@ -329,6 +348,52 @@ async function callModel(client, p, v, messages, system, fast) {
   return betas.length ? client.beta.messages.create({ ...params, betas }) : client.messages.create(params);
 }
 
+/** Один перевод у одного переводчика. Ошибка с final — другой не поможет. */
+async function attempt(p, last, v, variantName, messages, system) {
+  const client = clientFor(p, last);
+  let res;
+  let fastUsed = !!v.fast;
+  try {
+    res = await callModel(client, p, v, messages, system, fastUsed);
+  } catch (e) {
+    // У быстрого режима свой лимит запросов: упёрлись — переводим обычным.
+    if (!(fastUsed && e instanceof Anthropic.RateLimitError)) throw e;
+    fastUsed = false;
+    res = await callModel(client, p, v, messages, system, false);
+  }
+  // Отказ модели — это про текст, а не про того, кто переводит:
+  // у другого будет тот же отказ.
+  if (res.stop_reason === 'refusal') throw Object.assign(new Error('модель отказалась переводить этот кусок'), { final: true });
+  const out = stripService(
+    res.content
+      .filter((b) => b.type === 'text')
+      .map((b) => b.text)
+      .join(''),
+  );
+  if (!out) throw new Error('модель вернула пустой перевод');
+  if (isToolStub(out)) throw new Error('шлюз вернул заглушку вместо перевода');
+
+  // Кэш: запись дороже обычного входа в 1.25 раза, чтение — дешевле в
+  // 10–20 раз, в зависимости от модели.
+  const u = res.usage ?? {};
+  const tokens = {
+    in: u.input_tokens ?? 0,
+    out: u.output_tokens ?? 0,
+    cacheWrite: u.cache_creation_input_tokens ?? 0,
+    cacheRead: u.cache_read_input_tokens ?? 0,
+  };
+  const [pin, pout, read] = fastUsed ? v.price : VARIANTS[v.fast ? 'claude-opus-5' : variantName].price;
+  const cost = ((tokens.in + tokens.cacheWrite * 1.25 + tokens.cacheRead * read) * pin + tokens.out * pout) / 1e6;
+  return { out, cost, tokens, fast: fastUsed, provider: p.name };
+}
+
+/**
+ * Перевод с подстраховкой. Сначала первый переводчик (шлюз); отказал —
+ * сразу следующий. Молчит дольше TARJIMA_HEDGE_MS (замер 28.11.2026: у
+ * шлюза бывают ответы через 15–25 с) — следующий запускается параллельно,
+ * и берётся тот перевод, что пришёл раньше. Субтитр, опоздавший на 20
+ * секунд, хуже лишнего запроса.
+ */
 async function translate(text, src, tgt, context, pending, variantName) {
   const list = providers();
   if (!list.length) throw new Error('ANTHROPIC_API_KEY не задан на сервере');
@@ -339,53 +404,44 @@ async function translate(text, src, tgt, context, pending, variantName) {
   const now = Date.now();
   const live = list.filter((p) => !(downUntil.get(p.name) > now));
   const order = live.length ? live : list;
+  const hedgeMs = Number(process.env.TARJIMA_HEDGE_MS) || 5000;
 
-  let lastErr;
-  for (let i = 0; i < order.length; i++) {
-    const p = order[i];
-    const client = clientFor(p, i === order.length - 1);
-    let res;
-    let fastUsed = !!v.fast;
-    try {
-      try {
-        res = await callModel(client, p, v, messages, system, fastUsed);
-      } catch (e) {
-        // У быстрого режима свой лимит запросов: упёрлись — переводим обычным.
-        if (!(fastUsed && e instanceof Anthropic.RateLimitError)) throw e;
-        fastUsed = false;
-        res = await callModel(client, p, v, messages, system, false);
-      }
-      // Отказ модели — это про текст, а не про того, кто переводит:
-      // у другого будет тот же отказ.
-      if (res.stop_reason === 'refusal') throw Object.assign(new Error('модель отказалась переводить этот кусок'), { final: true });
-      const out = res.content
-        .filter((b) => b.type === 'text')
-        .map((b) => b.text)
-        .join('')
-        .trim();
-      if (!out) throw new Error('модель вернула пустой перевод');
-      if (isToolStub(out)) throw new Error('шлюз вернул заглушку вместо перевода');
-
-      downUntil.delete(p.name);
-      // Кэш: запись дороже обычного входа в 1.25 раза, чтение — дешевле в
-      // 10–20 раз, в зависимости от модели.
-      const u = res.usage ?? {};
-      const tokens = {
-        in: u.input_tokens ?? 0,
-        out: u.output_tokens ?? 0,
-        cacheWrite: u.cache_creation_input_tokens ?? 0,
-        cacheRead: u.cache_read_input_tokens ?? 0,
-      };
-      const [pin, pout, read] = fastUsed ? v.price : VARIANTS[v.fast ? 'claude-opus-5' : variantName].price;
-      const cost = ((tokens.in + tokens.cacheWrite * 1.25 + tokens.cacheRead * read) * pin + tokens.out * pout) / 1e6;
-      return { out, cost, tokens, fast: fastUsed, provider: p.name };
-    } catch (e) {
-      lastErr = e;
-      if (e.final) break;
-      if (i < order.length - 1) downUntil.set(p.name, Date.now() + DOWN_MS);
-    }
-  }
-  throw lastErr;
+  return new Promise((resolve, reject) => {
+    let done = false;
+    let launched = 0;
+    let failed = 0;
+    let timer = null;
+    const finish = (fn, x) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      fn(x);
+    };
+    const launch = () => {
+      if (done || launched >= order.length) return;
+      const i = launched++;
+      const p = order[i];
+      if (launched < order.length) timer = setTimeout(launch, hedgeMs);
+      attempt(p, i === order.length - 1, v, variantName, messages, system).then(
+        (r) => {
+          downUntil.delete(p.name);
+          finish(resolve, r);
+        },
+        (e) => {
+          failed++;
+          if (e.final) return finish(reject, e);
+          // Упавшего полминуты не трогаем, если есть кем заменить.
+          if (order.length > 1) downUntil.set(p.name, Date.now() + DOWN_MS);
+          if (failed === order.length) return finish(reject, e);
+          if (launched === i + 1) {
+            clearTimeout(timer);
+            launch();
+          }
+        },
+      );
+    };
+    launch();
+  });
 }
 
 function describe(e) {
@@ -395,6 +451,13 @@ function describe(e) {
   }
   return String(e?.message ?? e).slice(0, 300);
 }
+
+// Модель пишет o‘/g‘ то типографским знаком, то прямым апострофом
+// («bo'yicha» и «bo‘yicha» в одном абзаце). Приводим к официальному виду:
+// o‘, g‘ — знак ‘, тутуқ белгиси (da’vo) — знак ’. Английское «Engineer's»
+// не трогаем: перед s апостроф узбекским не бывает.
+const uzApostrophes = (s) =>
+  s.replace(/([OoGg])['ʻ`ʼ’]/g, '$1‘').replace(/([A-Za-z])['ʻ`ʼ](?=[a-z])(?!s\b)/g, '$1’');
 
 // Кусок без смысла (шум, «ээ») модель помечает ∅.
 const isEmpty = (s) => /^[∅\s.]*$/.test(s);
@@ -495,7 +558,7 @@ export default async function handler(req) {
     return json({ ru: text, uz: '', skip: true, ms: Date.now() - started, modelMs, cost, tokens, model: variant, provider, count });
 
   const tr = {};
-  for (const t of ok) if (!isEmpty(results[t].out)) tr[t] = results[t].out;
+  for (const t of ok) if (!isEmpty(results[t].out)) tr[t] = t === 'uz' ? uzApostrophes(results[t].out) : results[t].out;
   const fail = targets.filter((t) => !tr[t]);
   const errors = Object.fromEntries(targets.filter((t) => results[t].error).map((t) => [t, results[t].error]));
 

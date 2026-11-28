@@ -30,7 +30,9 @@
 //         В отличие от узбекского, это не перевод: FIDIC написан по-английски,
 //         это слова самих контрактов. Но и их стоит показать Ларисе
 //         Константиновне — там, где у понятия в FIDIC нет определённого
-//         термина («протокол», «доказательная база»), выбор мой.
+//         термина («протокол», «доказательная база»), выбор мой;
+//   uzGeneric — узбекская форма — ещё и обычное слово; в узбекской речи по
+//         ней термин не ищется.
 
 export const TERMS = [
   // Стороны и участники
@@ -128,7 +130,9 @@ export const TERMS = [
 
   // Завершение
   { ru: 'акт приёмки', uz: 'qabul qilish dalolatnomasi', en: 'Taking-Over Certificate', asr: ['тейкинг овер', 'тэйкинг овер'] },
-  { ru: 'приёмка', uz: 'qabul qilish', en: 'Taking-Over' },
+  // «qabul qilish» — ещё и просто «принять» («qaror qabul qilish» — принять
+  // решение), поэтому в узбекской речи сам по себе не ищется.
+  { ru: 'приёмка', uz: 'qabul qilish', en: 'Taking-Over', uzGeneric: true },
   { ru: 'испытания при завершении', uz: 'yakunlashda sinovlar', en: 'Tests on Completion' },
   { ru: 'испытания после завершения', uz: 'yakunlashdan keyingi sinovlar', en: 'Tests after Completion' },
   { ru: 'испытания', uz: 'sinovlar', fidic: 'tests' },
@@ -196,7 +200,7 @@ function patternsFor(term, lang) {
   const en = lang === 'ru' ? [term.en].filter(Boolean) : enNames(term);
   return [
     lang === 'ru' && CYR(term.ru.split(/\s+/).map(wordPattern).join('\\s+')),
-    lang === 'uz' && LAT(term.uz.split(/\s+/).map(uzWordPattern).join('\\s+')),
+    lang === 'uz' && !term.uzGeneric && LAT(term.uz.split(/\s+/).map(uzWordPattern).join('\\s+')),
     ...en.map(EN),
     // Искажённый английский: слово как есть и максимум два буквы окончания.
     ...(lang === 'ru' ? term.asr ?? [] : []).map((a) => CYR(norm(a).split(/\s+/).map(escape).join('\\s+') + '[а-я]{0,2}')),

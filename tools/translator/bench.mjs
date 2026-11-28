@@ -86,7 +86,20 @@ process.env.KV_REST_API_TOKEN = 'bench';
 process.env.TARJIMA_KEY = 'bench';
 process.env.TARJIMA_DAILY_LIMIT = '100000';
 const say = (await import('../../api/tarjima/say.js')).default;
+// У ключа шлюза лимит 60 запросов в минуту (замер 28.11.2026: всё сверх —
+// 429). Держимся ниже, иначе меряется не модель, а лимит.
+const RPM = Number(opt('--rpm')) || 50;
+const starts = [];
+async function gate() {
+  for (;;) {
+    const now = Date.now();
+    while (starts.length && now - starts[0] > 60_000) starts.shift();
+    if (starts.length < RPM) return starts.push(now);
+    await new Promise((r) => setTimeout(r, 60_000 - (now - starts[0]) + 20));
+  }
+}
 const call = async (body) => {
+  await gate();
   const r = await say(new Request('http://bench/api/tarjima/say', { method: 'POST', body: JSON.stringify({ key: 'bench', room: 'bench', ...body }) }));
   if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
   return r.json();
@@ -154,11 +167,19 @@ async function runPair(model, src, tgt) {
 }
 
 const all = [];
-for (const model of MODELS) {
+// Модели — параллельно, пары у каждой — по очереди: нагрузка на ключ ровная,
+// как на занятии, и одна модель не ждёт другую.
+const t = Date.now();
+const perModel = await Promise.all(
+  MODELS.map(async (model) => {
+    const out = [];
+    for (const [s, g] of PAIRS) out.push(await runPair(model, s, g));
+    return out;
+  }),
+);
+for (const [mi, model] of MODELS.entries()) {
   console.log(`\n——— ${model} ———`);
-  const t = Date.now();
-  const res = await Promise.all(PAIRS.map(([s, g]) => runPair(model, s, g)));
-  for (const rows of res) {
+  for (const rows of perModel[mi]) {
     all.push(...rows);
     const r0 = rows[0];
     const bad = rows.filter((r) => !Object.values(r.checks).every(Boolean)).length;
@@ -205,6 +226,7 @@ ${r0.context.length ? `Предыдущие слова лектора: ${r0.cont
 
 ${order.map((k, j) => `${letters[j]}: ${rows[k].out || '(перевода нет)'}`).join('\n')}`;
       try {
+        await gate();
         const res = await client.messages.create({
           model: 'claude-opus-5-5',
           max_tokens: 2000,
@@ -245,11 +267,12 @@ const share = (rows, k) => {
 };
 const summary = [...buckets.entries()].map(([k, rows]) => {
   const ok = rows.filter((r) => r.checks.translated);
-  const judged = rows.filter((r) => r.adequacy);
+  const judged = rows.filter((r) => r.adequacy && r.out);
   return {
     k,
     n: rows.length,
     translated: pct(ok.length, rows.length),
+    errors: rows.filter((r) => r.error).length,
     numbers: share(rows, 'numbers'),
     english: share(rows, 'english'),
     glossary: share(rows, 'glossary'),
@@ -271,9 +294,9 @@ const md = [
   `Модели: ${MODELS.join(', ')}. Локально, функция api/tarjima/say.js в процессе, ${process.env.TARJIMA_API_KEY ? 'шлюз бота' : 'прямой ключ'}. Задержка — время функции, без сети до Vercel и без опроса ленты.`,
   JUDGE ? 'Смысл (1–5) — слепая оценка Opus 5.5. Это черновик: носитель языка её не проверял.' : 'Смысл автоматически не оценивался.',
   '',
-  '| модель · пара | фраз | переведено | числа | англ. | словарь | смысл (судья) | ≤3 баллов | p50 | p95 | кэш | за кусок | через |',
-  '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
-  ...summary.map((s) => `| ${s.k.replace('|', ' · ')} | ${s.n} | ${s.translated} | ${s.numbers} | ${s.english} | ${s.glossary} | ${s.adequacy} | ${s.low} | ${sec(s.p50)} | ${sec(s.p95)} | ${s.cache} | $${s.per.toFixed(5)} | ${s.via} |`),
+  '| модель · пара | фраз | переведено | сбоев | числа | англ. | словарь | смысл (судья, без сбоев) | ≤3 баллов | p50 | p95 | кэш | за кусок | через |',
+  '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|',
+  ...summary.map((s) => `| ${s.k.replace('|', ' · ')} | ${s.n} | ${s.translated} | ${s.errors} | ${s.numbers} | ${s.english} | ${s.glossary} | ${s.adequacy} | ${s.low} | ${sec(s.p50)} | ${sec(s.p95)} | ${s.cache} | $${s.per.toFixed(5)} | ${s.via} |`),
   '',
   `Потрачено: ≈ $${total.toFixed(3)} (переводы $${(total - judgeCost).toFixed(3)}, судья $${judgeCost.toFixed(3)}) — по ценам Anthropic; шлюз считает по-своему.`,
   '',
@@ -299,6 +322,6 @@ const file = path.join(outDir, `bench-${date}.md`);
 fs.writeFileSync(file, md);
 fs.writeFileSync(file.replace(/\.md$/, '.json'), JSON.stringify({ summary, rows: all, judgeCost, total }, null, 1));
 
-console.log('\n' + summary.map((s) => `${s.k.padEnd(32)} смысл ${String(s.adequacy).padEnd(5)} p50 ${sec(s.p50)} p95 ${sec(s.p95)} словарь ${s.glossary} числа ${s.numbers} $${s.per.toFixed(5)}/кусок`).join('\n'));
+console.log('\n' + summary.map((s) => `${s.k.padEnd(32)} смысл ${String(s.adequacy).padEnd(5)} сбоев ${String(s.errors).padEnd(3)} p50 ${sec(s.p50)} p95 ${sec(s.p95)} словарь ${s.glossary} числа ${s.numbers} $${s.per.toFixed(5)}/кусок`).join('\n'));
 console.log(`\nвсего ≈ $${total.toFixed(3)} · отчёт: ${file}`);
 redis.close();

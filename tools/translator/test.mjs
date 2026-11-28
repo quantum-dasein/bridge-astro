@@ -21,6 +21,7 @@ const anthropic = http.createServer(async (req, res) => {
     res.writeHead(429, { 'retry-after': '1' });
     return res.end(JSON.stringify({ type: 'error', error: { type: 'rate_limit_error', message: 'fast mode limit' } }));
   }
+  if (mode === 'gatewaySlow' && req.headers['x-api-key'] === 'gw') await new Promise((r) => setTimeout(r, 700));
   if (mode === 'gatewayDead' && req.headers['x-api-key'] === 'gw') {
     res.writeHead(401);
     return res.end(JSON.stringify({ type: 'error', error: { type: 'authentication_error', message: 'key expired' } }));
@@ -35,7 +36,7 @@ const anthropic = http.createServer(async (req, res) => {
   }
   res.end(JSON.stringify({
     id: 'm', type: 'message', role: 'assistant', model: parsed.model,
-    content: [{ type: 'text', text: mode === 'refusal' ? '' : mode === 'noise' ? '∅' : mode === 'stub' ? '[web_search: fidic]' : 'Tarjima.' }],
+    content: [{ type: 'text', text: mode === 'refusal' ? '' : mode === 'noise' ? '∅' : mode === 'stub' ? '[web_search: fidic]' : mode === 'echo' ? 'Tarjima.\n\n<термины>\nVariation — Variation\n</термины>' : mode === 'apos' ? "bo'yicha da'vo, Engineer's" : 'Tarjima.' }],
     stop_reason: mode === 'refusal' ? 'refusal' : 'end_turn',
     usage: { input_tokens: 100, output_tokens: 10, cache_read_input_tokens: 1800 },
   }));
@@ -128,6 +129,10 @@ mode = 'noise';
   const r = await call({ key: 'secret', text: 'ээ' });
   check('шум (∅): skip, в ленту не попал', r.data.skip === true && (kv.get('tarjima:main')?.length ?? 0) === before, JSON.stringify(r.data));
 }
+mode = 'echo';
+check('служебный блок <термины> из ответа модели вычищается', (await call({ key: 'secret', text: 'вариэйшн' })).data.uz === 'Tarjima.' && lastLine().uz === 'Tarjima.');
+mode = 'apos';
+check('узбекский апостроф — к виду o‘ и ’, английский не трогается', (await call({ key: 'secret', text: 'x' })).data.uz === 'bo‘yicha da’vo, Engineer\'s', lastLine().uz);
 mode = 'refusal';
 check('отказ модели → raw', /отказалась/.test((await call({ key: 'secret', text: 'x' })).data.error ?? ''));
 mode = 'ok';
@@ -223,6 +228,16 @@ process.env.TARJIMA_BASE_URL = process.env.ANTHROPIC_BASE_URL;
   check('шлюз: ключ шлюза, без бет и серверного отката', q.headers['x-api-key'] === 'gw' && !q.headers['anthropic-beta'] && !q.body.fallbacks && r.data.provider === 'gateway', JSON.stringify({ k: q.headers['x-api-key'], b: q.headers['anthropic-beta'], p: r.data.provider }));
   check('чужой ANTHROPIC_AUTH_TOKEN из окружения на шлюз не уходит', !q.headers.authorization, q.headers.authorization);
 
+  mode = 'gatewaySlow';
+  process.env.TARJIMA_HEDGE_MS = '150';
+  const t0 = Date.now();
+  r = await call({ key: 'secret', text: 'шлюз молчит' });
+  check('шлюз молчит дольше порога → параллельно прямой ключ, берём первый', r.data.provider === 'anthropic' && Date.now() - t0 < 650 && !r.data.raw, JSON.stringify({ p: r.data.provider, ms: Date.now() - t0 }));
+  delete process.env.TARJIMA_HEDGE_MS;
+  await new Promise((res) => setTimeout(res, 700)); // медленный ответ шлюза дошёл и отброшен
+  r = await call({ key: 'secret', text: 'шлюз снова в строю' });
+  check('медленный шлюз не помечается упавшим', r.data.provider === 'gateway', r.data.provider);
+
   mode = 'gatewayDead';
   const n = seen.length;
   r = await call({ key: 'secret', text: 'шлюз истёк' });
@@ -237,7 +252,17 @@ process.env.TARJIMA_BASE_URL = process.env.ANTHROPIC_BASE_URL;
   process.env.ANTHROPIC_API_KEY = 'test';
   mode = 'ok';
 }
+// Модель по умолчанию: со шлюзом — Opus 5.5, на прямом ключе — Sonnet 5.5.
+{
+  const gwMod = await import(new URL('../../api/tarjima/say.js?gw', import.meta.url));
+  const res = await gwMod.default(new Request('http://x/api/tarjima/say', { method: 'POST', body: JSON.stringify({ key: 'secret', text: 'фраза' }) }));
+  const d = await res.json();
+  check('со шлюзом по умолчанию opus-5-5', d.model === 'claude-opus-5-5' && seen.at(-1).body.model === 'claude-opus-5-5', d.model);
+}
 delete process.env.TARJIMA_API_KEY;
+r = await call({ key: 'secret', text: 'фраза', model: 'claude-opus-5-5' });
+q = seen.at(-1);
+check('opus-5-5 на прямом ключе: серверный откат при отказе', q.body.fallbacks === 'default' && String(q.headers['anthropic-beta']).includes('server-side-fallback') && q.body.output_config?.effort === 'low' && !q.body.thinking, JSON.stringify({ f: q.body.fallbacks, h: q.headers['anthropic-beta'] }));
 
 // ——— куски ———
 r = await call({ key: 'secret', text: 'в течение 28 дней', pending: ['подрядчик обязан направить уведомление'], context: [{ ru: 'начнём', uz: 'Boshlaymiz.' }] });
