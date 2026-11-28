@@ -77,11 +77,21 @@ const VARIANTS = {
 // шесть пар, ~130 кусков на модель): по смыслу Opus 5.5, Sonnet 5.5 и Haiku
 // 5.5 близки, через шлюз Opus 5.5 самый быстрый и ровный (медиана 3.0–3.6 с,
 // 95% — 5–7 с), но вдвое дороже Sonnet. Поэтому: пока платит кредит шлюза
-// (задан TARJIMA_API_KEY) — Opus 5.5; на одном прямом ключе — Sonnet 5.5.
+// (задан TARJIMA_API_KEY или ANTHROPIC_BASE_URL ведёт в шлюз — так на проде
+// с 16.11.2026) — Opus 5.5; на прямом ключе Anthropic — Sonnet 5.5.
 // Задать явно — TARJIMA_MODEL в Vercel.
+//
+// Шлюз узнаём по адресу: он не пропускает беты, и им их не шлём.
+export function viaGateway(url) {
+  try {
+    return /(^|\.)fableaiapi\.com$/i.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
 const DEFAULT_VARIANT = VARIANTS[process.env.TARJIMA_MODEL]
   ? process.env.TARJIMA_MODEL
-  : process.env.TARJIMA_API_KEY
+  : process.env.TARJIMA_API_KEY || viaGateway(process.env.ANTHROPIC_BASE_URL)
     ? 'claude-opus-5-5'
     : 'claude-sonnet-5-5';
 
@@ -272,10 +282,16 @@ const providers = () => {
   if (env.TARJIMA_API_KEY)
     list.push({
       name: 'gateway',
+      gateway: true,
       apiKey: env.TARJIMA_API_KEY,
       baseURL: (env.TARJIMA_BASE_URL || 'https://api.fableaiapi.com').replace(/\/$/, ''),
     });
-  if (env.ANTHROPIC_API_KEY) list.push({ name: 'anthropic', apiKey: env.ANTHROPIC_API_KEY });
+  // ANTHROPIC_API_KEY — с адресом из ANTHROPIC_BASE_URL, если он задан (SDK
+  // берёт его сам). На проде это тоже шлюз — ключ сайта, общий с чатом.
+  if (env.ANTHROPIC_API_KEY) {
+    const gw = viaGateway(env.ANTHROPIC_BASE_URL);
+    list.push({ name: gw ? 'site-gateway' : 'anthropic', gateway: gw, apiKey: env.ANTHROPIC_API_KEY });
+  }
   return list;
 };
 
@@ -329,7 +345,7 @@ function buildMessages(text, src, tgt, context, pending) {
 }
 
 async function callModel(client, p, v, messages, system, fast) {
-  const gateway = p.name === 'gateway';
+  const gateway = !!p.gateway;
   const betas = [];
   // Беты шлюз не пропускает — там без серверного отката и без беты быстрого режима.
   if (v.fallbacks && !gateway) betas.push('server-side-fallback-2026-07-01');

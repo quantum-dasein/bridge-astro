@@ -357,6 +357,7 @@
 			// этой странице. Слушатель на view.html видит перевод ещё примерно
 			// на секунду позже, в Zoom — на время доставки Zoom.
 			const stats = { n: 0, cost: 0, lags: [], via: '' };
+			const VIA = { gateway: 'шлюз бота', 'site-gateway': 'шлюз (ключ сайта)', anthropic: 'Anthropic' };
 			function renderStats() {
 				if (!stats.n) return ($('stats').textContent = '');
 				const s = [...stats.lags].sort((a, b) => a - b);
@@ -364,7 +365,7 @@
 				$('stats').textContent =
 					stats.n + ' кусков · перевод отстаёт от речи на ' + (median / 1000).toFixed(1) +
 					' с (медиана) · ≈ $' + stats.cost.toFixed(2) + ' за занятие (оценка)' +
-					(stats.via ? ' · через ' + (stats.via === 'gateway' ? 'шлюз бота' : stats.via === 'anthropic' ? 'Anthropic' : stats.via) : '');
+					(stats.via ? ' · через ' + stats.via.split('+').map((v) => VIA[v] || v).join(' и ') : '');
 			}
 
 			// Строки журнала — по порядку речи, новые сверху, даже если ответы

@@ -252,6 +252,8 @@ process.env.TARJIMA_BASE_URL = process.env.ANTHROPIC_BASE_URL;
   process.env.ANTHROPIC_API_KEY = 'test';
   mode = 'ok';
 }
+check('шлюз узнаётся по адресу, прямой Anthropic — нет', mod.viaGateway('https://api.fableaiapi.com') && mod.viaGateway('https://eu.fableaiapi.com/v1') && !mod.viaGateway('https://api.anthropic.com') && !mod.viaGateway('https://fableaiapi.com.evil.example') && !mod.viaGateway(undefined));
+
 // Модель по умолчанию: со шлюзом — Opus 5.5, на прямом ключе — Sonnet 5.5.
 {
   const gwMod = await import(new URL('../../api/tarjima/say.js?gw', import.meta.url));
