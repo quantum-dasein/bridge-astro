@@ -9,14 +9,15 @@
 		<style>
 			:root { color-scheme: dark; }
 			* { box-sizing: border-box; }
-			body { margin: 0; padding: 0 18px 48px; font: 18px/1.55 system-ui, sans-serif; background: #111; color: #E8E5DD; }
+			[hidden] { display: none !important; }
+			body { margin: 0; padding: 0 16px 48px; font: 18px/1.55 system-ui, sans-serif; background: #111; color: #E8E5DD; }
 			.wrap { max-width: 760px; margin: 0 auto; }
 			header {
 				position: sticky; top: 0; z-index: 2;
-				display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-				padding: 12px 0; background: linear-gradient(#111 78%, #1110);
+				padding: 10px 0; background: linear-gradient(#111 82%, #1110);
 				border-bottom: 1px solid #ffffff14;
 			}
+			.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 			.t { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: #A58A62; white-space: nowrap; }
 			.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #C4564A; margin-right: 7px; }
 			.dot.on { background: #5E9E5E; }
@@ -28,37 +29,42 @@
 			.ctl input { position: absolute; opacity: 0; pointer-events: none; }
 			.ctl label:has(input:checked) { background: #A58A62; border-color: #A58A62; color: #17130A; }
 			.ctl label:has(input:focus-visible) { outline: 2px solid #A58A62; outline-offset: 2px; }
+			.langs { margin-top: 8px; font-size: .8rem; }
+			.langs label { padding: 6px 12px; }
 			#feed { margin-top: 12px; }
 			.row { padding: 13px 0; border-bottom: 1px solid #ffffff0f; animation: in .3s ease-out; }
 			@keyframes in { from { opacity: 0; transform: translateY(6px); } }
 			@media (prefers-reduced-motion: reduce) { .row { animation: none; } }
-			.uz { font-size: 1.15rem; }
+			.tx { font-size: 1.15rem; }
 			/* Глаз ищет последнюю фразу — остальные приглушены, но читаются. */
-			.row:not(:last-child) .uz { color: #A9A59C; }
-			.ru { margin-top: 6px; font-size: .82rem; color: #7E7A72; }
-			.hide-ru .ru { display: none; }
+			.row:not(:last-child) .tx { color: #A9A59C; }
+			.orig { margin-top: 6px; font-size: .82rem; color: #7E7A72; }
+			.hide-orig .orig { display: none; }
 			.empty { color: #6E6A62; font-style: italic; padding: 40px 0; text-align: center; }
-			/* Перевод не состоялся: показываем русский оригинал и говорим об этом
-			   прямо, иначе слушатель примет его за узбекский текст. */
+			/* Перевод не состоялся: показываем оригинал и говорим об этом
+			   прямо, иначе слушатель примет его за перевод. */
 			.row.raw { border-left: 2px solid #C4564A; padding-left: 12px; }
-			.row.raw .uz { color: #B9B5AC; }
-			.row.raw .ru { display: none; } /* оригинал и так стоит строкой выше */
+			.row.raw .tx { color: #B9B5AC; }
+			.row.raw .orig { display: none; } /* оригинал и так стоит строкой выше */
 			.warn { margin-top: 6px; font-size: .72rem; letter-spacing: .04em; color: #C4564A; }
-			.big .uz { font-size: 1.5rem; line-height: 1.45; }
+			.big .tx { font-size: 1.5rem; line-height: 1.45; }
 		</style>
 	</head>
 	<body>
 		<div class="wrap">
 			<header>
-				<span class="t"><span class="dot" id="dot"></span><span id="status"></span></span>
-				<span class="ctl">
-					<label><input type="checkbox" id="ru" /> rus</label>
-					<label><input type="checkbox" id="kirill" /> кирилл</label>
-					<label><input type="checkbox" id="big" /> yirik</label>
-					<label><input type="checkbox" id="follow" checked /> avto</label>
-				</span>
+				<div class="bar">
+					<span class="t"><span class="dot" id="dot"></span><span id="status"></span></span>
+					<span class="ctl">
+						<label><input type="checkbox" id="ru" /> <span id="lOrig"></span></label>
+						<label id="kirillBox"><input type="checkbox" id="kirill" /> кирилл</label>
+						<label><input type="checkbox" id="big" /> <span id="lBig"></span></label>
+						<label><input type="checkbox" id="follow" checked /> <span id="lFollow"></span></label>
+					</span>
+				</div>
+				<div class="ctl langs" id="langs" role="radiogroup" aria-label="Til · Язык · Language"></div>
 			</header>
-			<div id="feed"></div>
+			<div id="feed" aria-live="polite"></div>
 		</div>
 
 		<script src="/tarjima/kirill.js"></script>
@@ -67,15 +73,43 @@
 			const feed = $('feed');
 			const dot = $('dot');
 			const status = $('status');
-			const room = new URLSearchParams(location.search).get('room') || 'main';
+			const params = new URLSearchParams(location.search);
+			const room = params.get('room') || 'main';
 
 			const saved = {
 				get(k) { try { return localStorage.getItem(k); } catch { return null; } },
 				set(k, v) { try { localStorage.setItem(k, v); } catch {} },
 			};
 
+			// ——— Языки ———
+			// Подписи интерфейса — на языке, который слушатель выбрал для
+			// субтитров: кто читает по-английски, тому и кнопки по-английски.
+			const LANG = { uz: 'O‘zbekcha', ru: 'Русский', en: 'English' };
+			const UI = {
+				uz: {
+					wait: 'Mashg‘ulot boshlanishini kuting…', connecting: 'Ulanmoqda…', live: 'Efirda', reconnecting: 'Qayta ulanmoqda…',
+					raw: { ru: 'Tarjima ishlamadi — matn rus tilida', en: 'Tarjima ishlamadi — matn ingliz tilida' },
+					none: { ru: 'Bu qism o‘zbekchaga tarjima qilinmagan — matn rus tilida', en: 'Bu qism o‘zbekchaga tarjima qilinmagan — matn ingliz tilida' },
+					orig: 'asl matn', big: 'yirik', follow: 'avto',
+				},
+				ru: {
+					wait: 'Ждём начала занятия…', connecting: 'Подключение…', live: 'В эфире', reconnecting: 'Переподключение…',
+					raw: { en: 'Перевод не сработал — текст на английском', uz: 'Перевод не сработал — текст на узбекском' },
+					none: { en: 'Этот фрагмент на русский не переводился — текст на английском', uz: 'Этот фрагмент на русский не переводился — текст на узбекском' },
+					orig: 'оригинал', big: 'крупно', follow: 'авто',
+				},
+				en: {
+					wait: 'Waiting for the class to start…', connecting: 'Connecting…', live: 'Live', reconnecting: 'Reconnecting…',
+					raw: { ru: 'Translation failed — text in Russian', uz: 'Translation failed — text in Uzbek' },
+					none: { ru: 'Not translated into English — text in Russian', uz: 'Not translated into English — text in Uzbek' },
+					orig: 'original', big: 'large', follow: 'auto',
+				},
+			};
+
 			// Выбор слушателя переживает перезагрузку: на телефоне страницу
-			// перезагружают постоянно, и каждый раз заново жать «кирилл» — лишнее.
+			// перезагружают постоянно, и каждый раз заново жать — лишнее.
+			// ru — «показывать оригинал» (имя ключа осталось с тех пор, когда
+			// оригинал всегда был русским).
 			const opts = { ru: false, kirill: false, big: false, follow: true };
 			for (const k of Object.keys(opts)) {
 				const v = saved.get('tarjima:' + k);
@@ -88,42 +122,60 @@
 				};
 			}
 
+			// Язык субтитров: из адреса (?lang=en), иначе как в прошлый раз,
+			// иначе язык телефона, если на нём идёт перевод, иначе — первый язык
+			// перевода занятия (обычно узбекский).
+			let chosen = [params.get('lang'), saved.get('tarjima:lang')].find((x) => LANG[x]) || null;
+			const deviceLang = (navigator.languages || [navigator.language || '']).map((l) => l.slice(0, 2)).find((l) => LANG[l]);
+
 			// Узбекские подписи интерфейса тоже идут через кириллицу, если она
 			// выбрана. Без kirill.js (не загрузился) — остаётся латиница.
-			const script = (s) => (opts.kirill && window.uzCyrillic ? uzCyrillic(s) : s);
-			const TEXT = {
-				wait: 'Mashg‘ulot boshlanishini kuting…',
-				connecting: 'Ulanmoqda…',
-				live: 'Efirda',
-				reconnecting: 'Qayta ulanmoqda…',
-				raw: 'Tarjima ishlamadi — matn rus tilida',
-			};
+			const lang = () => chosen || 'uz';
+			// Пока язык не выбран и занятие не началось, подписи — на языке
+			// телефона, если он один из трёх.
+			const uiLang = () => chosen || (lines.length ? 'uz' : deviceLang || 'uz');
+			const script = (s) => (lang() === 'uz' && opts.kirill && window.uzCyrillic ? uzCyrillic(s) : s);
+			const ui = () => UI[uiLang()];
 			let statusKey = 'connecting';
 
 			// Показанные куски — по порядку речи. Переводятся они параллельно и
 			// приходят вразнобой, поэтому каждый встаёт на место по номеру.
 			const lines = [];
 			let shownGroups = 0;
+			const offered = new Set();
 
-			function insert(ev) {
+			/** Строка ленты в едином виде. Строки до появления языков — RU → UZ. */
+			function normalize(ev) {
+				const src = LANG[ev.src] ? ev.src : 'ru';
+				const tr = ev.tr && typeof ev.tr === 'object' ? ev.tr : ev.raw ? {} : { uz: ev.uz };
+				const to = Array.isArray(ev.to) ? ev.to.filter((x) => LANG[x]) : Object.keys(tr);
+				return { ...ev, src, tr, to };
+			}
+
+			function insert(raw) {
+				const ev = normalize(raw);
+				// Повтор того же куска (страница преподавателя переспросила
+				// после сбоя сети) не должен задвоиться.
+				if (ev.sid !== undefined && ev.seq !== undefined && lines.some((l) => l.sid === ev.sid && l.seq === ev.seq)) return;
 				let at = lines.length;
 				if (ev.sid !== undefined && ev.seq !== undefined)
 					while (at > 0 && lines[at - 1].sid === ev.sid && lines[at - 1].seq > ev.seq) at--;
 				lines.splice(at, 0, ev);
 				while (lines.length > 300) lines.shift();
+				for (const l of [ev.src, ...ev.to]) offered.add(l);
 			}
 
 			/**
 			 * Куски одного высказывания складываются в один абзац: читать по
 			 * шесть слов в строке с рамками — рвано. Новый абзац — где лектор
-			 * начал новое высказывание, или через шесть кусков.
+			 * начал новое высказывание, сменил язык, или через шесть кусков.
 			 */
 			function groups() {
 				const out = [];
 				let g = null;
 				for (const ev of lines) {
-					if (!g || ev.start || !ev.sid || ev.sid !== g.sid || g.items.length >= 6) {
-						g = { sid: ev.sid, items: [] };
+					if (!g || ev.start || !ev.sid || ev.sid !== g.sid || ev.src !== g.src || g.items.length >= 6) {
+						g = { sid: ev.sid, src: ev.src, items: [] };
 						out.push(g);
 					}
 					g.items.push(ev);
@@ -131,28 +183,63 @@
 				return out;
 			}
 
+			// Что показать из куска на выбранном языке: перевод; оригинал, если
+			// лектор и говорит на этом языке; иначе оригинал с пометкой — «не
+			// сработал», если перевод заказывали, и «не переводился», если
+			// преподаватель этот язык тогда не включал. Это разные вещи.
+			function pick(ev, l) {
+				if (ev.tr[l]) return { text: script(ev.tr[l]), raw: false };
+				if (ev.src === l) return { text: ev.ru, raw: false, same: true };
+				return { text: ev.ru, raw: true, why: ev.to.includes(l) ? 'raw' : 'none' };
+			}
+
+			function renderLangs() {
+				// Пока занятие не началось — все три; потом — те, что в нём есть.
+				const list = Object.keys(LANG).filter((l) => !offered.size || offered.has(l) || l === chosen);
+				const box = $('langs');
+				box.hidden = list.length < 2;
+				box.innerHTML = '';
+				for (const l of list) {
+					const label = document.createElement('label');
+					label.innerHTML = '<input type="radio" name="lang" />';
+					label.append(' ' + LANG[l]);
+					const input = label.querySelector('input');
+					input.checked = l === lang();
+					input.onchange = () => {
+						chosen = l;
+						saved.set('tarjima:lang', l);
+						apply();
+					};
+					box.append(label);
+				}
+			}
+
 			function render() {
-				status.textContent = script(TEXT[statusKey]);
+				status.textContent = script(ui()[statusKey]);
 				if (!lines.length) {
 					feed.innerHTML = '<div class="empty"></div>';
-					feed.firstChild.textContent = script(TEXT.wait);
+					feed.firstChild.textContent = script(ui().wait);
 					shownGroups = 0;
 					return;
 				}
+				const l = lang();
 				const gs = groups();
 				feed.innerHTML = '';
 				for (const g of gs) {
-					const raw = g.items.some((i) => i.raw);
+					const parts = g.items.map((i) => pick(i, l));
+					const raw = parts.some((p) => p.raw);
 					const row = document.createElement('div');
 					row.className = 'row' + (raw ? ' raw' : '');
 					row.style.animation = 'none';
-					row.innerHTML = '<div class="uz"></div><div class="ru"></div>';
-					row.querySelector('.uz').textContent = g.items.map((i) => (i.raw ? i.ru : script(i.uz))).join(' ');
-					row.querySelector('.ru').textContent = g.items.map((i) => i.ru).join(' ');
+					row.innerHTML = '<div class="tx"></div><div class="orig"></div>';
+					row.querySelector('.tx').textContent = parts.map((p) => p.text).join(' ');
+					// Оригинал под переводом — только если это и правда перевод.
+					if (!parts.every((p) => p.same)) row.querySelector('.orig').textContent = g.items.map((i) => i.ru).join(' ');
 					if (raw) {
 						const warn = document.createElement('div');
 						warn.className = 'warn';
-						warn.textContent = script(TEXT.raw);
+						const why = parts.some((p) => p.why === 'raw') ? 'raw' : 'none';
+						warn.textContent = script(ui()[why][g.src] || '');
 						row.append(warn);
 					}
 					feed.append(row);
@@ -164,15 +251,32 @@
 			}
 
 			function apply() {
-				document.body.classList.toggle('hide-ru', !opts.ru);
+				const l = lang();
+				document.documentElement.lang = l;
+				document.body.classList.toggle('hide-orig', !opts.ru);
 				document.body.classList.toggle('big', opts.big);
+				$('kirillBox').hidden = l !== 'uz';
+				$('lOrig').textContent = script(ui().orig);
+				$('lBig').textContent = script(ui().big);
+				$('lFollow').textContent = script(ui().follow);
+				renderLangs();
 				render();
 			}
 
 			function setStatus(key) {
 				statusKey = key;
 				dot.className = key === 'live' ? 'dot on' : 'dot';
-				status.textContent = script(TEXT[key]);
+				status.textContent = script(ui()[key]);
+			}
+
+			// Язык ещё не выбран, а занятие уже идёт: берём язык телефона, если
+			// на него переводят, иначе первый язык перевода занятия. Язык самого
+			// лектора сам по себе не выбираем: в Узбекистане у многих телефон
+			// по-русски, а пришли они за узбекскими субтитрами.
+			function autoChoose() {
+				if (chosen || !lines.length) return;
+				const last = lines[lines.length - 1];
+				chosen = deviceLang && last.to.includes(deviceLang) ? deviceLang : last.to[0] || 'uz';
 			}
 
 			// seen — сколько строк занятия уже показано. Лента отдаёт всем один и
@@ -197,6 +301,7 @@
 					if (d.total < seen) {
 						seen = 0;
 						lines.length = 0;
+						offered.clear();
 						render();
 					}
 
@@ -206,7 +311,10 @@
 						if (base + i >= seen) { insert(d.lines[i]); added++; }
 					seen = Math.max(seen, d.total);
 					if (added) {
-						render();
+						const before = chosen;
+						autoChoose();
+						if (chosen !== before) apply();
+						else { renderLangs(); render(); }
 						if (opts.follow) feed.lastElementChild.scrollIntoView({ block: 'end', behavior: 'smooth' });
 					}
 

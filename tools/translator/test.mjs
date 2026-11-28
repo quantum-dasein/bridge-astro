@@ -21,13 +21,21 @@ const anthropic = http.createServer(async (req, res) => {
     res.writeHead(429, { 'retry-after': '1' });
     return res.end(JSON.stringify({ type: 'error', error: { type: 'rate_limit_error', message: 'fast mode limit' } }));
   }
+  if (mode === 'gatewayDead' && req.headers['x-api-key'] === 'gw') {
+    res.writeHead(401);
+    return res.end(JSON.stringify({ type: 'error', error: { type: 'authentication_error', message: 'key expired' } }));
+  }
+  if (mode === 'enFails' && JSON.stringify(parsed.system).includes('на английский язык')) {
+    res.writeHead(400);
+    return res.end(JSON.stringify({ type: 'error', error: { type: 'invalid_request_error', message: 'boom' } }));
+  }
   if (mode === 'credit') {
     res.writeHead(400);
     return res.end(JSON.stringify({ type: 'error', error: { type: 'invalid_request_error', message: 'Your credit balance is too low.' } }));
   }
   res.end(JSON.stringify({
     id: 'm', type: 'message', role: 'assistant', model: parsed.model,
-    content: [{ type: 'text', text: mode === 'refusal' ? '' : mode === 'noise' ? '∅' : 'Tarjima.' }],
+    content: [{ type: 'text', text: mode === 'refusal' ? '' : mode === 'noise' ? '∅' : mode === 'stub' ? '[web_search: fidic]' : 'Tarjima.' }],
     stop_reason: mode === 'refusal' ? 'refusal' : 'end_turn',
     usage: { input_tokens: 100, output_tokens: 10, cache_read_input_tokens: 1800 },
   }));
@@ -65,6 +73,7 @@ globalThis.fetch = async (input, init = {}) => {
 
 process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${anthropic.address().port}`;
 process.env.ANTHROPIC_API_KEY = 'test';
+process.env.ANTHROPIC_AUTH_TOKEN = 'must-not-leak';
 process.env.KV_REST_API_URL = `http://127.0.0.1:${redis.address().port}`;
 process.env.KV_REST_API_TOKEN = 'test';
 process.env.TARJIMA_KEY = 'secret';
@@ -95,6 +104,7 @@ check('неверный ключ → 401', (await call({ key: 'nope', text: 'x' 
   const sys = q.body.system;
   check('перевод вернулся и лёг в ленту без raw', r.data.uz === 'Tarjima.' && !lastLine().raw && !('error' in lastLine()), JSON.stringify(r.data));
   check('весь словарь в system, одним кэшируемым блоком', Array.isArray(sys) && sys.length === 1 && sys[0].cache_control?.type === 'ephemeral' && sys[0].text.includes('уведомление — xabarnoma') && sys[0].text.includes('штраф — jarima'));
+  check('RU → UZ: подсказка дословно прежняя', sys[0].text.startsWith('Ты переводишь в реальном времени лекцию по контрактам FIDIC. Слушатели — инженеры, контракт-менеджеры и юристы из Узбекистана; они читают') && sys[0].text.includes('по правилам узбекской грамматики:\nИнженер — Muhandis\nЗаказчик — Buyurtmachi') && !sys[0].text.includes('Contractor'), sys[0].text.slice(-300));
   check('контекст — диалогом (5 сообщений)', q.body.messages.length === 5 && q.body.messages[1].role === 'assistant');
   check('термины куска — подсказкой после него', q.body.messages[4].content.startsWith('подрядчик направил уведомление инженеру\n\n<термины>'), q.body.messages[4].content);
   await call({ key: 'secret', text: 'совсем другая фраза про банковскую гарантию' });
@@ -125,7 +135,7 @@ mode = 'ok';
 // ——— варианты моделей ———
 let r = await call({ key: 'secret', text: 'фраза' });
 let q = seen.at(-1);
-check('по умолчанию sonnet-5, effort low', q.body.model === 'claude-sonnet-5' && q.body.output_config?.effort === 'low' && r.data.model === 'claude-sonnet-5', JSON.stringify(q.body).slice(0, 200));
+check('по умолчанию sonnet-5-5, effort low, без размышлений', q.body.model === 'claude-sonnet-5-5' && q.body.output_config?.effort === 'low' && q.body.thinking?.type === 'between_tools' && r.data.model === 'claude-sonnet-5-5', JSON.stringify(q.body).slice(0, 200));
 
 r = await call({ key: 'secret', text: 'фраза', model: 'claude-opus-5' });
 q = seen.at(-1);
@@ -151,7 +161,83 @@ check('fast упёрся в лимит → обычный режим', !r.data.r
 mode = 'ok';
 
 r = await call({ key: 'secret', text: 'фраза', model: 'claude-fable-5-1' });
-check('чужая модель не принимается → по умолчанию', seen.at(-1).body.model === 'claude-sonnet-5' && r.data.model === 'claude-sonnet-5');
+check('чужая модель не принимается → по умолчанию', seen.at(-1).body.model === 'claude-sonnet-5-5' && r.data.model === 'claude-sonnet-5-5');
+
+r = await call({ key: 'secret', text: 'фраза', model: 'claude-haiku-5-5' });
+q = seen.at(-1);
+check('haiku-5-5: размышления выключены', q.body.model === 'claude-haiku-5-5' && q.body.thinking?.type === 'disabled' && q.body.output_config?.effort === 'low', JSON.stringify(q.body.thinking));
+r = await call({ key: 'secret', text: 'фраза', model: 'claude-opus-5-5-fast' });
+q = seen.at(-1);
+check('opus-5-5-fast: speed fast без беты', q.body.model === 'claude-opus-5-5' && q.body.speed === 'fast' && !q.headers['anthropic-beta'], JSON.stringify({ s: q.body.speed, h: q.headers['anthropic-beta'] }));
+
+// ——— языки ———
+{
+  r = await call({ key: 'secret', text: 'the Contractor shall give a Notice of Claim', src: 'en', to: ['uz'] });
+  q = seen.at(-1);
+  const sys = q.body.system[0].text;
+  check('EN → UZ: подсказка про английскую речь и словарь EN—UZ', sys.includes('Лектор говорит по-английски') && sys.includes('на узбекский язык латиницей') && sys.includes('Contractor — Pudratchi'), sys.slice(0, 300));
+  check('EN → UZ: термины найдены в английской речи', q.body.messages.at(-1).content.includes('<термины>') && q.body.messages.at(-1).content.includes('Contractor — Pudratchi'), q.body.messages.at(-1).content);
+  const le = lastLine();
+  check('EN → UZ: в ленте src, tr, ru = исходный текст', le.src === 'en' && le.tr.uz === 'Tarjima.' && le.uz === 'Tarjima.' && le.ru.startsWith('the Contractor') && !le.raw, JSON.stringify(le));
+
+  const n = seen.length;
+  r = await call({ key: 'secret', text: 'подрядчик направил уведомление', src: 'ru', to: ['uz', 'en'] });
+  const two = seen.slice(n);
+  check('RU → UZ + EN: два запроса, у каждого своя подсказка', two.length === 2 && two.some((x) => x.body.system[0].text.includes('правилам узбекской грамматики')) && two.some((x) => x.body.system[0].text.includes('на английский язык')), two.length);
+  check('RU → EN: словарь «уведомление — notice», термины кусками EN', two.some((x) => x.body.system[0].text.includes('Подрядчик — Contractor') && x.body.messages.at(-1).content.includes('Подрядчик — Contractor')));
+  check('RU → UZ + EN: оба перевода в ленте', lastLine().tr.uz && lastLine().tr.en && JSON.stringify(lastLine().to) === '["uz","en"]', JSON.stringify(lastLine()));
+
+  r = await call({ key: 'secret', text: 'pudratchi xabarnoma yubordi', src: 'uz', to: 'ru' });
+  q = seen.at(-1);
+  check('UZ → RU: подсказка про узбекскую речь, термины по-узбекски', q.body.system[0].text.includes('Лектор говорит по-узбекски') && q.body.messages.at(-1).content.includes('Pudratchi — Подрядчик'), q.body.messages.at(-1).content);
+  check('UZ → RU: старое поле uz — русский перевод, не сырой текст', lastLine().uz === 'Tarjima.' && lastLine().tr.ru === 'Tarjima.' && !lastLine().raw, JSON.stringify(lastLine()));
+
+  // Контекст по языку перевода: в EN-запрос не попадает узбекский перевод.
+  const n2 = seen.length;
+  await call({ key: 'secret', text: 'дальше', src: 'ru', to: ['uz', 'en'], context: [{ text: 'начнём', tr: { uz: 'Boshlaymiz.', en: "Let's begin." } }, { ru: 'старое', uz: 'Eski.' }] });
+  const en = seen.slice(n2).find((x) => x.body.system[0].text.includes('на английский язык'));
+  const uz = seen.slice(n2).find((x) => x.body.system[0].text.includes('правилам узбекской грамматики'));
+  check('контекст: EN-запрос видит только английские переводы', en.body.messages.length === 3 && en.body.messages[1].content === "Let's begin.", JSON.stringify(en.body.messages));
+  check('контекст: прежний вид { ru, uz } понятен для узбекского', uz.body.messages.length === 5 && uz.body.messages[3].content === 'Eski.', JSON.stringify(uz.body.messages));
+
+  check('неизвестный язык → 400', (await call({ key: 'secret', text: 'x', src: 'de', to: 'uz' })).status === 400);
+  check('перевод на тот же язык → 400', (await call({ key: 'secret', text: 'x', src: 'en', to: ['en'] })).status === 400);
+  check('EN без языка перевода → 400', (await call({ key: 'secret', text: 'x', src: 'en' })).status === 400);
+  check('без src/to — как раньше, RU → UZ', (await call({ key: 'secret', text: 'x' })).data.src === 'ru' && JSON.stringify(lastLine().to) === '["uz"]');
+
+  // Один язык не перевёлся — второй всё равно в ленте; слушатель первого
+  // увидит оригинал с пометкой.
+  mode = 'enFails';
+  r = await call({ key: 'secret', text: 'частичный сбой', src: 'ru', to: ['uz', 'en'] });
+  const lf = lastLine();
+  check('сбой одного языка: другой в ленте, fail: [en]', lf.tr.uz === 'Tarjima.' && !lf.tr.en && JSON.stringify(lf.fail) === '["en"]' && !lf.raw && r.data.errors.en, JSON.stringify(lf));
+  mode = 'ok';
+}
+
+// ——— шлюз SMM-бота и запасной ключ ———
+process.env.TARJIMA_API_KEY = 'gw';
+process.env.TARJIMA_BASE_URL = process.env.ANTHROPIC_BASE_URL;
+{
+  r = await call({ key: 'secret', text: 'через шлюз', model: 'claude-opus-5' });
+  q = seen.at(-1);
+  check('шлюз: ключ шлюза, без бет и серверного отката', q.headers['x-api-key'] === 'gw' && !q.headers['anthropic-beta'] && !q.body.fallbacks && r.data.provider === 'gateway', JSON.stringify({ k: q.headers['x-api-key'], b: q.headers['anthropic-beta'], p: r.data.provider }));
+  check('чужой ANTHROPIC_AUTH_TOKEN из окружения на шлюз не уходит', !q.headers.authorization, q.headers.authorization);
+
+  mode = 'gatewayDead';
+  const n = seen.length;
+  r = await call({ key: 'secret', text: 'шлюз истёк' });
+  check('шлюз отказал (ключ истёк) → тот же кусок прямым ключом', r.data.provider === 'anthropic' && r.data.uz === 'Tarjima.' && !r.data.raw && seen.slice(n).map((x) => x.headers['x-api-key']).join() === 'gw,test', JSON.stringify(seen.slice(n).map((x) => x.headers['x-api-key'])));
+  const n2 = seen.length;
+  r = await call({ key: 'secret', text: 'следующий кусок' });
+  check('упавший шлюз полминуты не трогаем', seen.slice(n2).map((x) => x.headers['x-api-key']).join() === 'test', JSON.stringify(seen.slice(n2).map((x) => x.headers['x-api-key'])));
+  mode = 'stub';
+  delete process.env.ANTHROPIC_API_KEY;
+  r = await call({ key: 'secret', text: 'заглушка' });
+  check('заглушка веб-поиска не попадает к слушателям', lastLine().raw === true && /заглушк/.test(r.data.error ?? ''), JSON.stringify(r.data.error));
+  process.env.ANTHROPIC_API_KEY = 'test';
+  mode = 'ok';
+}
+delete process.env.TARJIMA_API_KEY;
 
 // ——— куски ———
 r = await call({ key: 'secret', text: 'в течение 28 дней', pending: ['подрядчик обязан направить уведомление'], context: [{ ru: 'начнём', uz: 'Boshlaymiz.' }] });
@@ -181,6 +267,10 @@ await call({ key: 'secret', action: 'zoom', zoom: TOKEN, text: 'ikkinchi' });
 check('zoom: seq растёт', zoomCalls.at(-1).url.searchParams.get('seq') === '2');
 await call({ key: 'secret', action: 'zoom', zoom: TOKEN + '&subconfid=x', text: 'zal' });
 check('zoom: у зала свой seq', zoomCalls.at(-1).url.searchParams.get('seq') === '1');
+await call({ key: 'secret', action: 'zoom', zoom: TOKEN, text: 'English line', lang: 'en' });
+check('zoom: язык субтитров по языку перевода (en → en-US)', zoomCalls.at(-1).url.searchParams.get('lang') === 'en-US');
+await call({ key: 'secret', action: 'zoom', zoom: TOKEN, text: 'x', lang: 'xx' });
+check('zoom: неизвестный язык → uz-UZ, как раньше', zoomCalls.at(-1).url.searchParams.get('lang') === 'uz-UZ');
 zoomMode = 'rejectLang';
 r = await call({ key: 'secret', action: 'zoom', zoom: TOKEN, text: 'til' });
 check('zoom: отверг lang → повтор без кода', r.data.zoom === 'ok' && !zoomCalls.at(-1).url.searchParams.has('lang'), JSON.stringify(r.data));

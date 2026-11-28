@@ -1,4 +1,8 @@
-// Живой переводчик RU → UZ, продовая часть: приём фразы от преподавателя.
+// Живой переводчик, продовая часть: приём фразы от преподавателя.
+//
+// Лектор говорит по-русски, по-английски или по-узбекски (src), перевод идёт
+// на один или два других языка сразу (to) — каждый своим параллельным
+// запросом к модели, так что второй язык не прибавляет задержки.
 //
 // Локальная версия (tools/translator/server.mjs) раздаёт субтитры через SSE и
 // держит слушателей в памяти процесса. На Vercel так нельзя: функции живут
@@ -15,19 +19,24 @@
 //                            порядок знает только страница преподавателя;
 //   reset: true            — «Новое занятие», очистить ленту.
 //
-// Доступ закрыт ключом, а сверху ещё суточный лимит фраз: каждый вызов
+// Доступ закрыт ключом, а сверху ещё суточный лимит кусков: каждый вызов
 // модели стоит денег, и утёкший ключ не должен превращаться в открытый счёт.
 //
 // Точность и скорость меряет tools/translator/eval.mjs.
 //
 // Переменные окружения Vercel:
 //   TARJIMA_KEY          — пароль преподавателя
-//   ANTHROPIC_API_KEY    — ключ перевода
+//   TARJIMA_API_KEY      — необязательно: ключ шлюза, через который ходит
+//                          SMM-бот (MWAPI_KEY в его Cloudflare). Если задан,
+//                          перевод сначала идёт через шлюз;
+//   TARJIMA_BASE_URL     — необязательно, адрес шлюза, по умолчанию
+//                          https://api.fableaiapi.com
+//   ANTHROPIC_API_KEY    — прямой ключ Anthropic; запасной, если шлюз не
+//                          ответил (ключ шлюза истёк, кончились деньги)
 //   KV_REST_API_URL      — ставит интеграция Upstash
 //   KV_REST_API_TOKEN    — ставит интеграция Upstash
-//   TARJIMA_MODEL        — необязательно, один из ключей VARIANTS ниже;
-//                          по умолчанию claude-sonnet-5
-//   TARJIMA_DAILY_LIMIT  — необязательно, фраз в сутки, по умолчанию 5000
+//   TARJIMA_MODEL        — необязательно, один из ключей VARIANTS ниже
+//   TARJIMA_DAILY_LIMIT  — необязательно, кусков в сутки, по умолчанию 5000
 
 // Функция работает в Вашингтоне, рядом с хранилищем Upstash (iad1) и с API
 // Anthropic. Без этого она запускалась бы рядом со слушателем и каждый
@@ -37,54 +46,40 @@
 export const config = { runtime: 'edge', regions: ['iad1'] };
 
 import Anthropic from '@anthropic-ai/sdk';
-import { TERMS, findTerms } from '../../src/data/fidicGlossary.mjs';
+import { findTerms } from '../../src/data/fidicGlossary.mjs';
+import { LANGS, isLang, systemPrompt, termLine } from '../../src/data/tarjimaLangs.mjs';
 
-// Варианты модели. price — $ за миллион токенов, вход и выход; только для
-// оценки стоимости на странице преподавателя, счёт выставляет Anthropic.
+// Варианты модели. price — $ за миллион токенов: вход, выход, чтение кэша
+// (доля от входа). Только для оценки стоимости на странице преподавателя,
+// счёт выставляет Anthropic или шлюз.
+//
+// thinking: перевод куска в шесть слов не требует размышлений, а каждая
+// лишняя секунда — субтитр, отстающий от лектора. У Sonnet 5.5 размышления
+// выключаются только так ('between_tools'), у Haiku 5.5 — 'disabled'; у
+// Opus 5.5 не выключаются вовсе, остаётся низкий effort.
 const VARIANTS = {
-  'claude-opus-5': { model: 'claude-opus-5', effort: 'low', fallbacks: true, price: [5, 25] },
-  // Тот же Opus, но генерирует до 2.5 раза быстрее — за двойную цену.
-  'claude-opus-5-fast': { model: 'claude-opus-5', effort: 'low', fast: true, price: [10, 50] },
-  'claude-sonnet-5': { model: 'claude-sonnet-5', effort: 'low', price: [2, 10] },
-  // У Haiku нет параметра effort; кэш у неё начинается с 4096 токенов, наша
-  // постоянная часть короче — поэтому она читает её всякий раз целиком.
-  'claude-haiku-4-5': { model: 'claude-haiku-4-5', price: [1, 5] },
+  'claude-sonnet-5-5': { model: 'claude-sonnet-5-5', effort: 'low', thinking: { type: 'between_tools' }, price: [2, 10, 0.05] },
+  'claude-opus-5-5': { model: 'claude-opus-5-5', effort: 'low', price: [4, 20, 0.05] },
+  // Тот же Opus 5.5, генерирует до 2.5 раза быстрее — за двойную цену.
+  'claude-opus-5-5-fast': { model: 'claude-opus-5-5', effort: 'low', speed: 'fast', price: [8, 40, 0.05] },
+  'claude-haiku-5-5': { model: 'claude-haiku-5-5', effort: 'low', thinking: { type: 'disabled' }, price: [0.1, 0.5, 0.1] },
+  // Прежние, замеренные 22.09.2026.
+  'claude-opus-5': { model: 'claude-opus-5', effort: 'low', fallbacks: true, price: [5, 25, 0.1] },
+  'claude-opus-5-fast': { model: 'claude-opus-5', effort: 'low', fast: true, price: [10, 50, 0.1] },
+  'claude-sonnet-5': { model: 'claude-sonnet-5', effort: 'low', price: [2, 10, 0.1] },
+  // У Haiku 4.5 нет параметра effort; кэш у неё начинается с 4096 токенов,
+  // наша постоянная часть короче — поэтому она читает её всякий раз целиком.
+  'claude-haiku-4-5': { model: 'claude-haiku-4-5', price: [1, 5, 0.1] },
 };
-// По умолчанию Sonnet 5. Замер 22.09.2026 (tools/translator/eval.mjs, 10 фраз
-// лекции): модель отвечает за 1.9 с против 3.1 с у Opus 5, стоит в 2.5 раза
-// дешевле, переводы на этой выборке сопоставимы. Быстрый режим Opus почти не
-// ускорил (3.1 с); Haiku быстрее всех (1.0 с), но делает грамматические
-// ошибки. Вернуть Opus — TARJIMA_MODEL=claude-opus-5 в Vercel.
-const DEFAULT_VARIANT = VARIANTS[process.env.TARJIMA_MODEL] ? process.env.TARJIMA_MODEL : 'claude-sonnet-5';
+// По умолчанию Sonnet 5.5 — см. замер в tools/translator/README.md.
+// Вернуть прежнюю модель — TARJIMA_MODEL=claude-sonnet-5 в Vercel.
+const DEFAULT_VARIANT = VARIANTS[process.env.TARJIMA_MODEL] ? process.env.TARJIMA_MODEL : 'claude-sonnet-5-5';
 
 const DAILY_LIMIT = Number(process.env.TARJIMA_DAILY_LIMIT) || 5000;
 const TTL = 21600; // 6 часов: занятие кончилось — след сам убрался
 const CONTEXT_MAX = 4;
 const PENDING_MAX = 2;
-
-// Инструкция и весь словарь одинаковы для каждой фразы, поэтому идут одним
-// кэшируемым блоком: на занятии фразы следуют каждые пару секунд, кэш не
-// остывает, и каждая следующая читает этот блок за десятую часть цены и
-// быстрее. Всё, что меняется от фразы к фразе, — только в сообщениях: если
-// сюда попадёт что-то переменное, кэш молча перестанет срабатывать.
-const SYSTEM = `Ты переводишь в реальном времени лекцию по контрактам FIDIC. Слушатели — инженеры, контракт-менеджеры и юристы из Узбекистана; они читают перевод субтитрами.
-
-Речь переводится кусками по мере того, как лектор говорит, поэтому кусок часто — начало или середина предложения. Текст распознан автоматически: без пунктуации, иногда с ошибками распознавания. Предыдущие куски и твои переводы идут выше ради связности; переводить их заново не нужно.
-
-Переведи последний кусок на узбекский язык латиницей (o‘, g‘) так, чтобы он продолжал уже переведённое. Расставь пунктуацию. Слово, явно искажённое распознаванием, переводи по смыслу контекста. Незаконченную мысль не достраивай: переведи ровно то, что сказано. Номера пунктов и числа (20.1, 3.7, 28 дней) сохраняй цифрами.
-
-Термин, сказанный по-русски, переводи узбекским термином из словаря и не заменяй английским: «уведомление о претензии» — da’vo to‘g‘risidagi xabarnoma, а не Notice of Claim. Английское название можно добавить в скобках: qaror (Determination).
-
-Термин, который лектор произнёс по-английски, оставляй по-английски: Variation, Claim, EOT, IPC, DAAB, Taking-Over, Programme, FIDIC. Распознавание часто записывает такие слова русскими буквами — «вариэйшн», «клейм», «дааб», «иписи», «и о ти», «фидик», «тейкинг овер», — восстанавливай их и пиши по-английски. Книги FIDIC называй по-английски: Red Book, Yellow Book, Silver Book, Pink Book, Green Book, Emerald Book.
-
-Служебные блоки в сообщении не переводи и не упоминай:
-<начало> — слова лектора прямо перед этим куском, перевод которых ещё не готов; они только для понимания, с чего началось предложение;
-<термины> — какие термины словаря прозвучали в куске.
-
-Ответ — только узбекский текст перевода. Если в куске нет слов, которые можно перевести (шум, междометие, обрывок из пары букв), ответь одним символом ∅ — без извинений и пояснений: всё, что ты напишешь, слушатели увидят в субтитрах.
-
-Словарь BRIDGE Consult. Если термин прозвучал, используй это узбекское соответствие, изменяя его по правилам узбекской грамматики:
-${TERMS.map((t) => `${t.ru} — ${t.uz}${t.en ? ` (${t.en})` : ''}`).join('\n')}`;
+const TARGETS_MAX = 2;
 
 /**
  * Адрес и токен хранилища. Мастер подключения Upstash даёт переменным имена
@@ -135,13 +130,24 @@ const json = (body, status = 200) =>
     headers: { 'content-type': 'application/json; charset=utf-8' },
   });
 
-/** Последние куски с их переводами — от страницы преподавателя, в порядке речи. */
-function cleanContext(raw) {
+/**
+ * Последние куски с их переводами — от страницы преподавателя, в порядке
+ * речи. Прежний вид { ru, uz } (страница до появления языков) понимаем как
+ * исходный текст и узбекский перевод.
+ */
+function cleanContext(raw, tgt) {
   if (!Array.isArray(raw)) return [];
   return raw
-    .filter((c) => c && typeof c.ru === 'string' && typeof c.uz === 'string' && c.ru.trim() && c.uz.trim())
-    .slice(-CONTEXT_MAX)
-    .map((c) => ({ ru: c.ru.trim().slice(0, 400), uz: c.uz.trim().slice(0, 600) }));
+    .map((c) => {
+      if (!c || typeof c !== 'object') return null;
+      const src = typeof c.text === 'string' ? c.text : c.ru;
+      const out = c.tr && typeof c.tr === 'object' ? c.tr[tgt] : tgt === 'uz' ? c.uz : undefined;
+      return typeof src === 'string' && typeof out === 'string' && src.trim() && out.trim()
+        ? { src: src.trim().slice(0, 400), out: out.trim().slice(0, 600) }
+        : null;
+    })
+    .filter(Boolean)
+    .slice(-CONTEXT_MAX);
 }
 
 /** Куски, отправленные раньше этого и ещё не переведённые. */
@@ -151,6 +157,21 @@ function cleanPending(raw) {
     .filter((s) => typeof s === 'string' && s.trim())
     .slice(-PENDING_MAX)
     .map((s) => s.trim().slice(0, 400));
+}
+
+/**
+ * Язык речи и языки перевода. Без них — как было до появления языков:
+ * русский → узбекский, чтобы старая страница преподавателя не сломалась.
+ */
+function languages(body) {
+  const src = body.src === undefined ? 'ru' : body.src;
+  if (!isLang(src)) return { error: `неизвестный язык речи: ${String(src).slice(0, 12)}` };
+  let to = body.to === undefined ? (src === 'ru' ? ['uz'] : null) : body.to;
+  if (typeof to === 'string') to = [to];
+  if (!Array.isArray(to) || !to.length) return { error: 'не указан язык перевода' };
+  const targets = [...new Set(to)].filter((t) => isLang(t) && t !== src).slice(0, TARGETS_MAX);
+  if (!targets.length) return { error: 'язык перевода должен отличаться от языка речи' };
+  return { src, targets };
 }
 
 // ——— Zoom ———
@@ -181,11 +202,11 @@ function zoomTarget(raw) {
   return { url: u.toString(), seqKey: `tarjima:zoomseq:${id}:${u.searchParams.get('subconfid') ?? ''}` };
 }
 
-async function sendToZoom(target, seq, text) {
-  const post = (lang) => {
+async function sendToZoom(target, seq, text, lang) {
+  const post = (code) => {
     const u = new URL(target.url);
     u.searchParams.set('seq', String(seq));
-    if (lang) u.searchParams.set('lang', lang);
+    if (code) u.searchParams.set('lang', code);
     return fetch(u, {
       method: 'POST',
       headers: { 'content-type': 'text/plain; charset=utf-8' },
@@ -193,7 +214,7 @@ async function sendToZoom(target, seq, text) {
     });
   };
 
-  let res = await post('uz-UZ');
+  let res = await post(lang);
   // Принимает ли Zoom код узбекского, в его документации не сказано. Если
   // запрос отвергнут не из-за того, что звонок не начат, — повторяем без кода.
   if (res.status === 400) {
@@ -210,6 +231,7 @@ async function zoomAction(body) {
   if (target.error) return json({ zoom: 'error', zoomError: target.error });
   const text = String(body.text ?? '').trim().slice(0, 2000);
   if (!text) return new Response('empty', { status: 400 });
+  const lang = LANGS[isLang(body.lang) ? body.lang : 'uz'].zoom;
 
   let seq;
   try {
@@ -221,7 +243,7 @@ async function zoomAction(body) {
     seq = Date.now(); // без хранилища — хотя бы растущее число
   }
   try {
-    await sendToZoom(target, seq, text);
+    await sendToZoom(target, seq, text, lang);
     return json({ zoom: 'ok' });
   } catch (e) {
     return json({ zoom: 'error', zoomError: String(e.message ?? e) });
@@ -229,76 +251,141 @@ async function zoomAction(body) {
 }
 
 // ——— Перевод ———
+//
+// Кто переводит. Сначала шлюз SMM-бота (если задан TARJIMA_API_KEY), потом
+// прямой ключ Anthropic. Шлюз, который только что не ответил, полминуты не
+// трогаем: иначе каждый кусок платил бы его таймаутом, пока лектор говорит.
 
-let client;
+const providers = () => {
+  const env = process.env;
+  const list = [];
+  if (env.TARJIMA_API_KEY)
+    list.push({
+      name: 'gateway',
+      apiKey: env.TARJIMA_API_KEY,
+      baseURL: (env.TARJIMA_BASE_URL || 'https://api.fableaiapi.com').replace(/\/$/, ''),
+    });
+  if (env.ANTHROPIC_API_KEY) list.push({ name: 'anthropic', apiKey: env.ANTHROPIC_API_KEY });
+  return list;
+};
 
-async function translate(text, context, pending, variantName) {
-  if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY не задан на сервере');
-  const v = VARIANTS[variantName];
-  // Субтитр, пришедший через 15 секунд, уже никому не нужен: короткий
-  // таймаут и одна повторная попытка.
-  client ??= new Anthropic({ timeout: 12_000, maxRetries: 1 });
+const clients = new Map();
+const downUntil = new Map();
+const DOWN_MS = 30_000;
 
+function clientFor(p, last) {
+  const k = `${p.name}:${last}`;
+  if (!clients.has(k))
+    clients.set(
+      k,
+      // Субтитр, пришедший через 15 секунд, уже никому не нужен: короткий
+      // таймаут. Повтор — только у последнего в очереди: у остальных
+      // повтором служит следующий.
+      // authToken: null — SDK иначе сам добавит ANTHROPIC_AUTH_TOKEN из
+      // окружения, и чужой токен ушёл бы на шлюз.
+      new Anthropic({ apiKey: p.apiKey, authToken: null, ...(p.baseURL && { baseURL: p.baseURL }), timeout: last ? 12_000 : 8_000, maxRetries: last ? 1 : 0 }),
+    );
+  return clients.get(k);
+}
+
+// Шлюз иногда заставляет модель «вызвать» веб-поиск, которого нет, и весь
+// ответ — эта заглушка. Слушателям её показывать нельзя.
+const isToolStub = (t) =>
+  /^\s*\[(web_search|web_fetch|search|fetch)\b[^\]]*\]/i.test(t) || /not executed: the limit for server-side tool calls/i.test(t);
+
+function buildMessages(text, src, tgt, context, pending) {
   const messages = [];
-  for (const c of context) messages.push({ role: 'user', content: c.ru }, { role: 'assistant', content: c.uz });
+  for (const c of context) messages.push({ role: 'user', content: c.src }, { role: 'assistant', content: c.out });
 
   // Какие термины словаря прозвучали — рядом с куском: словарь длинный, и
   // прямая подсказка надёжнее, чем надежда, что модель сама сопоставит падеж.
-  const terms = findTerms([...pending, text].join(' '));
+  const terms = findTerms([...pending, text].join(' '), 20, src)
+    .map((t) => termLine(t, src, tgt))
+    .filter(Boolean);
   let content = text;
   if (pending.length) content = `<начало>\n${pending.join(' ')}\n</начало>\n\n${content}`;
-  if (terms.length)
-    content += `\n\n<термины>\n${terms.map((t) => `${t.ru} — ${t.uz}${t.en ? ` (${t.en})` : ''}`).join('\n')}\n</термины>`;
+  if (terms.length) content += `\n\n<термины>\n${terms.join('\n')}\n</термины>`;
   messages.push({ role: 'user', content });
+  return messages;
+}
 
-  const request = (fast) => {
-    const betas = [];
-    if (v.fallbacks) betas.push('server-side-fallback-2026-07-01');
-    if (fast) betas.push('fast-mode-2026-02-01');
-    const params = {
-      model: v.model,
-      max_tokens: 4000,
-      system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
-      messages,
-      // Перевод короткого куска не требует долгих размышлений, а каждая
-      // лишняя секунда — это субтитр, отстающий от лектора.
-      ...(v.effort && { output_config: { effort: v.effort } }),
-      ...(v.fallbacks && { fallbacks: 'default' }),
-      ...(fast && { speed: 'fast' }),
-    };
-    return betas.length ? client.beta.messages.create({ ...params, betas }) : client.messages.create(params);
+async function callModel(client, p, v, messages, system, fast) {
+  const gateway = p.name === 'gateway';
+  const betas = [];
+  // Беты шлюз не пропускает — там без серверного отката и без беты быстрого режима.
+  if (v.fallbacks && !gateway) betas.push('server-side-fallback-2026-07-01');
+  if (fast && !gateway) betas.push('fast-mode-2026-02-01');
+  const params = {
+    model: v.model,
+    max_tokens: 4000,
+    system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
+    messages,
+    ...(v.effort && { output_config: { effort: v.effort } }),
+    ...(v.thinking && { thinking: v.thinking }),
+    ...(v.fallbacks && !gateway && { fallbacks: 'default' }),
+    ...(fast && !gateway && { speed: 'fast' }),
+    ...(v.speed && { speed: v.speed }),
   };
+  return betas.length ? client.beta.messages.create({ ...params, betas }) : client.messages.create(params);
+}
 
-  let res;
-  let fastUsed = !!v.fast;
-  try {
-    res = await request(fastUsed);
-  } catch (e) {
-    // У быстрого режима свой лимит запросов: упёрлись — переводим обычным.
-    if (!(fastUsed && e instanceof Anthropic.RateLimitError)) throw e;
-    fastUsed = false;
-    res = await request(false);
+async function translate(text, src, tgt, context, pending, variantName) {
+  const list = providers();
+  if (!list.length) throw new Error('ANTHROPIC_API_KEY не задан на сервере');
+  const v = VARIANTS[variantName];
+  const messages = buildMessages(text, src, tgt, context, pending);
+  const system = systemPrompt(src, tgt);
+
+  const now = Date.now();
+  const live = list.filter((p) => !(downUntil.get(p.name) > now));
+  const order = live.length ? live : list;
+
+  let lastErr;
+  for (let i = 0; i < order.length; i++) {
+    const p = order[i];
+    const client = clientFor(p, i === order.length - 1);
+    let res;
+    let fastUsed = !!v.fast;
+    try {
+      try {
+        res = await callModel(client, p, v, messages, system, fastUsed);
+      } catch (e) {
+        // У быстрого режима свой лимит запросов: упёрлись — переводим обычным.
+        if (!(fastUsed && e instanceof Anthropic.RateLimitError)) throw e;
+        fastUsed = false;
+        res = await callModel(client, p, v, messages, system, false);
+      }
+      // Отказ модели — это про текст, а не про того, кто переводит:
+      // у другого будет тот же отказ.
+      if (res.stop_reason === 'refusal') throw Object.assign(new Error('модель отказалась переводить этот кусок'), { final: true });
+      const out = res.content
+        .filter((b) => b.type === 'text')
+        .map((b) => b.text)
+        .join('')
+        .trim();
+      if (!out) throw new Error('модель вернула пустой перевод');
+      if (isToolStub(out)) throw new Error('шлюз вернул заглушку вместо перевода');
+
+      downUntil.delete(p.name);
+      // Кэш: запись дороже обычного входа в 1.25 раза, чтение — дешевле в
+      // 10–20 раз, в зависимости от модели.
+      const u = res.usage ?? {};
+      const tokens = {
+        in: u.input_tokens ?? 0,
+        out: u.output_tokens ?? 0,
+        cacheWrite: u.cache_creation_input_tokens ?? 0,
+        cacheRead: u.cache_read_input_tokens ?? 0,
+      };
+      const [pin, pout, read] = fastUsed ? v.price : VARIANTS[v.fast ? 'claude-opus-5' : variantName].price;
+      const cost = ((tokens.in + tokens.cacheWrite * 1.25 + tokens.cacheRead * read) * pin + tokens.out * pout) / 1e6;
+      return { out, cost, tokens, fast: fastUsed, provider: p.name };
+    } catch (e) {
+      lastErr = e;
+      if (e.final) break;
+      if (i < order.length - 1) downUntil.set(p.name, Date.now() + DOWN_MS);
+    }
   }
-
-  if (res.stop_reason === 'refusal') throw new Error('модель отказалась переводить этот кусок');
-  const uz = res.content
-    .filter((b) => b.type === 'text')
-    .map((b) => b.text)
-    .join('')
-    .trim();
-  if (!uz) throw new Error('модель вернула пустой перевод');
-
-  // Кэш: запись дороже обычного входа в 1.25 раза, чтение — в 10 раз дешевле.
-  const u = res.usage ?? {};
-  const tokens = {
-    in: u.input_tokens ?? 0,
-    out: u.output_tokens ?? 0,
-    cacheWrite: u.cache_creation_input_tokens ?? 0,
-    cacheRead: u.cache_read_input_tokens ?? 0,
-  };
-  const [pin, pout] = fastUsed ? v.price : VARIANTS[v.fast ? 'claude-opus-5' : variantName].price;
-  const cost = ((tokens.in + tokens.cacheWrite * 1.25 + tokens.cacheRead * 0.1) * pin + tokens.out * pout) / 1e6;
-  return { uz, cost, tokens, fast: fastUsed };
+  throw lastErr;
 }
 
 function describe(e) {
@@ -308,6 +395,9 @@ function describe(e) {
   }
   return String(e?.message ?? e).slice(0, 300);
 }
+
+// Кусок без смысла (шум, «ээ») модель помечает ∅.
+const isEmpty = (s) => /^[∅\s.]*$/.test(s);
 
 export default async function handler(req) {
   if (req.method !== 'POST') return new Response('method not allowed', { status: 405 });
@@ -341,6 +431,10 @@ export default async function handler(req) {
   const text = String(body.text ?? '').trim().slice(0, 2000);
   if (!text) return new Response('empty', { status: 400 });
 
+  const langs = languages(body);
+  if (langs.error) return new Response(langs.error, { status: 400 });
+  const { src, targets } = langs;
+
   // Модель можно переопределить на запрос — только из списка VARIANTS: так
   // eval.mjs сравнивает модели на одном и том же проде.
   const variant = VARIANTS[body.model] ? body.model : DEFAULT_VARIANT;
@@ -365,35 +459,55 @@ export default async function handler(req) {
     .then((r) => r[0])
     .catch(() => null);
 
-  let uz = text;
-  let cost = 0;
-  let tokens = null;
-  let fast = false;
-  let error = null;
-  let skip = false;
+  const pending = cleanPending(body.pending);
   const modelStarted = Date.now();
+  const results = {};
   if (count !== null && count > DAILY_LIMIT) {
-    error = `дневной лимит ${DAILY_LIMIT} фраз исчерпан`;
+    for (const t of targets) results[t] = { error: `дневной лимит ${DAILY_LIMIT} фраз исчерпан` };
   } else {
-    try {
-      ({ uz, cost, tokens, fast } = await translate(text, cleanContext(body.context), cleanPending(body.pending), variant));
-    } catch (e) {
-      error = describe(e);
-    }
+    await Promise.all(
+      targets.map((t) =>
+        translate(text, src, t, cleanContext(body.context, t), pending, variant).then(
+          (r) => (results[t] = r),
+          (e) => (results[t] = { error: describe(e) }),
+        ),
+      ),
+    );
   }
   const modelMs = Date.now() - modelStarted;
 
-  // Кусок без смысла (шум, «ээ») модель помечает ∅: в ленту и в Zoom он не
-  // идёт, иначе слушатели прочли бы извинения модели вместо субтитра.
-  if (!error && /^[∅\s.]*$/.test(uz)) skip = true;
-  if (skip)
-    return json({ ru: text, uz: '', skip: true, ms: Date.now() - started, modelMs, cost, tokens, model: variant, count });
+  const ok = targets.filter((t) => !results[t].error);
+  const cost = ok.reduce((s, t) => s + results[t].cost, 0);
+  const tokens = ok.length
+    ? ok.reduce(
+        (s, t) => {
+          for (const k of Object.keys(s)) s[k] += results[t].tokens[k];
+          return s;
+        },
+        { in: 0, out: 0, cacheWrite: 0, cacheRead: 0 },
+      )
+    : null;
+  const provider = ok.length ? [...new Set(ok.map((t) => results[t].provider))].join('+') : null;
 
-  // В ленту уходит признак «это не перевод», а не текст ошибки: слушателям
-  // внутренности сервера ни к чему, а вот знать, что перед ними русский
-  // оригинал, а не узбекский перевод, — обязательно.
-  const line = { ru: text, uz: error ? text : uz, at: Date.now() };
-  if (error) line.raw = true;
+  // Шум в ленту и в Zoom не идёт, иначе слушатели прочли бы извинения модели
+  // вместо субтитра. Решает основной язык перевода.
+  if (ok.includes(targets[0]) && isEmpty(results[targets[0]].out))
+    return json({ ru: text, uz: '', skip: true, ms: Date.now() - started, modelMs, cost, tokens, model: variant, provider, count });
+
+  const tr = {};
+  for (const t of ok) if (!isEmpty(results[t].out)) tr[t] = results[t].out;
+  const fail = targets.filter((t) => !tr[t]);
+  const errors = Object.fromEntries(targets.filter((t) => results[t].error).map((t) => [t, results[t].error]));
+
+  // Строка ленты. ru — исходный текст (имя поля историческое: так его читают
+  // страницы слушателей, открытые до появления языков), uz — то, что такая
+  // страница покажет переводом. Признак «это не перевод» — raw, без текста
+  // ошибки: слушателям внутренности сервера ни к чему, а вот знать, что
+  // перед ними оригинал, а не перевод, — обязательно.
+  const primary = tr.uz ?? tr[targets[0]];
+  const line = { ru: text, uz: primary ?? text, src, to: targets, tr, at: Date.now() };
+  if (!primary) line.raw = true;
+  if (fail.length) line.fail = fail;
   if (seq !== undefined) line.seq = seq;
   if (sid) line.sid = sid;
   if (body.start === true) line.start = true;
@@ -416,13 +530,15 @@ export default async function handler(req) {
     ...line,
     ms: Date.now() - started,
     modelMs,
-    error,
+    error: Object.values(errors)[0] ?? null,
+    errors,
     storeError,
     total,
     cost,
     tokens,
     model: variant,
-    fast,
+    provider,
+    fast: ok.some((t) => results[t].fast),
     region: process.env.VERCEL_REGION ?? null,
     count,
     limit: DAILY_LIMIT,

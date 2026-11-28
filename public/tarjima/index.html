@@ -4,51 +4,97 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex, nofollow" />
-		<title>Переводчик — преподаватель</title>
+		<meta name="theme-color" content="#111111" />
+		<title>Tarjima — преподаватель</title>
 		<style>
-			:root { color-scheme: dark; }
+			:root {
+				color-scheme: dark;
+				--bg: #111; --card: #ffffff08; --line: #ffffff1c; --text: #E8E5DD; --muted: #8E8A81; --dim: #6E6A62;
+				--accent: #A58A62; --ok: #5E9E5E; --bad: #C4564A; --warn: #C9A24A;
+			}
 			* { box-sizing: border-box; }
 			[hidden] { display: none !important; }
-			body { margin: 0; padding: 24px; font: 16px/1.6 system-ui, sans-serif; background: #111; color: #E8E5DD; }
-			.wrap { max-width: 820px; margin: 0 auto; }
-			h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 4px; }
-			.sub { color: #8E8A81; font-size: .85rem; margin: 0 0 22px; }
-			input, button { font: inherit; }
-			input {
-				background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 10px;
-				color: #E8E5DD; padding: 12px 14px; width: 220px; max-width: 100%;
-			}
-			button {
-				font-weight: 600; cursor: pointer; border: 0; border-radius: 999px;
-				padding: 14px 32px; background: #A58A62; color: #17130A;
-			}
-			button.stop { background: #6E2B2B; color: #fff; }
-			button.ghost { background: none; color: #B9B5AC; border: 1px solid #ffffff26; padding: 13px 20px; font-weight: 500; }
-			button:disabled { opacity: .4; cursor: default; }
-			.bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-			.link { margin: 14px 0 0; font-size: .85rem; color: #8E8A81; }
-			a { color: #A58A62; }
-			.state { margin: 18px 0 0; padding: 12px 16px; border-left: 2px solid #A58A62; background: #ffffff0a; font-size: .9rem; }
-			.state.err { border-color: #C4564A; }
-			.stats { margin: 8px 0 0; font-size: .78rem; color: #6E6A62; font-variant-numeric: tabular-nums; min-height: 1.3em; }
-			.live { min-height: 2.4em; margin: 14px 0; color: #8E8A81; font-style: italic; }
-			.row { border-top: 1px solid #ffffff14; padding: 12px 0; }
-			.row.raw { border-left: 2px solid #C4564A; padding-left: 12px; }
-			.ru { color: #B9B5AC; font-size: .9rem; }
-			.uz { margin-top: 4px; font-size: 1.05rem; }
-			.row.raw .uz { color: #8E8A81; }
-			.ms { float: right; color: #6E6A62; font-size: .75rem; font-variant-numeric: tabular-nums; }
+			body { margin: 0; padding: 20px 16px 48px; font: 16px/1.55 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+			.wrap { max-width: 860px; margin: 0 auto; }
+			input, button, select { font: inherit; color: inherit; }
+			a { color: var(--accent); }
 			code { background: #ffffff14; padding: 2px 6px; border-radius: 5px; font-size: .85em; }
 
-			.zoom { margin: 16px 0 0; padding: 12px 16px; border: 1px solid #ffffff1f; border-radius: 12px; font-size: .88rem; }
-			.zoom summary { cursor: pointer; font-weight: 600; color: #E8E5DD; }
-			.zoom ol { margin: 10px 0 12px; padding-left: 20px; color: #B9B5AC; }
-			.zoom li { margin: 4px 0; }
-			.zoom input { width: 100%; }
-			.zoom .hint { margin: 8px 0 0; font-size: .78rem; color: #6E6A62; }
-			#zoomState { font-weight: 400; color: #8E8A81; }
-			#zoomState.ok { color: #5E9E5E; }
-			#zoomState.bad { color: #C4564A; }
+			/* Шапка: имя и одно состояние — то, что важно видеть краем глаза во время лекции. */
+			.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+			.brand { font-weight: 650; letter-spacing: .02em; }
+			.brand small { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); letter-spacing: 0; }
+			.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: .82rem; color: var(--muted); white-space: nowrap; }
+			.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+			.pill.on i { background: var(--ok); box-shadow: 0 0 0 4px #5e9e5e33; }
+			.pill.on { color: var(--text); }
+			.pill.warn i { background: var(--warn); }
+			.pill.bad i { background: var(--bad); }
+
+			.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+			.label { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+
+			/* Языки */
+			.langs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: end; }
+			.arrow { color: var(--dim); padding-bottom: 10px; font-size: 1.2rem; }
+			.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+			.seg button {
+				cursor: pointer; border: 1px solid var(--line); background: none; border-radius: 999px;
+				padding: 9px 14px; font-weight: 500; color: #B9B5AC;
+			}
+			.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #17130A; }
+			.seg button:disabled { opacity: .3; cursor: default; }
+			.seg button:focus-visible, .mic:focus-visible, .tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+			.hint { margin: 10px 0 0; font-size: .8rem; color: var(--dim); }
+			@media (max-width: 620px) {
+				.langs { grid-template-columns: 1fr; }
+				.arrow { display: none; }
+			}
+
+			/* Главная кнопка и уровень микрофона */
+			.stage { display: flex; gap: 18px; align-items: center; }
+			.mic {
+				--lvl: 0; flex: none; width: 112px; height: 112px; border-radius: 50%; border: 0; cursor: pointer;
+				background: var(--accent); color: #17130A; font-weight: 650; font-size: 1rem;
+				box-shadow: 0 0 0 calc(var(--lvl) * 18px) #a58a6233;
+				transition: box-shadow .08s linear, background .2s;
+			}
+			.mic.live { background: #6E2B2B; color: #fff; box-shadow: 0 0 0 calc(var(--lvl) * 18px) #c4564a44; }
+			.mic:disabled { opacity: .4; cursor: default; }
+			.live-text { flex: 1; min-height: 3.2em; color: var(--muted); font-style: italic; }
+			.live-text b { font-style: normal; color: var(--text); font-weight: 500; }
+			.state { margin-top: 12px; padding: 10px 14px; border-left: 2px solid var(--accent); background: #ffffff0a; font-size: .9rem; border-radius: 0 8px 8px 0; }
+			.state.err { border-color: var(--bad); }
+			.stats { margin-top: 8px; font-size: .78rem; color: var(--dim); font-variant-numeric: tabular-nums; min-height: 1.3em; }
+
+			/* Инструменты */
+			.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+			.tool { cursor: pointer; background: none; border: 1px solid var(--line); color: #B9B5AC; border-radius: 999px; padding: 9px 16px; font-weight: 500; }
+			.tool:hover { border-color: #ffffff40; }
+			.share { margin: 12px 0 0; font-size: .85rem; color: var(--muted); word-break: break-all; }
+			details.box { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; font-size: .88rem; }
+			details.box summary { cursor: pointer; font-weight: 600; }
+			details.box ol { margin: 10px 0 12px; padding-left: 20px; color: #B9B5AC; }
+			details.box li { margin: 4px 0; }
+			.field {
+				background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 10px; padding: 11px 13px; width: 100%;
+			}
+			.keyrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+			.keyrow .field { width: 240px; max-width: 100%; }
+			.muted { color: var(--muted); font-size: .85rem; }
+			#zoomState { font-weight: 400; color: var(--muted); }
+			#zoomState.ok { color: var(--ok); }
+			#zoomState.bad { color: var(--bad); }
+
+			/* Журнал */
+			#log { margin-top: 6px; }
+			.row { border-top: 1px solid #ffffff14; padding: 12px 0; }
+			.row .src { color: #B9B5AC; font-size: .9rem; }
+			.row .tr { margin-top: 4px; font-size: 1.05rem; display: flex; gap: 8px; }
+			.row .tr.fail { color: var(--muted); }
+			.row .tr.fail .t::after { content: ' — не переведено'; color: var(--bad); font-size: .8rem; }
+			.tag { flex: none; font-size: .66rem; letter-spacing: .08em; color: var(--accent); border: 1px solid #a58a6266; border-radius: 4px; padding: 1px 5px; height: fit-content; margin-top: 4px; }
+			.ms { float: right; color: var(--dim); font-size: .75rem; font-variant-numeric: tabular-nums; }
 
 			/* Экран для слушателей: его показывают в Zoom через демонстрацию. */
 			#overlay {
@@ -62,45 +108,77 @@
 			.ov-title { margin-top: 3vmin; font-size: clamp(1.4rem, 4vmin, 2.6rem); font-weight: 600; letter-spacing: .01em; }
 			.ov-url { margin-top: 1vmin; font-size: clamp(1rem, 3vmin, 1.8rem); word-break: break-all; }
 			.ov-hint { margin-top: 3vmin; font-size: .8rem; color: #8E8A81; }
+			@media (prefers-reduced-motion: reduce) { .mic { transition: none; } }
 		</style>
 	</head>
 	<body>
 		<div class="wrap">
-			<h1>Переводчик речи — страница преподавателя</h1>
-			<p class="sub">
-				Распознаёт русскую речь и переводит на узбекский субтитрами. Нужен <b>Chrome</b> —
-				в Brave распознавание речи отключено.
-			</p>
-
-			<div class="bar">
-				<input id="key" type="password" placeholder="Ключ преподавателя" autocomplete="current-password" />
-				<button id="go">Начать</button>
-				<button id="reset" class="ghost" title="Убрать прежние фразы у слушателей">Новое занятие</button>
-				<button id="screen" class="ghost" title="QR-код и ссылка — показать в Zoom">Экран для слушателей</button>
+			<div class="top">
+				<div class="brand">Tarjima <small>живой перевод лекции субтитрами</small></div>
+				<span class="pill" id="pill" role="status"><i></i><span id="pillText">Готов</span></span>
 			</div>
-			<p class="link">Ссылка слушателям: <a id="viewLink" target="_blank" rel="noopener"></a></p>
 
-			<details class="zoom" id="zoomBox">
-				<summary>Субтитры прямо в Zoom <span id="zoomState"></span></summary>
-				<ol>
-					<li>Начните встречу в Zoom как организатор.</li>
-					<li>Внизу у кнопки <b>«Показать субтитры»</b> нажмите стрелку → <b>«Настроить ручного титровальщика»</b> → <b>«Копировать API token»</b>.</li>
-					<li>Вставьте его сюда. Слушатели включают субтитры кнопкой <b>CC</b> в своём Zoom — второй экран не нужен.</li>
-				</ol>
-				<input id="zoom" type="password" placeholder="API token Zoom" autocomplete="off" spellcheck="false" />
-				<p class="hint">Токен действует только в этой встрече — в новой скопируйте заново. В сессионных залах у каждого зала свой токен.</p>
-			</details>
+			<section class="card" aria-labelledby="langTitle">
+				<h2 class="label" id="langTitle">Языки</h2>
+				<div class="langs">
+					<div>
+						<div class="muted" id="srcLbl">Я говорю</div>
+						<div class="seg" id="src" role="group" aria-labelledby="srcLbl"></div>
+					</div>
+					<div class="arrow" aria-hidden="true">→</div>
+					<div>
+						<div class="muted" id="toLbl">Субтитры <span class="muted">(можно два)</span></div>
+						<div class="seg" id="to" role="group" aria-labelledby="toLbl"></div>
+					</div>
+				</div>
+				<p class="hint" id="langHint"></p>
+			</section>
 
-			<div class="state" id="state">Введите ключ и нажмите «Начать».</div>
-			<div class="stats" id="stats"></div>
-			<div class="live" id="live"></div>
-			<div id="log"></div>
+			<section class="card">
+				<div class="stage">
+					<button class="mic" id="go" aria-describedby="state">Начать</button>
+					<div class="live-text" id="live" aria-live="off">Нажмите «Начать» и скажите пару фраз — перевод появится ниже. Проверку потом сотрёт «Новое занятие».</div>
+				</div>
+				<div class="state" id="state" role="status">Нужен Google Chrome — в Brave и Safari распознавание речи не работает.</div>
+				<div class="stats" id="stats"></div>
+			</section>
+
+			<section class="card">
+				<div class="tools">
+					<button class="tool" id="screen" title="QR-код и ссылка — показать в Zoom демонстрацией экрана">Экран для слушателей</button>
+					<button class="tool" id="copy">Скопировать ссылку</button>
+					<button class="tool" id="reset" title="Убрать прежние фразы у слушателей">Новое занятие</button>
+				</div>
+				<p class="share">Слушатели: <a id="viewLink" target="_blank" rel="noopener"></a></p>
+
+				<details class="box" id="zoomBox">
+					<summary>Субтитры прямо в Zoom <span id="zoomState"></span></summary>
+					<ol>
+						<li>Начните встречу в Zoom как организатор.</li>
+						<li>Внизу у кнопки <b>«Показать субтитры»</b> нажмите стрелку → <b>«Настроить ручного титровальщика»</b> → <b>«Копировать API token»</b>.</li>
+						<li>Вставьте его сюда. Слушатели включают субтитры кнопкой <b>CC</b> в своём Zoom — второй экран не нужен.</li>
+					</ol>
+					<input class="field" id="zoom" type="password" placeholder="API token Zoom" autocomplete="off" spellcheck="false" />
+					<p class="hint" id="zoomLangHint"></p>
+					<p class="hint">Токен действует только в этой встрече — в новой скопируйте заново. В сессионных залах у каждого зала свой токен.</p>
+				</details>
+
+				<details class="box" id="keyBox">
+					<summary>Ключ преподавателя <span class="muted" id="keyState"></span></summary>
+					<div class="keyrow" style="margin-top:10px">
+						<input class="field" id="key" type="password" placeholder="Ключ преподавателя" autocomplete="current-password" />
+						<span class="muted">Хранится только в этом браузере.</span>
+					</div>
+				</details>
+			</section>
+
+			<div id="log" aria-label="Переведённые фразы"></div>
 		</div>
 
 		<div id="overlay" hidden>
 			<div class="ov">
 				<div id="qr"></div>
-				<div class="ov-title">O‘zbekcha subtitrlar · Субтитры на узбекском</div>
+				<div class="ov-title" id="ovTitle"></div>
 				<div class="ov-url" id="bigUrl"></div>
 				<div class="ov-hint">Нажмите, чтобы закрыть</div>
 			</div>
@@ -115,32 +193,143 @@
 			const live = $('live');
 			const log = $('log');
 
-			// Комната берётся из ?room=..., чтобы можно было вести два потока
-			// одновременно и они не смешались.
-			const room = new URLSearchParams(location.search).get('room') || 'main';
-			const viewUrl = location.origin + '/tarjima/view.html' +
-				(room === 'main' ? '' : '?room=' + encodeURIComponent(room));
-			const shortUrl = viewUrl.replace(/^https?:\/\/(www\.)?/, '');
-			$('viewLink').href = viewUrl;
-			$('viewLink').textContent = shortUrl;
-
 			const saved = {
 				get(k) { try { return localStorage.getItem(k); } catch { return null; } },
 				set(k, v) { try { localStorage.setItem(k, v); } catch {} },
 			};
+
+			// ——— Языки ———
+			// asr — код распознавания Chrome; tag — подпись в журнале.
+			const LANG = {
+				ru: { asr: 'ru-RU', label: 'Русский', tag: 'RU' },
+				en: { asr: 'en-US', label: 'English', tag: 'EN' },
+				uz: { asr: 'uz-UZ', label: 'O‘zbekcha', tag: 'UZ' },
+			};
+			const CODES = Object.keys(LANG);
+			const DEFAULT_TO = { ru: ['uz'], en: ['uz'], uz: ['ru'] };
+			// Пометка в Zoom, если перевода нет и идёт оригинал: в Zoom нет
+			// цвета, только текст, — поэтому словами и на языке субтитров.
+			const RAW_NOTE = {
+				uz: { ru: '[rus tilida]', en: '[ingliz tilida]' },
+				ru: { en: '[на английском]', uz: '[на узбекском]' },
+				en: { ru: '[in Russian]', uz: '[in Uzbek]' },
+			};
+
+			// Выбор языков: из адреса (?from=en&to=uz,ru — удобно держать
+			// закладку на каждый курс), иначе как в прошлый раз, иначе RU → UZ.
+			const params = new URLSearchParams(location.search);
+			let src = [params.get('from'), saved.get('tarjima:src')].find((x) => LANG[x]) || 'ru';
+			let targets = (() => {
+				const fromUrl = (params.get('to') || '').split(',').filter((x) => LANG[x] && x !== src);
+				if (fromUrl.length) return fromUrl.slice(0, 2);
+				try {
+					const t = JSON.parse(saved.get('tarjima:to') || 'null').filter((x) => LANG[x] && x !== src);
+					if (t.length) return t.slice(0, 2);
+				} catch {}
+				return DEFAULT_TO[src];
+			})();
+
+			function renderLangs() {
+				$('src').innerHTML = '';
+				$('to').innerHTML = '';
+				for (const c of CODES) {
+					const b = document.createElement('button');
+					b.textContent = LANG[c].label;
+					b.setAttribute('aria-pressed', String(c === src));
+					b.onclick = () => setSrc(c);
+					$('src').append(b);
+
+					const t = document.createElement('button');
+					t.textContent = LANG[c].label;
+					t.disabled = c === src;
+					t.setAttribute('aria-pressed', String(targets.includes(c)));
+					t.onclick = () => toggleTarget(c);
+					$('to').append(t);
+				}
+				const names = targets.map((t) => LANG[t].label).join(' и ');
+				$('langHint').textContent =
+					LANG[src].label + ' → ' + names + '. Слушатели выбирают язык у себя на странице' +
+					(targets.length > 1 ? '; в Zoom уходит первый — ' + LANG[targets[0]].label + '.' : '.');
+				$('zoomLangHint').textContent = 'В Zoom идут субтитры на языке: ' + LANG[targets[0]].label + '.';
+				$('ovTitle').textContent = targets.map((t) => OV_TITLE[t]).join(' · ');
+				saved.set('tarjima:src', src);
+				saved.set('tarjima:to', JSON.stringify(targets));
+			}
+			const OV_TITLE = { uz: 'O‘zbekcha subtitrlar', ru: 'Субтитры на русском', en: 'English subtitles' };
+
+			function setSrc(c) {
+				if (c === src) return;
+				src = c;
+				targets = targets.filter((t) => t !== src);
+				if (!targets.length) targets = DEFAULT_TO[src].slice();
+				renderLangs();
+				// Смена языка во время лекции: распознавание перезапускается на
+				// новом языке. Уже сказанное уходит на перевод с прежним языком —
+				// у каждого куска свой.
+				if (running) {
+					note('Язык речи: ' + LANG[src].label + '. Перезапускаю распознавание…');
+					try { rec.stop(); } catch {}
+				}
+			}
+			function toggleTarget(c) {
+				if (targets.includes(c)) {
+					if (targets.length === 1) return; // хотя бы один язык субтитров
+					targets = targets.filter((t) => t !== c);
+				} else {
+					targets = [...targets, c].slice(-2);
+				}
+				renderLangs();
+			}
+
+			// ——— Ссылка для слушателей ———
+			// Комната из ?room=..., чтобы два потока одновременно не смешались.
+			const room = params.get('room') || 'main';
+			const viewUrl = location.origin + '/tarjima/view.html' + (room === 'main' ? '' : '?room=' + encodeURIComponent(room));
+			const shortUrl = viewUrl.replace(/^https?:\/\/(www\.)?/, '');
+			$('viewLink').href = viewUrl;
+			$('viewLink').textContent = shortUrl;
+			$('copy').onclick = async () => {
+				try {
+					await navigator.clipboard.writeText(viewUrl);
+					$('copy').textContent = 'Скопировано ✓';
+					setTimeout(() => ($('copy').textContent = 'Скопировать ссылку'), 1800);
+				} catch {
+					prompt('Ссылка для слушателей', viewUrl);
+				}
+			};
+
+			// ——— Ключ ———
 			keyBox.value = saved.get('tarjima:key') || '';
-			keyBox.onchange = () => saved.set('tarjima:key', keyBox.value);
+			function keyTyped() {
+				saved.set('tarjima:key', keyBox.value);
+				$('keyState').textContent = keyBox.value ? '· сохранён ✓' : '· не введён';
+			}
+			keyBox.oninput = keyTyped;
+			keyTyped();
+			$('keyBox').open = !keyBox.value;
+			function needKey() {
+				if (keyBox.value) return false;
+				$('keyBox').open = true;
+				keyBox.focus();
+				fail('Сначала введите ключ преподавателя.');
+				return true;
+			}
 
+			// ——— Состояние ———
 			const LISTENING = 'Идёт распознавание. Говорите обычным темпом, делайте паузы между мыслями.';
-
-			function note(text) {
-				state.className = 'state';
-				state.textContent = text;
+			function note(text) { state.className = 'state'; state.textContent = text; }
+			function fail(text) { state.className = 'state err'; state.textContent = text; }
+			function pill(kind, text) {
+				$('pill').className = 'pill ' + kind;
+				$('pillText').textContent = text;
 			}
-			function fail(text) {
-				state.className = 'state err';
-				state.textContent = text;
+			function pillNow() {
+				if (!navigator.onLine) return pill('bad', 'Нет интернета');
+				if (!running) return pill('', 'Готов');
+				pill(recActive ? 'on' : 'warn', recActive ? 'Слушаю · ' + LANG[src].tag : 'Переподключаю…');
 			}
+			addEventListener('online', () => { pillNow(); if (running) note('Интернет вернулся. ' + LISTENING); });
+			addEventListener('offline', () => { pillNow(); fail('Пропал интернет: куски не уходят на перевод. Распознавание продолжится, как только связь вернётся.'); });
 
 			if (!SR || navigator.brave) {
 				fail(navigator.brave
@@ -151,13 +340,15 @@
 
 			/** Человеческое объяснение ошибки перевода — преподавателю некогда читать логи. */
 			function explain(error) {
-				const after = ' Слушатели пока видят русский текст с пометкой «перевод не сработал».';
+				const after = ' Слушатели пока видят оригинал с пометкой «перевод не сработал».';
 				if (/credit balance/i.test(error))
 					return 'На счёте API закончились деньги — пополните баланс в console.anthropic.com.' + after;
 				if (/лимит/.test(error))
-					return 'Исчерпан ' + error.replace(/^дневной /, 'дневной ') + '. Поднять — переменная TARJIMA_DAILY_LIMIT в Vercel.' + after;
+					return 'Исчерпан ' + error + '. Поднять — переменная TARJIMA_DAILY_LIMIT в Vercel.' + after;
 				if (/ANTHROPIC_API_KEY/.test(error))
 					return 'На сервере не задан ключ перевода ANTHROPIC_API_KEY.' + after;
+				if (/\b40[13]\b|authentication|permission/i.test(error))
+					return 'Ключ перевода не принят — возможно, истёк. Проверьте TARJIMA_API_KEY и ANTHROPIC_API_KEY в Vercel.' + after;
 				return 'Перевод не удался: ' + error + '.' + after;
 			}
 
@@ -165,26 +356,38 @@
 			// Отставание — от последнего слова куска до готового перевода на
 			// этой странице. Слушатель на view.html видит перевод ещё примерно
 			// на секунду позже, в Zoom — на время доставки Zoom.
-			const stats = { n: 0, cost: 0, lags: [] };
+			const stats = { n: 0, cost: 0, lags: [], via: '' };
 			function renderStats() {
 				if (!stats.n) return ($('stats').textContent = '');
 				const s = [...stats.lags].sort((a, b) => a - b);
 				const median = s.length ? s[Math.floor(s.length / 2)] : 0;
 				$('stats').textContent =
 					stats.n + ' кусков · перевод отстаёт от речи на ' + (median / 1000).toFixed(1) +
-					' с (медиана) · ≈ $' + stats.cost.toFixed(2) + ' за занятие (оценка)';
+					' с (медиана) · ≈ $' + stats.cost.toFixed(2) + ' за занятие (оценка)' +
+					(stats.via ? ' · через ' + (stats.via === 'gateway' ? 'шлюз бота' : stats.via === 'anthropic' ? 'Anthropic' : stats.via) : '');
 			}
 
 			// Строки журнала — по порядку речи, новые сверху, даже если ответы
 			// пришли вразнобой.
 			function show(it) {
 				const row = document.createElement('div');
-				row.className = 'row' + (it.raw ? ' raw' : '');
+				row.className = 'row';
 				row.dataset.seq = it.seq;
-				row.innerHTML = '<span class="ms"></span><div class="ru"></div><div class="uz"></div>';
-				row.querySelector('.ms').textContent = (it.lag / 1000).toFixed(1) + ' с';
-				row.querySelector('.ru').textContent = it.ru;
-				row.querySelector('.uz').textContent = it.raw ? 'не переведено' : it.uz;
+				const ms = document.createElement('span');
+				ms.className = 'ms';
+				ms.textContent = (it.lag / 1000).toFixed(1) + ' с';
+				const srcEl = document.createElement('div');
+				srcEl.className = 'src';
+				srcEl.textContent = LANG[it.src].tag + ' · ' + it.ru;
+				row.append(ms, srcEl);
+				for (const t of it.to) {
+					const line = document.createElement('div');
+					line.className = 'tr' + (it.tr[t] ? '' : ' fail');
+					line.innerHTML = '<span class="tag"></span><span class="t"></span>';
+					line.querySelector('.tag').textContent = LANG[t].tag;
+					line.querySelector('.t').textContent = it.tr[t] || '';
+					row.append(line);
+				}
 				const after = [...log.children].find((r) => Number(r.dataset.seq) < it.seq);
 				log.insertBefore(row, after ?? null);
 				while (log.children.length > 40) log.lastChild.remove();
@@ -197,25 +400,28 @@
 			// Zoom — здесь, в flushZoom.
 			const sid = Math.random().toString(36).slice(2, 10);
 			let nextSeq = 0;
-			const items = []; // по порядку речи: { seq, ru, state: wait|done|lost, uz, raw, lag, sentAt }
+			const items = []; // по порядку речи: { seq, ru, src, to, state: wait|done|lost|skip, tr, lag, sentAt }
 
-			function send(words, lastWordAt, start) {
+			function send(words, lastWordAt, start, lang) {
 				const ru = words.join(' ').trim();
 				if (!ru) return;
-				const done = items.filter((i) => i.state === 'done' && !i.raw);
-				const pending = items.filter((i) => i.state === 'wait').map((i) => i.ru);
-				const it = { seq: nextSeq++, ru, state: 'wait', sentAt: Date.now(), lastWordAt };
+				// Контекст — только куски на том же языке речи: русская фраза в
+				// контексте английской сбила бы перевод.
+				const done = items.filter((i) => i.state === 'done' && i.src === lang && Object.keys(i.tr).length);
+				const pending = items.filter((i) => i.state === 'wait' && i.src === lang).map((i) => i.ru);
+				const to = targets.slice();
+				const it = { seq: nextSeq++, ru, src: lang, to, tr: {}, state: 'wait', sentAt: Date.now(), lastWordAt };
 				items.push(it);
 				post(it, {
-					text: ru, room, key: keyBox.value, sid, seq: it.seq, start,
-					context: done.slice(-4).map((i) => ({ ru: i.ru, uz: i.uz })),
+					text: ru, src: lang, to, room, key: keyBox.value, sid, seq: it.seq, start,
+					context: done.slice(-4).map((i) => ({ text: i.ru, tr: i.tr })),
 					pending: pending.slice(-2),
 				});
 			}
 
-			async function post(it, body) {
+			async function post(it, body, attempt = 0) {
 				const ctl = new AbortController();
-				const timer = setTimeout(() => ctl.abort(), 20000);
+				const timer = setTimeout(() => ctl.abort(), 15000);
 				try {
 					const r = await fetch('/api/tarjima/say', {
 						method: 'POST',
@@ -223,14 +429,20 @@
 						body: JSON.stringify(body),
 						signal: ctl.signal,
 					});
-					if (r.status === 401) { it.state = 'lost'; return fail('Неверный ключ преподавателя.'); }
+					if (r.status === 401) { it.state = 'lost'; $('keyBox').open = true; return fail('Неверный ключ преподавателя.'); }
+					// Сбой на стороне сервера — один повтор, пока кусок ещё свеж.
+					if (r.status >= 500 && attempt === 0 && Date.now() - it.sentAt < 6000) {
+						clearTimeout(timer);
+						return setTimeout(() => post(it, body, 1), 400);
+					}
 					if (!r.ok) { it.state = 'lost'; return fail('Сервер: ' + r.status + ' ' + (await r.text()).slice(0, 160)); }
 
 					const ev = await r.json();
 					stats.cost += ev.cost || 0;
+					if (ev.provider) stats.via = ev.provider;
 					// Шум без слов: модель пометила — не показываем и в Zoom не шлём.
 					if (ev.skip) { it.state = 'skip'; return renderStats(); }
-					Object.assign(it, { state: 'done', uz: ev.uz, raw: !!ev.raw, lag: Date.now() - it.lastWordAt });
+					Object.assign(it, { state: 'done', tr: ev.tr || (ev.raw ? {} : { uz: ev.uz }), lag: Date.now() - it.lastWordAt });
 					show(it);
 					stats.n++;
 					stats.lags.push(it.lag);
@@ -239,11 +451,16 @@
 
 					if (ev.error) fail(explain(ev.error));
 					else if (ev.storeError) fail('Хранилище: ' + ev.storeError + ' — слушатели этот кусок не увидят.');
-					else if (running) note(LISTENING);
+					else if (running && state.classList.contains('err')) note(LISTENING);
 				} catch (e) {
+					// Сеть моргнула — один повтор: слушатели отбрасывают дубли по номеру.
+					if (attempt === 0 && e.name !== 'AbortError' && Date.now() - it.sentAt < 6000) {
+						clearTimeout(timer);
+						return setTimeout(() => post(it, body, 1), 600);
+					}
 					it.state = 'lost';
 					fail(e.name === 'AbortError'
-						? 'Перевод не пришёл за 20 секунд — кусок пропущен.'
+						? 'Перевод не пришёл за 15 секунд — кусок пропущен.'
 						: 'Сеть: ' + e.message + '. Кусок не отправлен.');
 				} finally {
 					clearTimeout(timer);
@@ -291,15 +508,13 @@
 						zoomHead++;
 						const token = zoomInput.value.trim();
 						if (!token || it.state !== 'done') continue;
+						const lang = it.to[0];
+						const text = it.tr[lang] || (RAW_NOTE[lang][it.src] + ' ' + it.ru);
 						try {
 							const r = await fetch('/api/tarjima/say', {
 								method: 'POST',
 								headers: { 'content-type': 'application/json' },
-								body: JSON.stringify({
-									action: 'zoom', key: keyBox.value, zoom: token,
-									// В Zoom пометки цветом нет — только текст, поэтому она словами.
-									text: it.raw ? '[rus tilida] ' + it.ru : it.uz,
-								}),
+								body: JSON.stringify({ action: 'zoom', key: keyBox.value, zoom: token, text, lang }),
 							});
 							const ev = await r.json();
 							zoomNote(ev);
@@ -320,50 +535,68 @@
 			// Chrome отдаёт фразу целиком только на паузе, и длинное предложение
 			// уходило бы на перевод, когда его уже договорили. Поэтому переводим
 			// по ходу речи: как только набралось 6+ слов, которые Chrome уже не
-			// переписывает, отправляем их куском — лучше перед союзом («что»,
-			// «если», «который»…), где заканчивается мысль. Последние слова
-			// промежуточного результата Chrome ещё исправляет — их придерживаем.
-			const CHUNK_MIN = 6;
-			const CHUNK_MAX = 11;
+			// переписывает, отправляем их куском — лучше перед союзом, где
+			// заканчивается мысль. Последние слова промежуточного результата
+			// Chrome ещё исправляет — их придерживаем.
 			const HOLD = 2;
-			const CUT_BEFORE = new Set([
-				'и', 'а', 'но', 'что', 'чтобы', 'если', 'когда', 'потому', 'поэтому', 'или', 'либо', 'где',
-				'хотя', 'однако', 'причём', 'причем', 'тогда', 'который', 'которая', 'которое', 'которые',
-				'которого', 'которой', 'которому', 'которым', 'которых', 'которую',
-			]);
-
-			// Если союза нет, а кусок уже длинный, режем перед предлогом: там
-			// начинается новая группа слов («…28 дней | после того как…»), а не
-			// посередине оборота.
-			const PREP = new Set([
-				'в', 'во', 'на', 'по', 'для', 'до', 'после', 'при', 'согласно', 'через', 'без', 'от', 'из',
-				'с', 'со', 'к', 'о', 'об', 'между', 'перед', 'против', 'вместо', 'кроме',
-			]);
+			const SPLIT = {
+				ru: {
+					min: 6, max: 11,
+					cut: ['и', 'а', 'но', 'что', 'чтобы', 'если', 'когда', 'потому', 'поэтому', 'или', 'либо', 'где',
+						'хотя', 'однако', 'причём', 'причем', 'тогда', 'который', 'которая', 'которое', 'которые',
+						'которого', 'которой', 'которому', 'которым', 'которых', 'которую'],
+					// Если союза нет, а кусок уже длинный, режем перед предлогом:
+					// там начинается новая группа слов («…28 дней | после того как…»).
+					prep: ['в', 'во', 'на', 'по', 'для', 'до', 'после', 'при', 'согласно', 'через', 'без', 'от', 'из',
+						'с', 'со', 'к', 'о', 'об', 'между', 'перед', 'против', 'вместо', 'кроме'],
+				},
+				en: {
+					min: 6, max: 12,
+					cut: ['and', 'but', 'so', 'because', 'that', 'which', 'who', 'whom', 'whose', 'if', 'when', 'where',
+						'while', 'although', 'though', 'unless', 'however', 'then', 'or', 'until', 'whereas'],
+					// Без «of» и «to»: «Notice | of Claim», «has | to give» — середина оборота.
+					prep: ['in', 'on', 'at', 'for', 'from', 'with', 'by', 'under', 'after', 'before', 'within', 'without',
+						'between', 'against', 'during', 'into', 'through', 'upon', 'via', 'per'],
+				},
+				// В узбекском глагол в конце, предлогов нет (послелоги стоят после
+				// слова). Куски длиннее, чтобы в них чаще попадал глагол; режем
+				// перед союзом.
+				uz: {
+					min: 7, max: 12,
+					cut: ['va', 'lekin', 'ammo', 'biroq', 'chunki', 'agar', 'yoki', 'shuning', 'keyin', "ya'ni", 'balki',
+						'hamda', 'toki', 'garchi', 'shunda', 'demak', 'masalan', 'yani'],
+					prep: [],
+				},
+			};
+			for (const s of Object.values(SPLIT)) { s.cut = new Set(s.cut); s.prep = new Set(s.prep); }
+			const normWord = (w) => (w ?? '').toLowerCase().replace(/[ʻ‘’`ʼ]/g, "'").replace(/[.,!?;:]+$/, '');
 
 			/** Где резать: индекс первого слова следующего куска, 0 — ещё рано. */
-			function cutAt(words, from, stable) {
-				if (stable - from < CHUNK_MIN) return 0;
-				const w = (k) => (words[k] ?? '').toLowerCase();
-				for (let k = from + CHUNK_MIN; k <= stable && k - from <= CHUNK_MAX; k++)
-					if (CUT_BEFORE.has(w(k))) return k;
-				if (stable - from < CHUNK_MAX) return 0;
-				for (let k = stable; k > from + CHUNK_MIN; k--) if (PREP.has(w(k))) return k;
+			function cutAt(words, from, stable, lang) {
+				const { min, max, cut, prep } = SPLIT[lang];
+				if (stable - from < min) return 0;
+				const w = (k) => normWord(words[k]);
+				for (let k = from + min; k <= stable && k - from <= max; k++)
+					if (cut.has(w(k))) return k;
+				if (stable - from < max) return 0;
+				for (let k = stable; k > from + min; k--) if (prep.has(w(k))) return k;
 				return stable;
 			}
 
-			// Текущее высказывание: индекс результата у Chrome, сколько слов уже
-			// отправлено и когда каждое слово впервые появилось.
+			// Текущее высказывание: индекс результата у Chrome, язык, сколько
+			// слов уже отправлено и когда каждое слово впервые появилось.
 			let cur = null;
-			const fresh = (idx) => ({ idx, sent: 0, seenAt: [], words: [] });
+			const fresh = (idx, lang) => ({ idx, lang, sent: 0, seenAt: [], words: [] });
 
 			function flushRest(at) {
 				if (cur && cur.words.length > cur.sent)
-					send(cur.words.slice(cur.sent), cur.seenAt[cur.words.length - 1] ?? at, cur.sent === 0);
+					send(cur.words.slice(cur.sent), cur.seenAt[cur.words.length - 1] ?? at, cur.sent === 0, cur.lang);
 				cur = null;
 			}
 
 			let rec = null;
 			let running = false;
+			let recActive = false;
 			let wakeLock = null;
 
 			async function keepAwake() {
@@ -374,12 +607,55 @@
 				if (running && !document.hidden) keepAwake();
 			});
 
+			// ——— Уровень микрофона ———
+			// Кольцо вокруг кнопки дышит с голосом: сразу видно, что микрофон
+			// жив, — до того, как придёт первый перевод.
+			let meter = null;
+			async function startMeter() {
+				try {
+					const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+					const ctx = new AudioContext();
+					const an = ctx.createAnalyser();
+					an.fftSize = 512;
+					ctx.createMediaStreamSource(stream).connect(an);
+					const buf = new Uint8Array(an.fftSize);
+					meter = { stream, ctx, raf: 0 };
+					const tick = () => {
+						an.getByteTimeDomainData(buf);
+						let peak = 0;
+						for (const v of buf) peak = Math.max(peak, Math.abs(v - 128));
+						go.style.setProperty('--lvl', Math.min(1, peak / 64).toFixed(2));
+						meter.raf = requestAnimationFrame(tick);
+					};
+					tick();
+				} catch {}
+			}
+			function stopMeter() {
+				if (!meter) return;
+				cancelAnimationFrame(meter.raf);
+				meter.stream.getTracks().forEach((t) => t.stop());
+				meter.ctx.close().catch(() => {});
+				meter = null;
+				go.style.setProperty('--lvl', 0);
+			}
+
+			let startedAt = 0;
 			function start() {
+				const lang = src;
+				// Прежний распознаватель гасим без следов: два сразу удвоили бы
+				// каждое слово в субтитрах.
+				if (rec) {
+					rec.onresult = rec.onend = rec.onerror = rec.onstart = null;
+					try { rec.abort(); } catch {}
+				}
+				startedAt = Date.now();
 				rec = new SR();
-				rec.lang = 'ru-RU';
+				rec.lang = LANG[lang].asr;
 				rec.continuous = true;
 				rec.interimResults = true;
 				cur = null;
+
+				rec.onstart = () => { recActive = true; pillNow(); };
 
 				rec.onresult = (e) => {
 					const now = Date.now();
@@ -389,7 +665,7 @@
 						const words = r[0].transcript.trim().split(/\s+/).filter(Boolean);
 						if (!cur || cur.idx !== i) {
 							if (cur) flushRest(now); // прежнее высказывание Chrome так и не закрыл
-							cur = fresh(i);
+							cur = fresh(i, lang);
 						}
 						for (let k = cur.seenAt.length; k < words.length; k++) cur.seenAt[k] = now;
 						cur.words = words;
@@ -397,62 +673,91 @@
 						if (r.isFinal) {
 							flushRest(now);
 						} else {
-							const k = cutAt(words, cur.sent, words.length - HOLD);
+							const k = cutAt(words, cur.sent, words.length - HOLD, lang);
 							if (k) {
-								send(words.slice(cur.sent, k), cur.seenAt[k - 1], cur.sent === 0);
+								send(words.slice(cur.sent, k), cur.seenAt[k - 1], cur.sent === 0, lang);
 								cur.sent = k;
 							}
 							interim += r[0].transcript;
 						}
 					}
-					live.textContent = interim;
+					live.innerHTML = '';
+					if (interim) {
+						const b = document.createElement('b');
+						b.textContent = interim;
+						live.append(b);
+					}
 				};
 
 				rec.onerror = (e) => {
 					if (e.error === 'no-speech' || e.error === 'aborted') return;
 					if (e.error === 'network')
-						return fail('Распознавание недоступно. Почти всегда это Brave — откройте страницу в Google Chrome.');
-					if (e.error === 'not-allowed')
+						return fail(navigator.onLine
+							? 'Распознавание недоступно. Почти всегда это Brave — откройте страницу в Google Chrome.'
+							: 'Нет интернета — Chrome распознаёт речь через сеть. Подниму распознавание, как только связь вернётся.');
+					if (e.error === 'not-allowed') {
+						running = false;
+						setIdle();
 						return fail('Нет доступа к микрофону. Разрешите его в адресной строке Chrome и нажмите «Начать» снова.');
+					}
+					if (e.error === 'language-not-supported')
+						return fail('Chrome не распознаёт язык ' + LANG[lang].label + ' на этом компьютере. Выберите другой язык речи.');
 					fail('Распознавание: ' + e.error);
 				};
 
 				// Chrome и сам обрывает сессию каждые несколько минут — поднимаем
-				// заново, иначе субтитры молча умрут посреди занятия. Недосказанное
-				// к этому моменту отправляем, чтобы не пропало.
+				// заново (на текущем языке: его могли только что сменить), иначе
+				// субтитры молча умрут посреди занятия. Недосказанное к этому
+				// моменту отправляем, чтобы не пропало.
 				rec.onend = () => {
+					recActive = false;
 					flushRest(Date.now());
 					live.textContent = '';
-					if (running) setTimeout(() => { try { rec.start(); } catch {} }, 50);
+					pillNow();
+					// Без сети не крутимся в цикле «старт — ошибка»: поднимет сторож.
+					if (running && navigator.onLine) setTimeout(() => { if (running && !recActive) { try { start(); } catch {} } }, 120);
 				};
 
 				rec.start();
 			}
 
+			// Сторож: если Chrome не поднял распознавание (сеть, сон ноутбука,
+			// исключение в start), пробуем снова раз в 4 секунды.
+			setInterval(() => {
+				if (running && !recActive && navigator.onLine && Date.now() - startedAt > 4000) { try { start(); } catch {} }
+			}, 4000);
+
+			function setIdle() {
+				go.textContent = 'Начать';
+				go.classList.remove('live');
+				stopMeter();
+				try { wakeLock?.release(); } catch {}
+				live.textContent = '';
+				pillNow();
+			}
+
 			go.onclick = () => {
-				if (!keyBox.value) return fail('Сначала введите ключ преподавателя.');
-				saved.set('tarjima:key', keyBox.value);
+				if (needKey()) return;
 				running = !running;
 				if (running) {
 					start();
+					startMeter();
 					keepAwake();
-					go.textContent = 'Остановить';
-					go.className = 'stop';
+					go.textContent = 'Стоп';
+					go.classList.add('live');
 					note(LISTENING);
 				} else {
 					try { rec.stop(); } catch {}
-					try { wakeLock?.release(); } catch {}
-					go.textContent = 'Начать';
-					go.className = '';
+					setIdle();
 					note('Остановлено.');
-					live.textContent = '';
 				}
+				pillNow();
 			};
 
 			// Перед эфиром преподаватель обычно проверяет микрофон — эти пробы
 			// не должны встречать слушателей в хвосте ленты.
 			$('reset').onclick = async () => {
-				if (!keyBox.value) return fail('Сначала введите ключ преподавателя.');
+				if (needKey()) return;
 				if (!confirm('Убрать все прежние фразы у слушателей?')) return;
 				try {
 					const r = await fetch('/api/tarjima/say', {
@@ -465,7 +770,7 @@
 					log.innerHTML = '';
 					items.length = 0;
 					zoomHead = 0;
-					Object.assign(stats, { n: 0, cost: 0, lags: [] });
+					Object.assign(stats, { n: 0, cost: 0, lags: [], via: '' });
 					renderStats();
 					note('Лента очищена. Можно начинать занятие.');
 				} catch (e) {
@@ -497,6 +802,10 @@
 			document.addEventListener('keydown', (e) => {
 				if (e.key === 'Escape') $('overlay').hidden = true;
 			});
+
+			renderLangs();
+			pillNow();
+			if (SR && !navigator.brave) note('Выберите языки и нажмите «Начать».');
 		</script>
 	</body>
 </html>

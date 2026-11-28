@@ -28,3 +28,21 @@
 Узбекские тексты обоих сайтов не вычитывал носитель-юрист — справочник
 пунктов fidic.uz сам так и помечен. Поэтому и остальные ~95 терминов стоит
 один раз пройти глазами: `src/data/fidicGlossary.mjs`, колонка `uz`.
+
+## Английские названия (поле `fidic`, добавлено 28.11.2026)
+
+Нужны, когда лектор говорит по-английски или субтитры идут на английский.
+Определённые термины взяты из текста FIDIC 2017 (Engineer, Employer,
+Contractor, Sub-Clause, Interim Payment Certificate, Defects Notification
+Period, Bill of Quantities, Site). Там, где у понятия в FIDIC нет
+определённого термина, выбор мой — их стоит проверить в первую очередь:
+
+| русский | выбрано | сомнение |
+|---|---|---|
+| протокол | minutes | или «minutes of meeting», если речь о совещаниях |
+| согласование | approval | в FIDIC встречаются и «consent», и «No-objection» |
+| доказательная база | supporting evidence | в гл. 20 — «supporting particulars» |
+| проценты за несвоевременный платёж | financing charges | так в п. 14.8 FIDIC 2017; в 1999 — «financing charges» тоже |
+| корректировка цены | price adjustment | в FIDIC — «Adjustments for Changes in Cost» |
+| период гарантийных обязательств | defects liability period | термин FIDIC 1987; в 2017 — DNP |
+| пункт / раздел | Sub-Clause / Clause | лекторы часто говорят «clause» про подпункт |

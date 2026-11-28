@@ -38,11 +38,30 @@ const cases = [
   ['авангардный подход', []],
   ['клей уже высох', []],
   ['даже если так', []],
+
+  // Английская речь: термины по-английски, во множественном числе и с 's
+  ['the Contractor shall give a Notice of Claim to the Engineer', ['Подрядчик', 'уведомление', 'претензия', 'Инженер'], 'en'],
+  ['claims and variations are handled by the engineer', ['претензия', 'изменение', 'Инженер'], 'en'],
+  ["the Engineer's determination under sub-clause 3.7", ['Инженер', 'определение Инженера', 'пункт'], 'en'],
+  ['an extension of time and an interim payment certificate', ['продление срока', 'промежуточный платёжный сертификат'], 'en'],
+  ['EOT and IPC disputes go to the DAAB', ['продление срока', 'промежуточный платёжный сертификат', 'спор', 'совет по спорам'], 'en'],
+  ['the taking-over certificate and the defects notification period', ['акт приёмки', 'период уведомления о дефектах'], 'en'],
+  ['the bill of quantities and the performance security', ['ведомость объёмов', 'обеспечение исполнения'], 'en'],
+  ['we went to the cinema', [], 'en'],
+
+  // Узбекская речь: аффиксы и потерянный апостроф
+  ['Pudratchi Muhandisga xabarnoma yubordi', ['Подрядчик', 'Инженер', 'уведомление'], 'uz'],
+  ['davo togrisidagi xabarnomalar', ['претензия', 'уведомление'], 'uz'],
+  ['da’vo 28 kun ichida beriladi', ['претензия'], 'uz'],
+  ['qo‘shimcha xarajat va muddatni uzaytirish', ['дополнительные затраты', 'продление срока'], 'uz'],
+  ['nizolar kengashiga murojaat', ['совет по спорам'], 'uz'],
+  ['Variation va Claim inglizcha qoladi', ['изменение', 'претензия'], 'uz'],
+  ['bugun havo yaxshi', [], 'uz'],
 ];
 
 let ok = 0;
-for (const [text, want] of cases) {
-  const got = findTerms(text).map((t) => t.ru).sort();
+for (const [text, want, lang = 'ru'] of cases) {
+  const got = findTerms(text, 20, lang).map((t) => t.ru).sort();
   const pass = JSON.stringify(got) === JSON.stringify([...want].sort());
   ok += pass;
   console.log(pass ? 'OK  ' : 'FAIL', text, pass ? '' : '-> ' + JSON.stringify(got));
@@ -54,5 +73,10 @@ const dupOk = dup.length === 0;
 ok += dupOk;
 console.log(dupOk ? 'OK  ' : 'FAIL', 'нет повторяющихся русских терминов', dupOk ? '' : dup.join(', '));
 
-console.log(`${ok}/${cases.length + 1} | терминов: ${TERMS.length}`);
-process.exit(ok === cases.length + 1 ? 0 : 1);
+// Обратная совместимость: прежний вызов findTerms(text) — русская речь.
+const compat = JSON.stringify(findTerms('подрядчик направил уведомление').map((t) => t.ru)) === JSON.stringify(findTerms('подрядчик направил уведомление', 20, 'ru').map((t) => t.ru));
+ok += compat;
+console.log(compat ? 'OK  ' : 'FAIL', 'findTerms(text) — по-прежнему русская речь');
+
+console.log(`${ok}/${cases.length + 2} | терминов: ${TERMS.length}`);
+process.exit(ok === cases.length + 2 ? 0 : 1);
