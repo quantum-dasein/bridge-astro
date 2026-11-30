@@ -46,3 +46,29 @@ Period, Bill of Quantities, Site). Там, где у понятия в FIDIC н�
 | корректировка цены | price adjustment | в FIDIC — «Adjustments for Changes in Cost» |
 | период гарантийных обязательств | defects liability period | термин FIDIC 1987; в 2017 — DNP |
 | пункт / раздел | Sub-Clause / Clause | лекторы часто говорят «clause» про подпункт |
+
+## Вторая часть словаря: 179 терминов (`src/data/fidicGlossaryExtra.mjs`, 30.11.2026)
+
+Словарь доведён до 271 термина. В отличие от первых 92, эти пары не взяты
+с сайтов: я составил их по тексту FIDIC 2017 (определения п. 1.1, названия
+пунктов) и по лексике строительных контрактов в Узбекистане. Узбекскую
+колонку вычитал Opus 5.5 (замечания — `tarjima-promo/v3-3d/cache/glossary_proofread.json`).
+Из 28 его замечаний принято 9, остальные я отклонил: часть из них — ошибки
+самой модели («isbot lukumi», Plant как «qurilish texnikasi»). Человеком
+не проверено. Сначала стоит посмотреть строки, где мы с моделью разошлись:
+
+| русский | в словаре | вариант модели | почему оставлено |
+|---|---|---|---|
+| письмо об акцепте | **aksept xati** | qabul qilish xati | «aksept» — слово ГК РУз (oferta va aksept); «qabul qilish» уже значит приёмку |
+| технологическое оборудование (Plant) | **texnologik uskunalar** | qurilish texnikasi | Plant — то, что входит в состав Работ, а не техника Подрядчика |
+| система управления качеством | **sifat menejmenti tizimi** | sifatni boshqarish tizimi | так названы узбекские стандарты по ISO 9001 |
+| геодезическая разбивка | **geodezik rejalash** | rejalash | одно «rejalash» слишком общее |
+| охрана труда и техника безопасности | **mehnat muhofazasi va xavfsizlik texnikasi** | salomatlik va mehnat xavfsizligi | привычное в Узбекистане название |
+| базовый график | **bazaviy jadval** | bazaviy reja | «jadval» — как в «ish jadvali»; спорно |
+| нарушение хода работ (disruption) | **ishlar maromining buzilishi** | ishlar uzilishi | «uzilish» — скорее перерыв, это ближе к приостановке |
+| бремя доказывания | **isbotlash yuki** | isbot lukumi | второе — не узбекское слово |
+| право Подрядчика приостановить работы | **…to‘xtatib turish huquqi** | …to‘xtatish huquqi | «to‘xtatib turish» уже принято в первой части |
+| страхование гражданской ответственности | **fuqarolik javobgarligini sug‘urtalash** | uchinchi shaxslar javobgarligini… | так в законах РУз о страховании; модель ближе к FIDIC (third party) |
+| расписка об окончательных расчётах | **hisob-kitoblar yakunlangani haqida tilxat** | yakuniy hisob-kitob xati | «tilxat» — обычное слово для расписки |
+| ППР / журнал работ / совещание | **ishlarni bajarish loyihasi / …jurnali / ishlab chiqarish yig‘ilishi** | ishni bajarish usuli / maydon jurnali / maydon yig‘ilishi | официальные названия из ШНК; варианты модели — перевод английского |
+| смета, сметная стоимость | **smeta, smeta qiymati** | baholanish… | «smeta» — обычное слово узбекских норм |

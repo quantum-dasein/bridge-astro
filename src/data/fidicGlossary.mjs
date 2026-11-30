@@ -1,7 +1,9 @@
 // Словарь терминов FIDIC RU → UZ для живого переводчика (api/tarjima/say.js,
 // tools/translator/server.mjs, tools/translator/eval.mjs).
 //
-// Откуда взят — только из уже опубликованного, ни одного придуманного:
+// Первые 92 термина (BASE) — только из уже опубликованного, ни одного придуманного.
+// Остальные 179 — в fidicGlossaryExtra.mjs, составлены по тексту FIDIC 2017.
+// Откуда взята первая часть:
 //   • bridgeconsult.uz — русская и узбекская версии /academy/ и
 //     /contract-support/ (src/data/academy.*.ts, offer.*.ts), пройденные
 //     параллельно по одинаковым ключам;
@@ -34,7 +36,10 @@
 //   uzGeneric — узбекская форма — ещё и обычное слово; в узбекской речи по
 //         ней термин не ищется.
 
-export const TERMS = [
+import { EXTRA } from './fidicGlossaryExtra.mjs';
+
+// Первая часть, 92 термина — только из опубликованного (см. выше).
+const BASE = [
   // Стороны и участники
   { ru: 'Инженер', uz: 'Muhandis', fidic: 'Engineer' },
   { ru: 'Заказчик', uz: 'Buyurtmachi', fidic: 'Employer' },
@@ -146,6 +151,10 @@ export const TERMS = [
   { ru: 'строительная площадка', uz: 'qurilish maydoni', fidic: 'Site' },
 ];
 
+// Весь словарь: 92 + 179 = 271 термин. Вторая часть (fidicGlossaryExtra.mjs)
+// составлена 30.11.2026 по тексту FIDIC 2017, а не взята с сайтов, — см. её шапку.
+export const TERMS = [...BASE, ...EXTRA];
+
 /** Английские названия термина: как его сокращают и как он звучит полностью. */
 export const enNames = (t) => [t.fidic, t.en].filter(Boolean);
 /** Одно английское название — для словаря в подсказке: «Interim Payment Certificate (IPC)». */
@@ -169,7 +178,9 @@ const normUz = (s) => s.toLowerCase().replace(APOS, "'");
 function wordPattern(word) {
   const w = norm(word);
   if (!/[а-я]/.test(w)) return escape(w);
-  const cut = w.length >= 7 ? 2 : w.length >= 5 || /[аяоеиыуюь]$/.test(w) ? 1 : 0;
+  // Прилагательное меняет два последних звука: «жёлтая» → «жёлтой», «белая» → «белой».
+  const adj = w.length >= 5 && /(ая|яя|ый|ий|ое|ее|ой)$/.test(w);
+  const cut = w.length >= 7 || adj ? 2 : w.length >= 5 || /[аяоеиыуюь]$/.test(w) ? 1 : 0;
   return escape(w.slice(0, w.length - cut)) + `[а-я]{0,${cut + 3}}`;
 }
 
