@@ -28,6 +28,8 @@ const news = defineCollection({
 		// Горизонтальная версия ролика для экранов от md и её постер.
 		videoUrlWide: z.string().optional(),
 		videoPosterWide: z.string().optional(),
+		// Видео-новость: ролик вместо обложки вверху статьи.
+		videoFirst: z.boolean().optional(),
 		priority: z.number().optional(),
 		tags: z.array(z.string()),
 		lang: z.string().default('ru'),

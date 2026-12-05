@@ -124,16 +124,18 @@ const videoJsonLd = video
 		</header>
 
 		<section class="relative py-12 md:py-20">
-			<div class="relative z-10 mx-auto max-w-3xl px-6">
+			<div class:list={['relative z-10 mx-auto max-w-3xl px-6', { 'flex flex-col': post.data.videoFirst }]}>
+				{!post.data.videoFirst && (
 				<figure class="-mt-24 mb-10 overflow-hidden rounded-3xl bg-bridge-dark shadow-[0_30px_70px_-20px_rgba(26,24,22,0.45)] md:-mt-32" data-aos="fade-up">
 					<NewsPicture src={coverImage} alt={title} imgClass="aspect-[16/10] w-full object-cover" loading="eager" />
 				</figure>
+				)}
 				<p class="mb-10 border-l-2 border-bridge-taupe pl-6 text-lg font-light italic leading-relaxed text-bridge-dark md:text-xl" data-aos="fade-up">{excerpt}</p>
 				{post.data.expert && <ExpertByline expert={post.data.expert} lang="uz" updated={post.data.updated} />}
 				<div class="news-body" data-aos="fade-up" data-aos-delay="100"><Content /></div>
 
 				{video && (
-					<div class="my-14 flex flex-col items-center" data-aos="fade-up">
+					<div class:list={['flex flex-col items-center', post.data.videoFirst ? 'order-first -mt-24 mb-10 md:-mt-32' : 'my-14']} data-aos="fade-up">
 						{/* Kompyuterda — videoning gorizontal varianti (agar bo'lsa), telefonda — vertikal. */}
 						{post.data.videoUrlWide && (
 							<div class="hidden w-full overflow-hidden rounded-3xl bg-bridge-dark shadow-[0_40px_90px_-15px_rgba(26,24,22,0.6)] ring-1 ring-white/10 md:block">
