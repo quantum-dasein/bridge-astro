@@ -1,8 +1,10 @@
 ---
-title: "Larisa Belousova addresses the President of Uzbekistan"
-date: 2026-11-27
-excerpt: "Larisa Belousova, director and founder of BRIDGE Consult, spoke at the President of Uzbekistan's meeting with transport and logistics investors about FIDIC contracts, training engineers and an AI translator for learning in Uzbek."
-metaDescription: "BRIDGE Consult's director spoke to the President of Uzbekistan about FIDIC contracts, training engineers and an AI translator for learning in Uzbek."
+title: "Larisa Belousova speaks at the President of Uzbekistan's meeting with investors"
+date: 2026-12-05
+priority: 200
+excerpt: "BRIDGE Consult's director and founder told the head of state about the transport sector's move to FIDIC contracts, the training of engineers and an AI app that translates training into Uzbek in real time."
+seoTitle: "Larisa Belousova at the President of Uzbekistan's meeting with investors"
+metaDescription: "BRIDGE Consult's director Larisa Belousova told the President of Uzbekistan about FIDIC contracts, training engineers and an AI translator for learning in Uzbek."
 coverImage: "/images/news/president-speech-card.jpg"
 socialImage: "/images/news/president-speech-og-en.jpg"
 videoUrl: "/videos/president-speech-en-9x16.mp4"
@@ -10,39 +12,33 @@ videoUrlWide: "/videos/president-speech-en-16x9.mp4"
 videoPoster: "/images/news/president-speech-en-9x16.jpg"
 videoPosterWide: "/images/news/president-speech-en-16x9.jpg"
 videoDuration: "PT1M42S"
-videoCaption: "Translated from Uzbek — English subtitles"
+videoCaption: "Speech in Uzbek, English subtitles"
 videoFirst: true
 tags:
   - FIDIC
-  - President
-  - Investors
+  - Training
+  - Tarjima
 lang: "en"
 expert: "larisa"
 ---
 
-On **27 November 2026**, **Larisa Belousova**, director and founder of BRIDGE Consult, spoke at the meeting of the President of the Republic of Uzbekistan with investors in the transport and logistics sector.
+On **27 November 2026**, the President of the Republic of Uzbekistan met investors from the transport and logistics sector. The meeting took place at the research and practice centre of the Committee for Automobile Roads and was covered by O‘zbekiston 24.
 
-The meeting took place during the President's visit to the research and practice centre of the Committee for Automobile Roads, as reported by **O‘zbekiston 24**. Larisa Belousova spoke in Uzbek and thanked the head of state for his focus on education and human capital.
+Among the speakers was **Larisa Belousova**, director and founder of BRIDGE Consult and the first FIDIC Certified Consulting Engineer (FCCE) in Uzbekistan and Central Asia. She spoke in Uzbek and thanked the head of state for his attention to education and the development of human capital.
 
-## Key points
+## FIDIC contracts in the transport sector
 
-- **16 years** on international construction projects in Uzbekistan and abroad.
-- Adoption of international [FIDIC](https://fidic.org/) contracts in Uzbekistan's transport sector: since 2023 it has been among the first to move to these standards.
-- **Four years** of training specialists and internships abroad; two BRIDGE Consult trainees have already earned international accreditation.
-- Appointment to the **FIDIC committee** for the certification of consulting engineers.
-- An **AI-powered** app ([Tarjima](/news/en/bridge-consult-10-years-tarjima/)) that translates training into Uzbek in real time — for the online school, trainings and the country's universities.
+Since 2023, Uzbekistan's transport sector has been among the first to apply international [FIDIC](https://fidic.org/) construction contracts — the standards of the International Federation of Consulting Engineers. BRIDGE Consult works in infrastructure engineering and legal consulting; Larisa Belousova herself has spent 16 years on international construction projects in Uzbekistan and abroad.
+
+## Training engineers
+
+For four years the company has been training specialists and organising internships abroad for them. Two BRIDGE Consult trainees have already earned international accreditation. In 2026 Larisa Belousova was appointed a member of the FIDIC committee for the certification of consulting engineers.
+
+## An AI translator for learning in Uzbek
+
+Larisa Belousova also presented an AI-powered app that translates training into Uzbek in real time. It is being built for BRIDGE Consult's online school and trainings; in her words, it could also serve the country's universities, and the company is ready to take part in that work. More about the project in our article [on Tarjima](/news/en/bridge-consult-10-years-tarjima/).
 
 > “We want to reach the whole country and share our knowledge.”
-
-Larisa Belousova is the **first FIDIC Certified Consulting Engineer (FCCE)** in Uzbekistan and Central Asia. Learn more about her experience in the [Team](/EN/#team) section.
-
-## Watch and download
-
-On a computer you see the wide format, on a phone the vertical one for social media. Both videos are available to download:
-
-- [Wide video 16:9 (MP4)](/videos/president-speech-en-16x9.mp4)
-- [Vertical video 9:16 for social media (MP4)](/videos/president-speech-en-9x16.mp4)
-- [Русская версия с русскими субтитрами](/news/ru-president-speech/)
 
 ## Full text of the speech
 
@@ -61,7 +57,5 @@ I would also like to share another important piece of news. For our online schoo
 We want to reach the whole country and share our knowledge. That is exactly why we developed this app. Thank you very much!
 
 ---
-
-Questions about projects and training — via the [contact form](/EN/#contact-form).
 
 *Video: O‘zbekiston 24. Editing and translation: BRIDGE Consult.*
