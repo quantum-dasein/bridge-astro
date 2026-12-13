@@ -129,7 +129,7 @@
     
         <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
         <script>try{if(!sessionStorage.getItem('bc_pl')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){sessionStorage.setItem('bc_pl','1');document.documentElement.className+=' pl-on'}}catch(e){}</script>
-        <link rel="stylesheet" href="../style.css?v=20261213">
+        <link rel="stylesheet" href="../style.css?v=20261214">
         
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
         <style>
@@ -375,6 +375,7 @@
             </div>
         </div>
     </header>
+<main id="main">
 
 <section class="bc-hero relative w-full" style="background-color: #1a1a1a;">
     <div class="bc-hero-bg" aria-hidden="true" style="background-image: url('../hero-bg.png'); background-image: image-set(url('../hero-bg.webp') type('image/webp'), url('../hero-bg.png') type('image/png'));"></div>
@@ -2259,6 +2260,7 @@
 </section>
 
 <!-- FOOTER -->
+</main>
 <footer class="bg-bridge-dark pt-16 md:pt-20 pb-8 border-t-4 border-bridge-taupe relative overflow-hidden font-sans">
     <div class="absolute top-0 right-0 w-64 md:w-96 h-64 md:h-96 bg-white/5 rounded-full blur-3xl -mr-32 md:-mr-48 -mt-32 md:-mt-48 pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-6 relative z-10">
@@ -2315,14 +2317,14 @@
             </div>
         </div>
         <div class="pt-6 md:pt-8 border-t border-gray-800 flex flex-col items-center justify-center text-xs md:text-sm text-gray-500 font-light text-center">
-            <p>&copy; 2016-2026 Bridge Consult. All rights reserved.</p>
+            <p>&copy; 2016-2026 Bridge Consult. All rights reserved. · <a href="/privacy/en/" class="hover:text-bridge-taupe transition-colors">Privacy Policy</a></p>
             <p style="margin-top:.5rem"><a href="https://rodionbelousov.studio/" target="_blank" rel="noopener" class="hover:text-bridge-taupe transition-colors">Website by Rodion Belousov</a></p>
         </div>
     </div>
 </footer>
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="../main.js?v=20261122"></script>
+<script src="../main.js?v=20261214"></script>
 <script>
     (function () {
         var o = { once: true, offset: 50, duration: 800, easing: 'ease-out-cubic' }, done = false;
@@ -2705,7 +2707,7 @@
 
 <!-- Cookie consent banner -->
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent">
-    <p>We use Google Analytics to analyze traffic. You may decline — the site will work just fine.</p>
+    <p>We use Google Analytics to analyze traffic. You may decline — the site will work just fine. <a href="/privacy/en/">Learn more</a></p>
     <div style="display:flex;gap:8px;flex-shrink:0">
         <button class="cookie-btn cookie-btn-decline" onclick="cookieDecline()">Decline</button>
         <button class="cookie-btn cookie-btn-accept" onclick="cookieAccept()">Accept</button>

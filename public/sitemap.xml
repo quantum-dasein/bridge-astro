@@ -138,6 +138,36 @@
   </url>
 
   <url>
+    <loc>https://www.bridgeconsult.uz/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.bridgeconsult.uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bridgeconsult.uz/privacy/en/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://www.bridgeconsult.uz/privacy/uz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bridgeconsult.uz/privacy/"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://www.bridgeconsult.uz/privacy/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.bridgeconsult.uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bridgeconsult.uz/privacy/en/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://www.bridgeconsult.uz/privacy/uz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bridgeconsult.uz/privacy/"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://www.bridgeconsult.uz/privacy/uz/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.bridgeconsult.uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bridgeconsult.uz/privacy/en/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://www.bridgeconsult.uz/privacy/uz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bridgeconsult.uz/privacy/"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
     <loc>https://www.bridgeconsult.uz/adjudication-survey/</loc>
     <lastmod>2026-07-06</lastmod>
     <changefreq>monthly</changefreq>

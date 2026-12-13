@@ -96,6 +96,7 @@ const videoJsonLd = video
 		{videoJsonLd && <script type="application/ld+json" set:html={JSON.stringify(videoJsonLd)}></script>}
 	</Fragment>
 	<SiteHeader active="news" lang="en" langUrls={langUrls} />
+	<main id="main">
 
 	<article class="bg-bridge-light font-sans">
 		<header class="relative overflow-hidden bg-bridge-dark pt-36 pb-16 md:pt-44 md:pb-24">
@@ -182,6 +183,7 @@ const videoJsonLd = video
 		</section>
 	</article>
 
+	</main>
 	<SiteFooter lang="en" />
 </Layout>
 

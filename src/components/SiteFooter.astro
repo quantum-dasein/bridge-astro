@@ -5,6 +5,7 @@ const { lang = 'ru' } = Astro.props;
 const home = lang === 'uz' ? '/UZ/' : lang === 'en' ? '/EN/' : '/';
 const projects = lang === 'uz' ? '/UZ/projects.html' : lang === 'en' ? '/EN/projects.html' : '/projects.html';
 const news = lang === 'uz' ? '/news/uz/' : lang === 'en' ? '/news/en/' : '/news/';
+const privacy = lang === 'uz' ? '/privacy/uz/' : lang === 'en' ? '/privacy/en/' : '/privacy/';
 
 const t = {
 	ru: {
@@ -19,6 +20,7 @@ const t = {
 		contacts: 'Контактные данные',
 		address: '100180, Республика Узбекистан,<br>г. Ташкент, Юнусабадский район,<br>ул. Ахмада Дониша, 12 квартал, 20А',
 		rights: 'Все права защищены.',
+		privacy: 'Политика конфиденциальности',
 		credit: 'Сайт — Rodion Belousov',
 	},
 	en: {
@@ -33,6 +35,7 @@ const t = {
 		contacts: 'Contact Details',
 		address: '100180, Republic of Uzbekistan,<br>Tashkent, Yunusabad district,<br>Ahmad Donish St., block 12, 20A',
 		rights: 'All rights reserved.',
+		privacy: 'Privacy Policy',
 		credit: 'Website by Rodion Belousov',
 	},
 	uz: {
@@ -47,6 +50,7 @@ const t = {
 		contacts: 'Aloqa ma’lumotlari',
 		address: '100180, O‘zbekiston Respublikasi,<br>Toshkent shahri, Yunusobod tumani,<br>Ahmad Donish ko‘chasi, 12-kvartal, 20A',
 		rights: 'Barcha huquqlar himoyalangan.',
+		privacy: 'Maxfiylik siyosati',
 		credit: 'Sayt — Rodion Belousov',
 	},
 }[lang as 'ru' | 'en' | 'uz'] ?? null as never;
@@ -101,7 +105,7 @@ const t = {
 			</div>
 		</div>
 		<div class="pt-6 md:pt-8 border-t border-gray-800 flex flex-col items-center justify-center text-xs md:text-sm text-gray-500 font-light text-center">
-			<p>&copy; 2016-2026 Bridge Consult. {t.rights}</p>
+			<p>&copy; 2016-2026 Bridge Consult. {t.rights} · <a href={privacy} class="hover:text-bridge-taupe transition-colors">{t.privacy}</a></p>
 			<p class="mt-2"><a href="https://rodionbelousov.studio/" target="_blank" rel="noopener" class="hover:text-bridge-taupe transition-colors">{t.credit}</a></p>
 		</div>
 	</div>

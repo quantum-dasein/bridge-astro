@@ -830,3 +830,15 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (desktop.addListener) desktop.addListener(closeMenu);
 });
 
+
+// Телефон, главная: плавающие кнопки (чат, Telegram) не показываем, пока виден первый экран, —
+// иначе они ложатся поверх «Обсудить проект». Появляются, как только страницу начали листать.
+(function () {
+    function update() {
+        if (!document.body || !document.body.classList.contains('bc-home')) return;
+        document.documentElement.classList.toggle('bc-at-top', window.scrollY < window.innerHeight * 0.45);
+    }
+    document.addEventListener('DOMContentLoaded', update);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+})();

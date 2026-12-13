@@ -907,8 +907,24 @@ body.bc-home .bc-off *::after { animation-play-state: paused !important; }
       На узком экране оставляем только тёмную панель и ускоряем её уход.
    ══════════════════════════════════════════════════════════════ */
 @media (max-width: 767px) {
-    body.bc-home #hero-typed { display: block; min-height: 1.625em; white-space: nowrap; }
+    /* Перенос строки — псевдоэлементом внутри span, а не display:block: курсор Typed.js
+       вставляется соседом после span и должен остаться на той же строке, что и текст. */
+    body.bc-home #hero-typed { white-space: nowrap; }
+    body.bc-home #hero-typed::before { content: "\A"; white-space: pre; }
+    body.bc-home p:has(> #hero-typed) { min-height: calc(2 * 1.625em); }
     #preloader .pl-wipe { display: none; }
     #preloader .pl-panel { transition-duration: .75s; }
     #preloader .pl-stage { transition-duration: .6s, .35s; }
+}
+
+/* Телефон: плавающие кнопки ждут первой прокрутки (класс bc-at-top ставит main.js),
+   плашка cookies — компактная, в одну строку кнопок, с учётом выреза экрана. */
+@media (max-width: 640px) {
+    body.bc-home #bc-chat-btn,
+    body.bc-home #tg-float-btn { transition: opacity .3s ease, transform .3s ease, background .3s ease !important; }
+    html.bc-at-top body.bc-home #bc-chat-btn,
+    html.bc-at-top body.bc-home #tg-float-btn { opacity: 0 !important; transform: translateY(16px) !important; pointer-events: none !important; }
+    #cookie-banner { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: calc(100% - 20px); padding: 10px 12px; gap: 10px; border-radius: 14px; }
+    #cookie-banner p { min-width: 0; flex-basis: 100%; font-size: 11px; line-height: 1.45; }
+    #cookie-banner .cookie-btn { padding: 7px 16px; }
 }

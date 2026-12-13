@@ -1,0 +1,229 @@
+---
+// Политика конфиденциальности (RU / EN / UZ). Описывает только то, что сайт делает на самом деле:
+// формы заявок → /api/apply → Telegram-бот сотрудников (запасной путь — Formspree на почту),
+// чат-ассистент → /api/chat → модель Claude, Google Analytics — только после согласия,
+// localStorage: тема и выбор по cookies. Поменялась обработка данных — правьте и этот текст.
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+
+interface Props {
+	lang?: 'ru' | 'en' | 'uz';
+}
+const { lang = 'ru' } = Astro.props;
+
+const langUrls = { ru: '/privacy/', en: '/privacy/en/', uz: '/privacy/uz/' };
+const SITE = 'https://www.bridgeconsult.uz';
+const UPDATED = { ru: '13 декабря 2026 г.', en: '13 December 2026', uz: '2026-yil 13-dekabr' }[lang];
+
+type Section = { h: string; p?: string[]; li?: string[] };
+const copy: Record<string, { title: string; description: string; h1: string; updated: string; intro: string; sections: Section[] }> = {
+	ru: {
+		title: 'Политика конфиденциальности | Bridge Consult',
+		description: 'Какие данные собирает сайт bridgeconsult.uz, зачем, кому они передаются и как попросить их удалить.',
+		h1: 'Политика конфиденциальности',
+		updated: 'Обновлено',
+		intro: 'Здесь описано, какие данные собирает сайт www.bridgeconsult.uz (далее — сайт), зачем и как мы с ними обращаемся. Оператор данных — Bridge Consult, 100180, г. Ташкент, Юнусабадский район, ул. Ахмада Дониша, 12 квартал, 20А; e-mail: bridgeconsultuzb@gmail.com; телефон: +998 33 000 15 30.',
+		sections: [
+			{
+				h: 'Какие данные мы получаем',
+				li: [
+					'<strong>Заявки через формы</strong> на главной странице, страницах Академии, договорного сопровождения и программ обучения: имя, контакт (e-mail или телефон), должность или организация и то, что вы сами написали о проекте.',
+					'<strong>Вопросы чат-ассистенту по FIDIC</strong>: текст сообщений в рамках разговора.',
+					'<strong>Статистику посещений</strong> через Google Analytics — только если вы нажали «Принять» в плашке о cookies.',
+				],
+				p: ['Мы не просим и не храним паспортные данные, платёжные реквизиты или пароли.'],
+			},
+			{
+				h: 'Зачем',
+				li: [
+					'Чтобы ответить на заявку, подготовить предложение и связаться с вами по вашему запросу.',
+					'Чтобы чат-ассистент мог ответить на вопрос.',
+					'Чтобы понимать, какие страницы полезны, и улучшать сайт (обезличенная статистика).',
+				],
+			},
+			{
+				h: 'Кому данные передаются',
+				li: [
+					'Заявки с форм пересылаются сотрудникам Bridge Consult в мессенджер Telegram через бота компании. Если это недоступно, заявка уходит на почту компании через сервис Formspree.',
+					'Сообщения чат-ассистенту передаются для формирования ответа языковой модели Claude (Anthropic) через технического посредника. Не пишите в чат персональные данные и конфиденциальные сведения о контрактах.',
+					'Статистика посещений обрабатывается Google (Google Analytics) — только при вашем согласии.',
+					'Сайт размещён на хостинге Vercel; как любой веб-сервер, он технически обрабатывает IP-адрес и сведения о браузере, чтобы показать страницу.',
+				],
+				p: ['Перечисленные сервисы могут обрабатывать данные за пределами Узбекистана. Мы не продаём данные и не передаём их третьим лицам для рекламы.'],
+			},
+			{
+				h: 'Cookies и хранилище браузера',
+				p: [
+					'Сайт сохраняет в вашем браузере выбранную тему (светлая или тёмная) и ваш ответ на вопрос о cookies. Google Analytics ставит свои cookies только после нажатия «Принять». Если нажать «Отклонить», статистика не собирается, а сайт работает полностью.',
+					'Изменить решение можно, очистив данные сайта в настройках браузера: плашка о cookies появится снова.',
+				],
+			},
+			{
+				h: 'Сколько храним',
+				p: ['Заявки и переписку — пока это нужно для работы по вашему запросу и ведения деловой переписки, либо до вашей просьбы удалить их, если закон не требует хранить дольше. Сообщения чат-ассистенту на сайте мы не сохраняем.'],
+			},
+			{
+				h: 'Ваши права',
+				p: [
+					'Вы можете узнать, какие ваши данные у нас есть, попросить исправить или удалить их и отозвать согласие на обработку. Напишите на bridgeconsultuzb@gmail.com — ответим в разумный срок.',
+					'Обработка данных ведётся с учётом Закона Республики Узбекистан «О персональных данных».',
+				],
+			},
+			{
+				h: 'Изменения',
+				p: ['Если порядок обработки данных изменится, мы обновим эту страницу и дату вверху.'],
+			},
+		],
+	},
+	en: {
+		title: 'Privacy Policy | Bridge Consult',
+		description: 'What data bridgeconsult.uz collects, why, who it is shared with and how to ask us to delete it.',
+		h1: 'Privacy Policy',
+		updated: 'Last updated',
+		intro: 'This page explains what data www.bridgeconsult.uz (the “site”) collects, why, and how we handle it. The data controller is Bridge Consult, Ahmad Donish St., block 12, 20A, Yunusabad district, Tashkent 100180, Uzbekistan; e-mail: bridgeconsultuzb@gmail.com; phone: +998 33 000 15 30.',
+		sections: [
+			{
+				h: 'What we collect',
+				li: [
+					'<strong>Requests sent through forms</strong> on the home page and on the Academy, contract support and training pages: your name, contact details (e-mail or phone), position or organisation and whatever you tell us about your project.',
+					'<strong>Questions to the FIDIC chat assistant</strong>: the text of your messages in that conversation.',
+					'<strong>Visit statistics</strong> via Google Analytics — only if you click “Accept” in the cookie notice.',
+				],
+				p: ['We do not ask for or store passport details, payment details or passwords.'],
+			},
+			{
+				h: 'Why',
+				li: [
+					'To answer your request, prepare a proposal and contact you about it.',
+					'To let the chat assistant answer your question.',
+					'To understand which pages are useful and improve the site (aggregated statistics).',
+				],
+			},
+			{
+				h: 'Who receives the data',
+				li: [
+					'Form requests are forwarded to Bridge Consult staff in Telegram through the company’s bot. If that is unavailable, the request is e-mailed to the company via Formspree.',
+					'Chat messages are sent to the Claude language model (Anthropic) through a technical intermediary to generate the answer. Please do not type personal data or confidential contract details into the chat.',
+					'Visit statistics are processed by Google (Google Analytics), only with your consent.',
+					'The site is hosted on Vercel; like any web server, it technically processes your IP address and browser details to deliver the page.',
+				],
+				p: ['These services may process data outside Uzbekistan. We do not sell data or share it with third parties for advertising.'],
+			},
+			{
+				h: 'Cookies and browser storage',
+				p: [
+					'The site stores your chosen theme (light or dark) and your cookie choice in your browser. Google Analytics sets its cookies only after you click “Accept”. If you click “Decline”, no statistics are collected and the site works fully.',
+					'To change your choice, clear this site’s data in your browser settings and the cookie notice will appear again.',
+				],
+			},
+			{
+				h: 'How long we keep it',
+				p: ['Requests and correspondence are kept for as long as needed to handle your request and for normal business correspondence, or until you ask us to delete them, unless the law requires longer retention. We do not store chat assistant messages on the site.'],
+			},
+			{
+				h: 'Your rights',
+				p: [
+					'You can ask what data we hold about you, ask us to correct or delete it, and withdraw your consent. Write to bridgeconsultuzb@gmail.com and we will reply within a reasonable time.',
+					'We process personal data with regard to the Law of the Republic of Uzbekistan “On Personal Data”.',
+				],
+			},
+			{
+				h: 'Changes',
+				p: ['If the way we process data changes, we will update this page and the date at the top.'],
+			},
+		],
+	},
+	uz: {
+		title: 'Maxfiylik siyosati | Bridge Consult',
+		description: "bridgeconsult.uz sayti qanday ma'lumotlarni to'playdi, nima uchun, ular kimga uzatiladi va ularni o'chirishni qanday so'rash mumkin.",
+		h1: 'Maxfiylik siyosati',
+		updated: 'Yangilangan sana',
+		intro: "Bu sahifada www.bridgeconsult.uz sayti (keyingi o'rinlarda — sayt) qanday ma'lumotlarni to'plashi, nima uchun va ular bilan qanday muomala qilishimiz tushuntirilgan. Ma'lumotlar operatori — Bridge Consult, 100180, Toshkent shahri, Yunusobod tumani, Ahmad Donish ko'chasi, 12-kvartal, 20A; e-mail: bridgeconsultuzb@gmail.com; telefon: +998 33 000 15 30.",
+		sections: [
+			{
+				h: "Qanday ma'lumotlarni olamiz",
+				li: [
+					"<strong>Formalar orqali yuborilgan arizalar</strong> — bosh sahifa, Akademiya, shartnomaviy hamrohlik va o'quv dasturlari sahifalarida: ismingiz, aloqa ma'lumotlari (e-mail yoki telefon), lavozimingiz yoki tashkilotingiz hamda loyiha haqida o'zingiz yozgan ma'lumotlar.",
+					"<strong>FIDIC bo'yicha chat-yordamchiga savollar</strong>: suhbatdagi xabarlaringiz matni.",
+					"<strong>Tashriflar statistikasi</strong> Google Analytics orqali — faqat cookies haqidagi xabarda «Qabul qilish» tugmasini bossangiz.",
+				],
+				p: ["Biz pasport ma'lumotlari, to'lov rekvizitlari yoki parollarni so'ramaymiz va saqlamaymiz."],
+			},
+			{
+				h: 'Nima uchun',
+				li: [
+					"Arizangizga javob berish, taklif tayyorlash va so'rovingiz bo'yicha siz bilan bog'lanish uchun.",
+					'Chat-yordamchi savolingizga javob bera olishi uchun.',
+					"Qaysi sahifalar foydali ekanini tushunish va saytni yaxshilash uchun (shaxsga bog'lanmagan statistika).",
+				],
+			},
+			{
+				h: "Ma'lumotlar kimga uzatiladi",
+				li: [
+					"Formalardagi arizalar kompaniya boti orqali Bridge Consult xodimlariga Telegram messenjerida yuboriladi. Agar bu imkonsiz bo'lsa, ariza Formspree xizmati orqali kompaniya pochtasiga yuboriladi.",
+					"Chat-yordamchiga yozilgan xabarlar javob tayyorlash uchun texnik vositachi orqali Claude (Anthropic) til modeliga uzatiladi. Iltimos, chatga shaxsiy ma'lumotlar va shartnomalar bo'yicha maxfiy ma'lumotlarni yozmang.",
+					"Tashriflar statistikasini Google (Google Analytics) qayta ishlaydi — faqat sizning roziligingiz bilan.",
+					"Sayt Vercel xostingida joylashgan; har qanday veb-server singari u sahifani ko'rsatish uchun IP-manzil va brauzer haqidagi ma'lumotlarni texnik jihatdan qayta ishlaydi.",
+				],
+				p: ["Sanab o'tilgan xizmatlar ma'lumotlarni O'zbekistondan tashqarida qayta ishlashi mumkin. Biz ma'lumotlarni sotmaymiz va reklama uchun uchinchi shaxslarga bermaymiz."],
+			},
+			{
+				h: 'Cookies va brauzer xotirasi',
+				p: [
+					"Sayt brauzeringizda tanlangan mavzuni (yorug' yoki qorong'i) va cookies haqidagi savolga javobingizni saqlaydi. Google Analytics o'z cookies fayllarini faqat «Qabul qilish» bosilgandan keyin o'rnatadi. «Rad etish»ni bossangiz, statistika to'planmaydi, sayt esa to'liq ishlaydi.",
+					"Qaroringizni o'zgartirish uchun brauzer sozlamalarida sayt ma'lumotlarini tozalang — cookies haqidagi xabar yana paydo bo'ladi.",
+				],
+			},
+			{
+				h: 'Qancha muddat saqlaymiz',
+				p: ["Arizalar va yozishmalar so'rovingiz bo'yicha ishlash va ish yuritish yozishmalari uchun zarur bo'lgan muddat davomida yoki siz ularni o'chirishni so'raguningizcha saqlanadi, agar qonun uzoqroq saqlashni talab qilmasa. Chat-yordamchiga yozilgan xabarlarni saytda saqlamaymiz."],
+			},
+			{
+				h: 'Sizning huquqlaringiz',
+				p: [
+					"Siz haqingizda qanday ma'lumotlar borligini bilishingiz, ularni tuzatish yoki o'chirishni so'rashingiz va qayta ishlashga rozilikni qaytarib olishingiz mumkin. bridgeconsultuzb@gmail.com manziliga yozing — oqilona muddatda javob beramiz.",
+					"Ma'lumotlar O'zbekiston Respublikasining «Shaxsga doir ma'lumotlar to'g'risida»gi Qonunini hisobga olgan holda qayta ishlanadi.",
+				],
+			},
+			{
+				h: "O'zgarishlar",
+				p: ["Agar ma'lumotlarni qayta ishlash tartibi o'zgarsa, ushbu sahifani va yuqoridagi sanani yangilaymiz."],
+			},
+		],
+	},
+};
+const c = copy[lang];
+const alternates = [
+	{ hreflang: 'ru', href: `${SITE}/privacy/` },
+	{ hreflang: 'en', href: `${SITE}/privacy/en/` },
+	{ hreflang: 'uz', href: `${SITE}/privacy/uz/` },
+	{ hreflang: 'x-default', href: `${SITE}/privacy/` },
+];
+---
+
+<Layout title={c.title} description={c.description} lang={lang}>
+	<Fragment slot="head">
+		{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+	</Fragment>
+	<SiteHeader lang={lang} langUrls={langUrls} active="none" />
+	<main id="main" class="bg-white pt-32 pb-24 font-sans dark:bg-bridge-dark md:pt-40">
+		<article class="mx-auto max-w-3xl px-5 md:px-6">
+			<h1 class="text-3xl font-bold leading-tight text-bridge-dark dark:text-white md:text-5xl">{c.h1}</h1>
+			<p class="mt-4 text-sm uppercase tracking-widest text-bridge-taupe">{c.updated}: {UPDATED}</p>
+			<p class="mt-8 text-lg font-light leading-relaxed text-gray-700 dark:text-gray-300">{c.intro}</p>
+			{c.sections.map((s) => (
+				<section class="mt-12">
+					<h2 class="text-xl font-bold text-bridge-dark dark:text-white md:text-2xl">{s.h}</h2>
+					{s.li && (
+						<ul class="mt-5 list-disc space-y-3 pl-5 text-base leading-relaxed text-gray-700 marker:text-bridge-taupe dark:text-gray-300">
+							{s.li.map((item) => <li set:html={item} />)}
+						</ul>
+					)}
+					{s.p && s.p.map((para) => <p class="mt-4 text-base leading-relaxed text-gray-700 dark:text-gray-300">{para}</p>)}
+				</section>
+			))}
+		</article>
+	</main>
+	<SiteFooter lang={lang} />
+</Layout>

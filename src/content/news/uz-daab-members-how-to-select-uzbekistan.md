@@ -1,175 +1,171 @@
 ---
-title: "DAAB a'zolari: kim bo'lishi kerak va qanday tanlash"
-seoTitle: "DAAB a'zosi: malaka, tanlash tartibi va yirik loyihalar"
+title: "DAAB a'zolari: kengashga kim kirishi kerak va ularni qanday tanlash"
+seoTitle: "DAAB a'zolari: malaka, tanlash tartibi va yirik loyihalar tajribasi"
 date: 2026-12-11
-excerpt: "DAAB — FIDIC shartnomasidagi nizolarni oldini olish va tez yechish mexanizmi. A'zolarning malakasi va tanlash tartibi yirik infratuzilma loyihalarida, Olimpiya shahar misolida qanday ishlashini o'rganing."
-metaDescription: "DAAB a'zosi sifatida talab qilinadigan malaka, tanlash tartibi va Olimpiya shahar singari yirik loyihalarda qo'llanilishi haqida amaliy ko'rsatmalar."
+excerpt: "DAAB — FIDIC shartnomalarida nizolarning oldini olish va ularni tez hal qilish mexanizmi. Kengash a'zolariga qo'yiladigan malaka talablari va ularni tanlash tartibini Toshkentdagi Olimpiya shaharchasi misolida ko'rib chiqamiz."
+metaDescription: "DAAB a'zosiga qanday malaka kerak, kengash qanday tanlanadi va tayinlanadi, Olimpiya shaharchasi kabi yirik loyihalarda bu qanday ishlaydi. Amaliy tavsiyalar."
 coverImage: "/media/news/daab-members-how-to-select-uzbekistan/cover.jpg"
 socialImage: "/media/news/daab-members-how-to-select-uzbekistan/social-uz.jpg"
 tags:
   - "DAAB"
   - "FIDIC"
-  - "Kontrakt-menedjment"
+  - "Shartnomalarni boshqarish"
 expert: "larisa"
 faq:
-  - q: "DAAB a'zosi bo'lish uchun qanday malaka talab qilinadi?"
-    a: "Asosiy talablar: oliy ma'lumot (muhandis-qurilish yoki tengli ixtisos), 10 yildan oshiq yirik infratuzilma loyiha tajribasi, FIDIC shartnomalari bo'yicha amaliy bilim va mustaqillik (tomlar bilan qarama-qarshi manfaatlar yo'qligi). To'liq talablar ro'yxati uchun maqolani o'qing."
+  - q: "DAAB a'zosi bo'lish uchun qanday malaka kerak?"
+    a: "Asosiy talablar: oliy ma'lumot (muhandislik-qurilish yoki unga yaqin mutaxassislik), yirik infratuzilma loyihalarida 10 yildan ortiq tajriba, FIDIC shartnomalarini amalda bilish va mustaqillik (tomonlarning hech biri bilan manfaatlar to'qnashuvi yo'qligi). Talablarning to'liq ro'yxati — maqolada."
   - q: "DAAB necha kishidan iborat bo'lishi kerak?"
-    a: "FIDIC 2017 ko'ra, DAAB bir kishilik (monom) yoki uch kishilik (planom) bo'lishi mumkin. Yirik loyihalar uchun — uch kishilik tanlanadi: iki a'zo (tomlar biridan) va bir rais. Odatiga ko'ra, tomonlarning har biri bir a'zo nomzod qiladi, rais esa birgalikda yoki tayinlovchi organ tomonidan tanlanadi."
-  - q: "DAAB qachon tashkil etilishi kerak?"
-    a: "DAAB shartnoma boshlash sanasidan oldin tashkil etilishi kerak (FIDIC 2017 st. 21.1). Agar tanlash vaqtida kechikkan bo'lsa, nizo paydo bo'lganda birinchi ko'rikdan o'ta olmaydi va tomonlar to'g'ridan-to'g'ri arbitrajga o'tishga majbur bo'ladi."
-  - q: "Olimpiya shaharda DAAB nima uchun kerak bo'lgan?"
-    a: "Olimpiya shahar Toshkent — EPC+F miyomasidagi yirik infratuzilma loyihasi bo'lib, million dollarlik shartnomalar, qatiy muddatlar va ko'plab aholi qatlamini qamrab olgan. DAAB nizolarni oldidan tushirish, loyiha muddatlari va byudjetini himoya qilish uchun kerak bo'lgan."
-  - q: "DAAB qancha vaqtda qaror beradi?"
-    a: "FIDIC 2017 st. 21.4 ko'ra, DAAB tomonlar nizoni topshirganidan keyin 84 kun ichida qaror chiqarishi kerak. Agar tomonlar qarordan qoniqmasa, 28 kun ichida NOD (Notice of Dissatisfaction) berishlari mumkin, shundan so'ng nizo arbitrajga o'tadi."
+    a: "FIDIC 2017 bo'yicha DAAB bir a'zodan (yakka tartibdagi kengash) yoki uch a'zodan (hay'at) iborat bo'lishi mumkin. Yirik loyihalarda uch kishilik hay'at tanlanadi: ikki a'zo (har bir tomondan bittadan) va rais. Odatda har bir tomon bittadan nomzod taklif qiladi, raisni esa tomonlar birgalikda tanlaydi yoki uni tayinlovchi organ tayinlaydi."
+  - q: "DAAB qachon tuzilishi kerak?"
+    a: "DAAB ishlarni boshlash sanasigacha tuzilishi kerak (FIDIC 2017, 21.1-band). Agar tanlov cho'zilib ketsa, nizo chiqqanda kengash birinchi ko'rib chiqishni o'tkaza olmaydi va tomonlar to'g'ridan-to'g'ri arbitrajga murojaat qilishga majbur bo'ladi."
+  - q: "Olimpiya shaharchasida DAAB nima uchun kerak bo'ldi?"
+    a: "Toshkentdagi Olimpiya shaharchasi — ko'p million dollarlik shartnomalar, qat'iy muddatlar va ko'p sonli manfaatdor shaxslarga ega yirik EPC+F infratuzilma loyihasi. DAAB nizolarning oldini olish hamda loyiha muddatlari va byudjetini himoya qilish uchun kerak edi."
+  - q: "DAAB qaror chiqarishi uchun qancha vaqt beriladi?"
+    a: "FIDIC 2017, 21.4-bandga ko'ra, DAAB nizo topshirilganidan keyin 84 kun ichida qaror chiqarishi kerak. Qarordan norozi tomon 28 kun ichida norozilik to'g'risidagi xabarnoma (Notice of Dissatisfaction, NOD) yuborishi mumkin, shundan so'ng nizo arbitrajga o'tadi."
 lang: "uz"
 rev: 1
 ---
 
-DAAB (Dispute Avoidance and Adjudication Board) — FIDIC 2017 tartibidagi nizolarni oldini olish va tez yechish uchun yaratilgan doimiy organ. U shartnoma shartlariga ko'ra majburiy bo'lib, tomonlar arbitrajga murojaat qilishdan oldin DAABdan o'tishi shart. Olimpiya shahar Toshkent (EPC+F loyihasi, 2022–2025, IV O'rta Osiyosh yozgi o'yinlari uchun qurildi) kab million dollarlik infratuzilma loyihalarida DAAB a'zolarining malakasi va tanlash tartibi loyiha manfaatlari uchun to'g'ridan-to'g'ri ta'sir ko'rsatadi.
+DAAB (Dispute Avoidance and Adjudication Board) — FIDIC 2017 nizolarning oldini olish va ularni hal qilish uchun nazarda tutgan doimiy organ. Shartnoma shartlariga ko'ra u majburiy: arbitrajga murojaat qilishdan oldin tomonlar DAABdan o'tishi kerak. Toshkentdagi Olimpiya shaharchasi (EPC+F loyihasi, 2022–2025, Markaziy Osiyo yoshlarining IV o'yinlari uchun qurilgan) kabi yuz millionlab dollarlik infratuzilma loyihalarida DAAB a'zolarining malakasi va ularni tanlash tartibi loyiha natijasiga bevosita ta'sir qiladi.
 
-> **Qisqacha:** DAAB a'zolari texnik malaka, yuridik tajriba va mustaqilligini bir vaqtda talab qiladi. Olimpiya shahar singari million dollarlik loyihalarda a'zolarni shartnomadan oldin tanlash — nizolarni arbitrajgacha olib borishdan saqlaydigan eng kafolat.
+> **Qisqacha:** DAAB a'zosi texnik bilim, huquqiy bilim va mustaqillikni bir vaqtda o'zida mujassam etishi kerak. Olimpiya shaharchasi kabi yirik loyihalarda kengash a'zolarini shartnoma imzolanishidan oldin tanlash — nizolar arbitrajgacha yetib bormasligining eng ishonchli kafolati.
 
-## DAAB a'zolari: nima uchun tanlash muhim — Olimpiya shahar va yirik loyihalar misolida
+## DAAB a'zolari: tanlov nega muhim — Olimpiya shaharchasi va yirik loyihalar
 
-DAAB (Dispute Avoidance and Adjudication Board) — FIDIC 2017 tartibidagi nizolarni oldini olish va tez yechish uchun yaratilgan doimiy organ. U shartnoma shartlariga ko'ra majburiy bo'lib, tomonlar arbitrajga murojaat qilishdan oldin DAABdan o'tishi shart. Olimpiya shahar Toshkent (EPC+F loyihasi, 2022–2025, IV O'rta Osiyosh yozgi o'yinlari uchun qurildi) kab million dollarlik infratuzilma loyihalarida DAAB a'zolarining malakasi va tanlash tartibi loyiha manfaatlari uchun to'g'ridan-to'g'ri ta'sir ko'rsatadi.
+DAAB a'zolarini tanlashda xatoga yo'l qo'yilsa, nizolar oylab hal bo'lmay qoladi, loyiha esa qo'shimcha xarajat va vaqt yo'qotadi. To'g'ri tanlangan DAAB nizolarning oldini oladi, loyiha byudjeti va jadvalini himoya qiladi hamda tomonlar o'rtasidagi ishonchni saqlaydi. U Buyurtmachi uchun ham, Pudratchi uchun ham birdek muhim: bu ikkala tomon uchun teng majburiy bo'lgan asosli qarorlar chiqaradigan mexanizm. FIDIC shartnoma etikasini biladigan malakali mutaxassislarni tanlash — loyiha muvaffaqiyatining garovi.
 
-Agar DAAB a'zolarini tanlash vaqtida xato qilinsa, nizolar uzoq vaqt yechilmay qoladi va loyihaga ortiqcha xarajat va kechikish tushadi. To'g'ri tanlangan DAAB nizolarni oldidan tushirish funksiyasini bajardi, loyiha byudjeti va muddatlarini himoya qiladi va tomonlar o'rtasidagi ishonchni saqlaydi. Pudratchi va buyurtmachi uchun bir xil darajada muhim: tomonlar barobar ta'sir etadigan asosli qaror chiqarish mexanizmidir bu. FIDIC shartnoma etikasini bilgan, malakali mutaxassislar tanlash — loyiha muvaffaqiyatining kafolati.
-
-FIDIC shartnomalaridagi mojarolarni boshqarish evolyutsiyasi: DAB'dan DAAB'ga, dispute resolution'dan dispute avoidance'ga.
+FIDIC shartnomalarida nizolarni boshqarish evolyutsiyasi: DABdan DAABga, nizolarni hal qilishdan ularning oldini olishga.
 
 <figure class="bc-expert"><blockquote>«DAB'dan DAAB'ga o'tish to'plangan tajribaning mantiqiy natijasiga aylandi: e'tiborsiz qoldirilgan har qanday da'vo nizoga aylanish imkoniyatiga ega, va har qanday nizo loyiha uchun qo'shimcha vaqt va mablag' xarajatlarini keltirib chiqaradi. Shuning uchun FIDICning zamonaviy falsafasi nizolarni samarali hal qilishda emas, balki avvalo ularning oldini olishda iborat. Chunki asosiy vazifa — loyihani, uning muddatlarini, byudjetini va ishtirokchilar o'rtasidagi munosabatlarni saqlab qolish.»</blockquote><figcaption><strong>Larisa Belousova</strong>, FIDIC Certified Consulting Engineer — <a href="https://t.me/fidicuzb/257" target="_blank" rel="noopener">@fidicuzb Telegram-kanalida</a> (rus tilidan tarjima)</figcaption></figure>
 
-## DAAB a'zosi bo'lish uchun zarur malaka: tajriba, ixtisos va qonuniy talablar
+## DAAB a'zosining malakasi: tajriba, ekspertiza va huquqiy talablar
 
-FIDIC 2017 tartibida (Qizil kitob / Sariq kitob / Kumush kitob) DAAB a'zosi bo'lish uchun malaka talablari shartnomaning O'ziga xos shartlari (Particular Conditions, Part B) orqali belgilanadi. Asosiy talablar mustaqillik va imkoniyat bo'lishidir (FIDIC 2017 st. 21.1). Konkret malaka talablari esa O'ziga xos shartlar (Part B) orqali belgilanadi. Amaliyotda bunday standart talablar keng tarqalgan: muhandis-qurilish, arxitektura, moliya yoki huquq ixtisosi bo'yicha oliy ma'lumot, o'n dan oshiq yillik tajriba va yirik infratuzilma loyihalarida ishlagan bo'lish.
+FIDIC 2017 (Qizil, Sariq va Kumush kitoblar) bo'yicha DAAB a'zosining malakasiga qo'yiladigan talablar shartnomaning Maxsus shartlarida belgilanadi. Asosiy talablar — mustaqillik va xolislik (FIDIC 2017, 21.1-band). Aniq malaka talablari Maxsus shartlarda (Part B) yoziladi. Amaliyotda quyidagi standart talablar keng qo'llaniladi: qurilish, arxitektura, moliya yoki huquq sohasida oliy ma'lumot, o'n yildan ortiq tajriba va yirik infratuzilma loyihalarida ishlaganlik.
 
-Quyidagi talablar amaliyotda keng tarqalgan standartdir:
+Amaliyotda umume'tirof etilgan talablar:
 
-- Oliy ma'lumot — muhandis-qurilish, arxitektura, moliya yoki huquq ixtisosi
-- **10 yildan ortiq** yirik infratuzilma loyihalarida ish tajribasi
-- FIDIC shartnomalari (1999 yoki 2017 tartiblari) bo'yicha amaliy bilim va keys tajribasi
-- Oldindan qarab chiqish va meditsiya malakasi — nizoni gangib bo'lmasdan yechish uchun zarur
-- Ingliz va rus tillarida ma'lumot muloqoti qobiliyati; o'zbek tili — alohida afzallik
-- A'zoning tomonlar bilan qarama-qarshi manfaatlari yo'qligi — mustaqillik (independence) va imkoniyatlar (impartiality) sharti
-- Xalqaro arbitraj markazlari (TIAC, ICC, ICAC) ta'sis etgan mutaxassis sifatida taniqlilik
+- Oliy ma'lumot — muhandislik-qurilish, arxitektura, moliya yoki yuridik
+- Yirik infratuzilma loyihalarida **10 yildan ortiq** professional tajriba
+- FIDIC shartnomalarini (1999 yoki 2017 tahrirlari) amalda bilish va real keyslar tajribasi
+- Ko'rib chiqish va mediatsiya ko'nikmalari — busiz nizoni keskinlashguncha bartaraf etib bo'lmaydi
+- Ingliz va rus tillarida erkin professional muloqot; o'zbek tilini bilish — sezilarli afzallik
+- Tomonlarning hech biri bilan manfaatlar to'qnashuvi yo'qligi — mustaqillik va xolislik sharti
+- Xalqaro arbitraj institutlari (TIAC, ICC, MKAS) tomonidan ekspert sifatida e'tirof etilganlik
 
-<aside class="bc-note"><strong>Muhim ogohlantirish</strong><p>O'ziga xos shartlar (Part B) amaliy talablarni kuchliroq qilib o'zgartirishi mumkin. Shartnoma imzolanishidan oldin Contract Data va Particular Conditions-dagi DAAB to'g'risidagi jadvalni tekshiring. DAAB malaka talablari ko'pincha buyurtmachi tomonidan talabnomada belgilanadi — shu sababli tomonlar tender bosqichidayoq maxsus talabnomaga e'tibor berishi kerak.</p></aside>
+<aside class="bc-note"><strong>Muhim</strong><p>Maxsus shartlar (Part B) amaliy talablarni kuchaytirishi mumkin. Shartnomani imzolashdan oldin Contract Data va Maxsus shartlardagi DAABga oid qoidalarni tekshiring. DAAB a'zolarining malakasiga qo'yiladigan talablarni ko'pincha Buyurtmachi tender hujjatlarida belgilaydi, shuning uchun ularga tender bosqichidayoq e'tibor berish kerak.</p></aside>
 
-<figure class="bc-figure bc-info"><picture><source srcset="/media/news/daab-members-how-to-select-uzbekistan/info-uz.avif" type="image/avif" /><source srcset="/media/news/daab-members-how-to-select-uzbekistan/info-uz.webp" type="image/webp" /><img src="/media/news/daab-members-how-to-select-uzbekistan/info-uz.jpg" alt="DAAB a'zosini tanlash: tekshiruv chek-levi" width="1080" height="1350" loading="lazy" decoding="async" /></picture><figcaption>Infografika: DAAB a'zosini tanlash: tekshiruv chek-levi</figcaption></figure>
+<figure class="bc-figure bc-info"><picture><source srcset="/media/news/daab-members-how-to-select-uzbekistan/info-uz.avif" type="image/avif" /><source srcset="/media/news/daab-members-how-to-select-uzbekistan/info-uz.webp" type="image/webp" /><img src="/media/news/daab-members-how-to-select-uzbekistan/info-uz.jpg" alt="DAAB a'zosini tanlash: tekshiruv ro'yxati" width="1080" height="1350" loading="lazy" decoding="async" /></picture><figcaption>Infografika: DAAB a'zosini tanlash — tekshiruv ro'yxati</figcaption></figure>
 
-## Necha kishi bo'lishi kerak va qanday tartibda muayyan qilinadi: amaliy qadamlar
+## A'zolar soni va tayinlash tartibi: amaliy qadamlar
 
-FIDIC 2017 (st. 21.1) ko'ra, DAAB bir kishilik (monom) yoki uch kishilik (planom) shaklda tashkil etilishi mumkin. Yirik loyihalar uchun (Olimpiya shahar miqyosida) uch kishilik shakl tanlanadi. Bu tomonlarning barqarorligini oshiradi va qaror sifatini ta'minlaydi.
+FIDIC 2017 (21.1-band) bo'yicha DAAB yakka tartibda (bir a'zo) yoki hay'at shaklida (uch a'zo) tuzilishi mumkin. Olimpiya shaharchasi miqyosidagi yirik loyihalar uchun uch kishilik hay'at tanlanadi: shunda tomonlarning pozitsiyasi barqarorroq, qarorlar sifati esa yuqoriroq bo'ladi.
 
-Shartnoma imzolanishidan oldin bajariladigan qadamlar:
+Shartnoma imzolanishidan oldin nima qilish kerak:
 
-1. Shartnoma loyihasi va talabnomada DAAB tarkibi va tavsifotini tekshirish — a'zolar soni va ularning funksiyasi ko'rsatilganmi
-2. Tomlarning har biri o'z a'zosini nomzod qilish — qatiy ko'rsatmalar bo'yicha ariza berish va rezume yuborish
-3. Nomzodlarning mustaqilligini tekshirish — qarama-qarshi manfaatlar bo'yicha isbot talab qilish
-4. Rayon raisini (chairman) tanlash — tomonlar birgalikda kelishadi yoki FIDIC tayinlovchi organi belgilaydi
-5. DAAB a'zolari bilan kelishuv shartnomasini tuzish — haq to'lash tartibi, majbur etish choralari va mas'uliyat shartlarini yozish
+1. Tender hujjatlari va shartnomada DAAB tarkibi va tavsifini tekshirish — a'zolar soni va ularning roli ko'rsatilganiga ishonch hosil qilish
+2. Har bir tomon o'z a'zosini taklif qiladi — qat'iy talablarga muvofiq ariza va rezyume taqdim etadi
+3. Nomzodlarning mustaqilligini tekshirish — har qanday manfaatlar to'qnashuvini oshkor qilishni so'rash
+4. Raisni tanlash — tomonlarning kelishuvi bilan yoki tayinlovchi organ orqali
+5. DAAB a'zolari bilan shartnoma imzolash — haq to'lash, ijro tartibi va javobgarlikni belgilash
 
-<div class="bc-table"><table><thead><tr><th>Lavozim</th><th>Ta'rinlovchi tomon</th><th>Vazifasi</th><th>Izoh</th></tr></thead><tbody><tr><td>A'zo №1</td><td>Buyurtmachi (vakili orqali)</td><td>Nizolarni tekshirish, dastlabki xulosa berish</td><td>Mustaqil bo'lishi kerak</td></tr><tr><td>A'zo №2</td><td>Pudratchi</td><td>A'zo №1 bilan birgalikda DAAB qarorlarini tayyorlash</td><td>Kontrakt ma'lumotlarini yaxshi bilishi kerak</td></tr><tr><td>Rais</td><td>Tomlar birgalikda yoki tayinlovchi organ</td><td>Raislik qilish, qarorlarni imzolash, o'tkazmishni tezlashtirish</td><td>Uchinchi tomon — mustaqil mutaxassis</td></tr></tbody></table></div>
+<div class="bc-table"><table><thead><tr><th>Lavozim</th><th>Kim tayinlaydi</th><th>Vazifalari</th><th>Izoh</th></tr></thead><tbody><tr><td>1-a'zo</td><td>Buyurtmachi (vakili orqali)</td><td>Nizolarni ko'rib chiqadi, dastlabki xulosalar beradi</td><td>Mustaqil bo'lishi shart</td></tr><tr><td>2-a'zo</td><td>Pudratchi</td><td>1-a'zo bilan birga DAAB qarorlarini tayyorlaydi</td><td>Shartnomani chuqur bilishi kerak</td></tr><tr><td>Rais</td><td>Tomonlar birgalikda yoki tayinlovchi organ</td><td>Majlislarni olib boradi, qarorlarni imzolaydi, ko'rib chiqishni tezlashtiradi</td><td>Mustaqil uchinchi shaxs — ekspert</td></tr></tbody></table></div>
 
-DAAB a'zolarini tanlash shartnoma boshlanishidan oldin tugatilishi kerak. Agar tanlash vaqtida kechikkan bo'lsa, nizo paydo bo'lganda birinchi ko'rikdan o'ta olmaydi. Shartnoma boshlash sanasi (Commencement Date) kelganidan keyin DAAB tashkil etilmagan taqdirda FIDIC 2017 nizolarni tez yechish mexanizmi ishlay qoladi — tomonlar to'g'ridan-to'g'ri arbitrajga o'tishga majbur bo'ladi, bu vaqt va xarajatni ko'paytiradi.
+DAAB a'zolarini tanlash ishlarni boshlash sanasigacha yakunlanishi kerak. Agar u cho'zilib ketsa, nizo chiqqanda kengash birinchi ko'rib chiqishni o'tkaza olmaydi. Agar ishlarni boshlash sanasiga (Commencement Date) qadar DAAB tuzilmagan bo'lsa, FIDIC 2017 dagi nizolarni hal qilish mexanizmi ishlamaydi — tomonlar to'g'ridan-to'g'ri arbitrajga borishga majbur bo'ladi, bu esa uzoqroq va qimmatroq.
 
-## DAAB kelishuvining asosiy shartlari: qaror qabul qilish muddatlari, xarajat va mas'uliyat
+## DAAB bilan shartnomaning asosiy shartlari: qaror muddatlari, xarajatlar va javobgarlik
 
-DAAB a'zolari bilan tuziladigan kelishuv shartnomasi shartnomaning muhim qismi hisoblanadi. U shartnomaning asosiy qoidalari bilan uyg'un kelishi kerak. Dastlabki shartlar quyidagilardir:
+DAAB a'zolari bilan tuziladigan shartnoma — asosiy shartnomaning muhim qismi va u asosiy shartnoma qoidalariga mos kelishi kerak.
 
-Kelishuv shartnomasida qatiy belgilanishi kerak bo'lgan asosiy shartlar:
+Kengash a'zolari bilan shartnomada belgilanishi lozim bo'lgan asosiy shartlar:
 
-- **Vakolat muddati** — loyihaning butun muddati va Defects Notification Period (DNP) davomida, odatda bir yildan ikki yilgacha
-- **Qaror berish muddati** — tomonlar nizoni DAABga topshirganidan keyin **84 kun** ichida qaror chiqarish kerak; FIDIC 2017 st. 21.4
-- **Noz qo'yish muddati** — DAAB qarorini olganidan keyin **28 kun** ichida NOD (Notice of Dissatisfaction) bermas ekan, qaror oxirgi va majburiy bo'ladi
-- **Haq to'lash** — a'zolarning mukofotlari tomonlar tomonidan barobar to'lanadi; Panel Fee va qo'shimcha xarajatlar shartnomada ko'rsatiladi
-- **Majburiyat va mas'uliyat** — a'zolar jinoyat va sozsiz xatolari uchun mas'ul bo'ladiganmi, yoki mas'uliyat cheklanganmi — shartnomada aniq yozish kerak
+- **Vakolat muddati** — loyihaning butun davri va nuqsonlar haqida xabar berish davri (DNP) uchun, odatda bir yildan ikki yilgacha
+- **Qaror chiqarish muddati** — DAAB nizo topshirilganidan keyin **84 kun** ichida qaror chiqarishi kerak; FIDIC 2017, 21.4-band
+- **Norozilik bildirish muddati** — agar DAAB qarori olinganidan keyin **28 kun** ichida NOD yuborilmasa, qaror yakuniy va majburiy bo'ladi
+- **Haq to'lash** — kengash a'zolarining haqini tomonlar teng ulushda to'laydi; hay'at gonorari va qo'shimcha xarajatlar shartnomada ko'rsatiladi
+- **Javobgarlik** — a'zolar qo'pol xatolar va qasddan qilingan qoidabuzarliklar uchun javob beradimi yoki ularning javobgarligi cheklanganmi — buni shartnomada aniq yozib qo'yish kerak
 
-<aside class="bc-note"><strong>E'tibor bering</strong><p>DAAB qaroriga qarshi tomonlar 28 kun ichida NOD berishi mumkin. Agar NOD berilsa, nizo arbitrajga o'tadi. Shu sababli, buyurtmachi va pudratchi uchun DAAB qarorini bajarsh yoki unga qarshi chiqish oldidan hisob-kitob qilish vaqti kerak. To'g'ri tanlangan DAAB a'zolari asosli va odatiy qaror beradi, bunday vaziyatlar kamyoq bo'ladi.</p></aside>
+<aside class="bc-note"><strong>E'tibor bering</strong><p>Tomonlar DAAB qaroridan norozilik to'g'risidagi xabarnomani 28 kun ichida yuborishi mumkin. NOD yuborilsa, nizo arbitrajga o'tadi. Shuning uchun Buyurtmachi ham, Pudratchi ham DAAB qarorini bajarish yoki unga e'tiroz bildirishni baholash uchun vaqt ajratishi kerak. To'g'ri tanlangan DAAB asosli va oldindan bashorat qilinadigan qarorlar chiqaradi, shuning uchun bunday holatlar kam uchraydi.</p></aside>
 
-O'zbekistonda xalqaro loyihalar uchun FIDIC 2017 tartibida shartnomalar tuzilganda, DAAB a'zolari odatda o'zbek yoki xalqaro mutaxassislardan tanlanadi. Mahalliy qonun va qurilish sohasini yaxshi bilish katta afzallik bo'ladi, chunki DAAB qarorlarini amalga oshirish mahalliy qonun bilan bog'liq bo'lishi mumkin. TIAC va ICAC arbitraj markazlari a'zolari DAAB a'zoligiga nomzod bo'lish uchun yaxshi manba hisoblanadi. Tajriba ko'rsatishicha, o'zbekistonlik mutaxassislarning xalqaro FIDIC tajribasi bo'lganlar maxsus tanlashga afzal.
+O'zbekistonda FIDIC 2017 asosidagi xalqaro loyihalarda DAAB a'zolari odatda o'zbekistonlik yoki xorijiy mutaxassislar orasidan tanlanadi. Mahalliy qonunchilik va qurilish amaliyotini bilish jiddiy afzallik, chunki DAAB qarorlarining ijrosi mahalliy huquqqa bog'liq bo'lishi mumkin. TIAC, MKAS va boshqa xalqaro arbitraj institutlari a'zolari DAAB uchun yaxshi nomzodlardir. Tajriba shuni ko'rsatadiki, doimiy tayinlovlar uchun FIDIC bo'yicha xalqaro tajribaga ega o'zbekistonlik mutaxassislar afzal ko'riladi.
 
-## O'zbekistondagi Olimpiya shahar va boshqa yirik loyihalarda DAAB a'zolarini tanlash jarayoni
+## Olimpiya shaharchasi va O'zbekistonning boshqa yirik loyihalari uchun DAAB a'zolarini tanlash
 
-Olimpiya shahar Toshkent kab EPC+F miyomasidagi yirik loyihada DAAB a'zolarini tanlash jarayoni o'ziga xos usulda olib boriladi. Asosiy shart — tanlashni loyiha boshlanishidan oldin tugatish va tomonlar birgalikda qaror qabul qilish.
+Toshkentdagi Olimpiya shaharchasi kabi yirik EPC+F loyihalarida kengash a'zolari o'ziga xos usulda tanlanadi. Asosiy shart — tanlovni loyiha boshlanishidan oldin yakunlash, qarorni esa ikkala tomon birgalikda qabul qiladi.
 
-EPC+F loyihalari uchun amal qilinadigan tanlash bosqichlari:
+EPC+F loyihalarida tanlov bosqichlari:
 
-1. Tender va shartnoma loyihasi bosqichidayoq DAAB tarkibi va tavsifotini Contract Data-ga kiritish
-2. Nomzodlarning resumesini, FIDIC keyslarini va malaka sertifikatlarini yig'ish va tekshirish
-3. Keys tajribasini aniqlashtirish — a'zo o'tgan loyihalarda qanday nizolarni yechishi, qanday qarorlar chiqarganini so'rash va tekshirish
-4. Tomlarning ma'qul qilishi bilan a'zolarni rasmiy ta'inlash va kelishuv shartnomasini tuzish
-5. Loyiha davomida DAAB a'zolari bilan doimiy aloqani saqlash — yangi nizolar paydo bo'lganda tezda murojaat qilish imkoniyati
+1. Tender va shartnoma tayyorlash bosqichida Contract Data'da DAAB tarkibi va tavsifini belgilash
+2. Nomzodlarning rezyumelari, FIDIC bo'yicha keyslari va malaka sertifikatlarini to'plash va o'rganish
+3. Amaliy tajribani tekshirish — nomzod avvalgi loyihalarda qanday nizolarni hal qilgani va qanday qarorlar chiqarganini so'rash va o'rganish
+4. Tomonlarning roziligi bilan a'zolarni rasman tayinlash va ular bilan shartnoma imzolash
+5. Loyiha davomida DAAB a'zolari bilan doimiy aloqani saqlash — yangi nizolarni kechiktirmasdan topshirish uchun
 
-Olimpiya shahar singari loyihalarda tanlash vaqtini o'z vaqtida o'tkazish eng muhim omil. Tomonlar shartnoma imzolaganlaridan keyin ish boshlanishidan oldin DAAB tashkil etilishi kerak. Aks holda, qurilish boshlanganidan keyin nizo paydo bo'lganda, a'zolar kelishiishi va ishlashi uchun oylar ketishi mumkin — bu nafaqat muddatni, balki million dollarlik xarajatlarni ham ortradiradi. FIDICdagi to'g'ri tanlash — investitsiyadir, xarajat emas.
+Olimpiya shaharchasi kabi loyihalarda eng muhimi — tanlovni o'z vaqtida yakunlash. DAAB shartnoma imzolangandan keyin va ishlar boshlanishidan oldin tuzilishi kerak. Aks holda qurilish allaqachon ketayotgan paytda nizo chiqsa, a'zolarni kelishish va ularning ishga kirishishiga oylar ketishi mumkin — bu nafaqat muddatlarning buzilishi, balki millionlab qo'shimcha xarajatlar ham demakdir. FIDIC bo'yicha to'g'ri tanlov — xarajat emas, investitsiya.
 
-EPC+F loyihalari va MFI (Jahon banki, Osiyo-Tinqlik banki, EBRR) mablag'lari bilan amalga oshirilayotgan loyihalarda FIDIC 2017 tartibida shartnomalar tuzilganda, xalqaro standartlarga muvofiq DAAB tarkibi belgilanadi. Bu tomonlar uchun bir xil darajada qatiy shartlar o'rnatiladi: tomonlar teng va huquqli bo'lib, rais uchinchi tomondan belgilanadi. Shartnomada bu tartib yozilmagan bo'lsa, FIDIC 2017 st. 21.1 tavsiyalari asosida FIDIC tayinlovchi organi aralashishi mumkin.
+EPC+F loyihalari va xalqaro moliya institutlari (Jahon banki, Osiyo taraqqiyot banki, YETTB) moliyalashtiradigan loyihalar uchun FIDIC 2017 bo'yicha DAAB tarkibi xalqaro standartlarga mos bo'lishi kerak. Ikkala tomonga teng va ijro etiladigan shartlar qo'llaniladi, rais esa mustaqil uchinchi shaxs sifatida tayinlanadi. Agar shartnomada bu tartib yozilmagan bo'lsa, 21.1-bandga muvofiq FIDIC 2017 dagi tayinlovchi organ aralashishi mumkin.
 
-## Amaliy xatolar va qanday qulay bo'lish kerak: subyektivlik, zaxira va vaqt me'yorlari
+## Tipik xatolar va ulardan qanday saqlanish: subyektivlik, zaxira va muddatlar
 
-DAAB a'zolarini tanlash vaqtida amaliyotda kop uchraydigan xatoliklarga qanday yo'l qo'yish mumkin va ularni qanday qulay qilish kerak:
+DAAB a'zolarini tanlashdagi keng tarqalgan xatolar va ularni bartaraf etish yo'llari:
 
-Dastlabki kuzatuvlar va ularning yechimi:
+- **Subyektivlik** — har bir tomon "o'z" mutaxassisini tanlashga harakat qiladi. Yechim: tuzilgan qisqa ro'yxat (shortlist), ikkala tomonning birgalikda tanlash majburiyati va raisni mustaqil uchinchi shaxslar orasidan tayinlash
+- **Muddatlar** — tanlov cho'zilib ketadi. Yechim: DAAB tarkibini tender va shartnoma tayyorlash bosqichida belgilash, a'zolarni rasman tayinlash va birinchi majlisni ishlarni boshlash sanasigacha o'tkazish
+- **Zaxira yo'qligi** — kengash a'zosi rejalashtirilgan muddatda qatnasha olmaydi. Yechim: DAAB bilan shartnomada zaxira a'zo yoki almashtirish shartini nazarda tutish
+- **Malaka yetishmasligi** — kengash a'zosida FIDIC bilan ishlash tajribasi kam. Yechim: keyslar va FIDIC 1999/2017 shartlarini bilishini tasdiqlovchi dalillarni so'rash, tegishli sertifikatlarni talab qilish
+- **Manfaatlar to'qnashuvi** — kengash a'zosi tomonlardan biri bilan bog'liq. Yechim: mustaqillik va xolislik shartlariga manfaatlar to'qnashuvini oshkor qilish majburiyatini aniq kiritish va almashtirish tartibini belgilash
 
-- **Subyektivlik** — tomonlar o'z manfaatlariga mos mutaxassisni tanlashga urinadi. Yechim: eng kadrlash tirilgan tanlov, tomonlarning birgalikda tanlashga qatiy tayyorgarligi va raisni uchinchi tomondan tanlash
-- **Vaqt me'yorlari** — tanlash kechikishi. Yechim: tender va shartnoma loyihasi bosqichidayoq DAAB tarkibini belgilash va a'zolarni rasmiy ta'inlash, shartnoma boshlanishidan oldin birinchi yig'ilishni o'tkazish
-- **Zaxira yo'qligi** — a'zo vaqtida qatnasha olmaydi. Yechim: DAAB kelishuvida o'rinbosuv a'zo (alternate member) tayinlash yoki shartnomada qatnashish miqdorini kopaytirish shartini qo'shish
-- **Malakaning pastligi** — a'zoning FIDIC tajribasi yetarli emas. Yechim: nomzodlardan keys tajribasi va FIDIC 1999/2017 tartiblari bo'yicha bilim darajasini so'rash, kerakli sertifikatlarni talab qilish
-- **Manfaatlar ziddiyatliligi** — a'zo tomonlardan biri bilan bog'liq bo'lsa. Yechim: mustaqillik va imkoniyat shartlarida manfaatlar ziddiyatliligi to'g'risida ogohlantirish va ziddiyat paydo bo'lganda a'zoni almashtirish tartibini ko'rsatish
-
-Olimpiya shahar va bundan korimli infratuzilma loyihalarda DAAB a'zolarini tanlash — strategik qaror. Tomonlar tanlash jarayoniga jiddiy yondashishlari, malaka va mustaqillik talablariga e'tibor berishlari va DAABni shartnoma boshlanishidan oldin tashkil etishlari kerak. Bunga yo'l qo'yish tomonlarga qulay: [to'liq shartnoma qo'llab-quvvatlash uchun biz bilan bog'laning](/contract-support/uz/). DAAB sifatida amal qiluvchi mutaxassislarni tayyorlash bo'yicha [BRIDGE Consult Akademiya kursini ko'ring](/academy/uz/).
+Olimpiya shaharchasi kabi yirik infratuzilma loyihalarida DAAB a'zolarini tanlash — strategik qaror. Tomonlar unga jiddiy yondashishi, malaka va mustaqillik talablariga tayanishi va DAABni ishlarni boshlash sanasigacha tuzishi kerak. Bu barcha ishtirokchilar uchun foydali: [to'liq shartnomaviy hamrohlik uchun bizga murojaat qiling](/contract-support/uz/). DAAB uchun mutaxassislarni o'qitish — [BRIDGE Consult Academy kursida](/academy/uz/).
 
 <figure class="bc-figure bc-quote"><picture><source srcset="/media/news/daab-members-how-to-select-uzbekistan/quote-uz.avif" type="image/avif" /><source srcset="/media/news/daab-members-how-to-select-uzbekistan/quote-uz.webp" type="image/webp" /><img src="/media/news/daab-members-how-to-select-uzbekistan/quote-uz.jpg" alt="Eng yaxshi nizo — hech qachon yuzaga kelmagan nizodir. Asosiy vazifa — loyihani, uning muddatlarini, byudjetini va ishtirokchilar o'rtasidagi munosabatlarni saqlab qolish." width="1600" height="900" loading="lazy" decoding="async" /></picture></figure>
 
-## FIDIC 2017 va 1999 tartiblarida DAAB farqi
+## FIDIC 2017 dagi DAAB va FIDIC 1999 dagi DAB: farqi nimada
 
-DAAB (2017) va DAB (1999) o'rtasidagi farq tanlash vaqtida hisobga olinishi kerak. DAB (1999) nizolarni yechish funksiyasini bajarardi, lekin oldini olish funksiyasi bo'lmagan. DAAB (2017) esa nizolarni oldidan olish va yechish funksiyasini birgalikda bajardi. Bu o'zgarish amaliyani o'zgartirdi: endi a'zolarni tanlashda faqat qaror berish malakasi emas, balki oldini olish va meditatsiya ko'nikmalari ham talab qilinadi. Shuningdek, Qizil kitob 1999: DAB doimiy; Sariq va Kumush kitoblar 1999: DAB alohida (ad hoc), nizo paydo bo'lgandan so'ng ta'INlanadi.
+Kengash a'zolarini tanlashda DAAB (2017) va DAB (1999) o'rtasidagi farqni hisobga olish kerak. DAB (1999) nizolarni hal qilgan, lekin ularning oldini olish bilan shug'ullanmagan. DAAB (2017) ikkala vazifani birlashtiradi. Bu amaliyotni o'zgartirdi: endi kengash a'zolaridan nafaqat qaror chiqarish tajribasi, balki nizolarning oldini olish va mediatsiya ko'nikmalari ham talab qilinadi. Bundan tashqari, 1999 yilgi Qizil kitobda DAB doimiy, 1999 yilgi Sariq va Kumush kitoblarda esa vaziyatli (ad hoc) bo'lib, nizo chiqqandan keyin tayinlanadi.
 
-<div class="bc-table"><table><thead><tr><th>Korsatkich</th><th>DAB 1999</th><th>DAAB 2017</th></tr></thead><tbody><tr><td>Funksiya</td><td>Faqat yechish (dispute resolution)</td><td>Oldini olish + yechish (avoidance + resolution)</td></tr><tr><td>Tuzilish</td><td>Qizil kitob: doimiy; Sariq/Kumush: alohida (ad hoc)</td><td>Doimiy (permanent), monom yoki planom</td></tr><tr><td>Majburiyat muddati</td><td>Qizil kitob: shartnoma boshlanishidan oldin; Sariq/Kumush: nizo paydo bo'lgandan so'ng</td><td>Shartnoma boshlanishidan oldin tashkil etiladi</td></tr><tr><td>Oldini olish roli</td><td>Yo'q</td><td>Mavjud — tomonlar maslahat so'rashlari mumkin</td></tr><tr><td>Qaror muddati</td><td>84 kun</td><td>84 kun</td></tr></tbody></table></div>
+<div class="bc-table"><table><thead><tr><th>Ko'rsatkich</th><th>DAB 1999</th><th>DAAB 2017</th></tr></thead><tbody><tr><td>Vazifasi</td><td>Faqat nizolarni hal qilish</td><td>Nizolarning oldini olish + hal qilish</td></tr><tr><td>Tuzilishi</td><td>Qizil kitob: doimiy; Sariq/Kumush: ad hoc</td><td>Doimiy, yakka yoki hay'at</td></tr><tr><td>Qachon tuziladi</td><td>Qizil kitob: ishlarni boshlash sanasigacha; Sariq/Kumush: nizo chiqqandan keyin</td><td>Ishlarni boshlash sanasigacha</td></tr><tr><td>Nizolarning oldini olishdagi roli</td><td>Yo'q</td><td>Bor — tomonlar kengashdan norasmiy yordam so'rashi mumkin</td></tr><tr><td>Qaror chiqarish muddati</td><td>84 kun</td><td>84 kun</td></tr></tbody></table></div>
 
-## Tanlash mezonlari: qanday tekshirish kerak
+## Tanlash mezonlari: nimani tekshirish kerak
 
-A'zo nomzodini tekshirishda asosiy korsatkichlar: umumiy tajriba, FIDIC keyslari soni, texnik ixtisos, mustaqillik darajasi va til malakasi. Nomzodning o'tgan loyihalarida qanday DAAB yoki DAB ishlari bo'lganini so'rash va tekshirish muhim. Xalqaro darajada taniqli mutaxassislar DRBF (Dispute Resolution Board Foundation) a'zosi bo'lishi mumkin — bu afzallikdir.
+Nomzodni baholashda asosiy ko'rsatkichlar — umumiy tajriba, FIDIC bo'yicha keyslar soni, texnik ixtisoslik, mustaqillik darajasi va tillarni bilish. Nomzod ilgari DAAB yoki DAB ishida qatnashganmi — buni so'rash va tekshirish muhim. Xalqaro miqyosda tan olingan mutaxassislar DRBF (Dispute Resolution Board Foundation) a'zosi bo'lishi mumkin — bu afzallik.
 
-A'zo nomzodini tanlashdan oldin bajariladigan tekshiruvlar:
+Nomzodni tanlashdan oldin nimani tekshirish kerak:
 
-- Rezume va tajribani tekshirish — yirik infratuzilma loyihalarida ishlaganmi
-- FIDIC keyslarini so'rash — qanday shartnomalar bo'yicha ishlagan, qanday nizolarni yechishgan
-- Mustaqilligini tekshirish — tomonlardan biri bilan bog'liqligi bormi
-- Til malakasini aniqlashtirish — shartnoma tilida suhbatlashish va qaror yozish qobiliyati
-- Manfaatlar ziddiyatliligini tekshirish — nomzod o'z manfaatiga uchun ishlaydimi yoki ummiy natija uchunmi
+- Rezyume va tajriba — nomzod yirik infratuzilma loyihalarida ishlaganmi
+- FIDIC bo'yicha keyslar — qaysi shartnomalarda ishlagan, qanday nizolarni hal qilgan
+- Mustaqillik — nomzodning tomonlardan biri bilan aloqasi yo'qmi
+- Tillarni bilish — nizoni muhokama qilish va qarorlarni shartnoma tilida yoza oladimi
+- Manfaatlar to'qnashuvi — nomzod o'z manfaati uchun ishlaydimi yoki umumiy natija uchunmi
 
-<aside class="bc-note"><strong>Mahalliy kontekst</strong><p>O'zbekistondagi loyihalar uchuna lokal mutaxassislarni tanlashda ularning xalqaro FIDIC tajribasi va ingliz tili malakasini alohida e'tiborga olish kerak. Mahalliy qonun va qurilish amaliyotini yaxshi bilish katta afzallikdir, lekin xalqaro standartlar bilimsiz DAAB qarorlari tomonlar tomonidan to'g'ri tushunilmarligi mumkin.</p></aside>
+<aside class="bc-note"><strong>Mahalliy kontekst</strong><p>O'zbekistondagi loyihalar uchun mahalliy mutaxassislarni tanlashda ularning FIDIC bo'yicha xalqaro tajribasi va ingliz tilini bilishiga alohida e'tibor bering. Mahalliy qonunchilik va qurilish amaliyotini bilish katta afzallik, lekin xalqaro standartlarni bilmasdan DAAB qarorlari tomonlar tomonidan noto'g'ri tushunilishi mumkin.</p></aside>
 
-## Koʻp beriladigan savollar
+## Ko'p beriladigan savollar
 
-### DAAB a'zosi bo'lish uchun qanday malaka talab qilinadi?
+### DAAB a'zosi bo'lish uchun qanday malaka kerak?
 
-Asosiy talablar: oliy ma'lumot (muhandis-qurilish yoki tengli ixtisos), 10 yildan oshiq yirik infratuzilma loyiha tajribasi, FIDIC shartnomalari bo'yicha amaliy bilim va mustaqillik (tomlar bilan qarama-qarshi manfaatlar yo'qligi). To'liq talablar ro'yxati uchun maqolani o'qing.
+Asosiy talablar: oliy ma'lumot (muhandislik-qurilish yoki unga yaqin mutaxassislik), yirik infratuzilma loyihalarida 10 yildan ortiq tajriba, FIDIC shartnomalarini amalda bilish va mustaqillik (tomonlarning hech biri bilan manfaatlar to'qnashuvi yo'qligi). Talablarning to'liq ro'yxati — maqolada.
 
 ### DAAB necha kishidan iborat bo'lishi kerak?
 
-FIDIC 2017 ko'ra, DAAB bir kishilik (monom) yoki uch kishilik (planom) bo'lishi mumkin. Yirik loyihalar uchun — uch kishilik tanlanadi: iki a'zo (tomlar biridan) va bir rais. Odatiga ko'ra, tomonlarning har biri bir a'zo nomzod qiladi, rais esa birgalikda yoki tayinlovchi organ tomonidan tanlanadi.
+FIDIC 2017 bo'yicha DAAB bir a'zodan (yakka tartibdagi kengash) yoki uch a'zodan (hay'at) iborat bo'lishi mumkin. Yirik loyihalarda uch kishilik hay'at tanlanadi: ikki a'zo (har bir tomondan bittadan) va rais. Odatda har bir tomon bittadan nomzod taklif qiladi, raisni esa tomonlar birgalikda tanlaydi yoki uni tayinlovchi organ tayinlaydi.
 
-### DAAB qachon tashkil etilishi kerak?
+### DAAB qachon tuzilishi kerak?
 
-DAAB shartnoma boshlash sanasidan oldin tashkil etilishi kerak (FIDIC 2017 st. 21.1). Agar tanlash vaqtida kechikkan bo'lsa, nizo paydo bo'lganda birinchi ko'rikdan o'ta olmaydi va tomonlar to'g'ridan-to'g'ri arbitrajga o'tishga majbur bo'ladi.
+DAAB ishlarni boshlash sanasigacha tuzilishi kerak (FIDIC 2017, 21.1-band). Agar tanlov cho'zilib ketsa, nizo chiqqanda kengash birinchi ko'rib chiqishni o'tkaza olmaydi va tomonlar to'g'ridan-to'g'ri arbitrajga murojaat qilishga majbur bo'ladi.
 
-### Olimpiya shaharda DAAB nima uchun kerak bo'lgan?
+### Olimpiya shaharchasida DAAB nima uchun kerak bo'ldi?
 
-Olimpiya shahar Toshkent — EPC+F miyomasidagi yirik infratuzilma loyihasi bo'lib, million dollarlik shartnomalar, qatiy muddatlar va ko'plab aholi qatlamini qamrab olgan. DAAB nizolarni oldidan tushirish, loyiha muddatlari va byudjetini himoya qilish uchun kerak bo'lgan.
+Toshkentdagi Olimpiya shaharchasi — ko'p million dollarlik shartnomalar, qat'iy muddatlar va ko'p sonli manfaatdor shaxslarga ega yirik EPC+F infratuzilma loyihasi. DAAB nizolarning oldini olish hamda loyiha muddatlari va byudjetini himoya qilish uchun kerak edi.
 
-### DAAB qancha vaqtda qaror beradi?
+### DAAB qaror chiqarishi uchun qancha vaqt beriladi?
 
-FIDIC 2017 st. 21.4 ko'ra, DAAB tomonlar nizoni topshirganidan keyin 84 kun ichida qaror chiqarishi kerak. Agar tomonlar qarordan qoniqmasa, 28 kun ichida NOD (Notice of Dissatisfaction) berishlari mumkin, shundan so'ng nizo arbitrajga o'tadi.
+FIDIC 2017, 21.4-bandga ko'ra, DAAB nizo topshirilganidan keyin 84 kun ichida qaror chiqarishi kerak. Qarordan norozi tomon 28 kun ichida norozilik to'g'risidagi xabarnoma (Notice of Dissatisfaction, NOD) yuborishi mumkin, shundan so'ng nizo arbitrajga o'tadi.
 
 ## Material nimalarga tayanadi
 
-- DAAB nima va FIDIC shartnomalarida loyihangizga nima uchun kerak
-- FIDIC Dispute Board (DAAB) O'zbekistonda: amaliyotda qanday tuzish va foydalanish
-- FIDIC DAB vs DAAB: farqi nima va shartnomada qisqartmalarni aralashtirish nima uchun xavfli
-- FIDIC 2017 Qizil kitobi, band 21.1–21.7
+- DAAB nima va FIDIC shartnomalarida loyihangizga u nima uchun kerak
+- FIDIC bo'yicha Dispute Board (DAAB) O'zbekistonda: amaliyotda qanday tuzish va undan foydalanish
+- FIDIC DAB va DAAB: farqi nimada va shartnomada qisqartmalarni adashtirish nega xavfli
+- FIDIC 2017 Qizil kitobi, 21.1–21.7-bandlar
 
 ## Bridge Consult qanday yordam beradi
 

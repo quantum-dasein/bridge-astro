@@ -36,6 +36,7 @@ const newsUrl = lang === 'ru' ? '/news/' : `/news/${lang}/`;
 		<script type="application/ld+json" set:html={JSON.stringify(setJsonLd)}></script>
 	</Fragment>
 	<SiteHeader lang={lang} langUrls={langUrls} />
+	<main id="main">
 
 	<section class="relative overflow-hidden bg-bridge-dark pt-36 pb-20 font-sans md:pt-44 md:pb-24">
 		<div class="absolute left-1/2 top-1/2 z-[1] h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-bridge-taupe/20 blur-[140px]"></div>
@@ -71,6 +72,7 @@ const newsUrl = lang === 'ru' ? '/news/' : `/news/${lang}/`;
 			<p class="mt-12 text-center"><a href={newsUrl} class="text-xs font-bold uppercase tracking-widest text-bridge-taupe hover:text-bridge-dark">{t.toNews} →</a></p>
 		</div>
 	</section>
+	</main>
 	<SiteFooter lang={lang} />
 </Layout>
 

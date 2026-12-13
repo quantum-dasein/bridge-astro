@@ -120,6 +120,9 @@ entries.push(urlEntry({ loc: '/news/', alternates: newsIndexAlternates, changefr
 entries.push(urlEntry({ loc: '/news/en/', alternates: newsIndexAlternates, changefreq: 'weekly', priority: '0.7' }));
 entries.push(urlEntry({ loc: '/news/uz/', alternates: newsIndexAlternates, changefreq: 'weekly', priority: '0.7' }));
 
+const privacyAlternates = { ru: '/privacy/', en: '/privacy/en/', uz: '/privacy/uz/', 'x-default': '/privacy/' };
+for (const loc of ['/privacy/', '/privacy/en/', '/privacy/uz/']) entries.push(urlEntry({ loc, alternates: privacyAlternates, changefreq: 'yearly', priority: '0.3' }));
+
 entries.push(urlEntry({
 	loc: '/adjudication-survey/',
 	changefreq: 'monthly',
