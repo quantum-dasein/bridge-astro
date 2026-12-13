@@ -36,7 +36,19 @@ const setOutput = (k, v) => process.env.GITHUB_OUTPUT && appendFileSync(process.
 const okSlug = (s) => typeof s === 'string' && /^[a-z0-9][a-z0-9-]{1,70}$/.test(s);
 // Материалы приходят извне, поэтому не пускаем в сайт ничего исполняемого.
 const unsafe = (text) => /<\s*(script|iframe|object|embed|link|meta|style|form)\b|\son\w+\s*=|javascript:/i.test(text);
-const revOf = (file) => (existsSync(file) ? Number(readFileSync(file, 'utf8').match(/^rev:\s*(\d+)/m)?.[1] ?? 1) : 0);
+// Бот однажды прислал русскую версию целиком на узбекском (кириллицей) — такое не публикуем.
+// Доля кириллицы среди букв: в живых статьях ru ≥ 0.59, en ≤ 0.01, uz ≤ 0.03; узбекских ў қ ғ ҳ в ru нет вовсе.
+function wrongLang(lang, text) {
+	const lat = (text.match(/[A-Za-z]/g) || []).length;
+	const cyr = (text.match(/[Ѐ-ӿ]/g) || []).length;
+	const uzCyr = (text.match(/[ўқғҳЎҚҒҲ]/g) || []).length;
+	const share = cyr / (cyr + lat || 1);
+	if (lang === 'ru') return share < 0.45 || uzCyr > 3;
+	if (lang === 'en') return share > 0.05;
+	if (lang === 'uz') return share > 0.1 || uzCyr > 3;
+	return false;
+}
+const revOf =(file) => (existsSync(file) ? Number(readFileSync(file, 'utf8').match(/^rev:\s*(\d+)/m)?.[1] ?? 1) : 0);
 
 const feed = await get(FEED);
 const todo = [];
@@ -54,6 +66,8 @@ for (const a of feed.articles ?? []) {
 	const have = revOf(join(dir, `ru-${a.slug}.md`));
 	const rev = Number(a.rev ?? 1);
 	if (have >= rev) continue;
+	const badLang = LANGS.filter((l) => wrongLang(l, a.files[`${l}-${a.slug}.md`]));
+	if (badLang.length) { console.log(`::warning::skip: ${a.slug} — text in the wrong language: ${badLang.join(', ')}`); continue; }
 	todo.push({ ...a, collection, update: have > 0 });
 }
 // Снятое с публикации: удаляем только то, что добавил автопилот (.md, а не .mdx).

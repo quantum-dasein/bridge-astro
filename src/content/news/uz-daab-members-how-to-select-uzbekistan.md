@@ -1,5 +1,5 @@
 ---
-title: "DAAB muassisssalari: kim bo'lishi kerak va qanday tanlash"
+title: "DAAB a'zolari: kim bo'lishi kerak va qanday tanlash"
 seoTitle: "DAAB a'zosi: malaka, tanlash tartibi va yirik loyihalar"
 date: 2026-12-11
 excerpt: "DAAB — FIDIC shartnomasidagi nizolarni oldini olish va tez yechish mexanizmi. A'zolarning malakasi va tanlash tartibi yirik infratuzilma loyihalarida, Olimpiya shahar misolida qanday ishlashini o'rganing."
@@ -26,15 +26,15 @@ lang: "uz"
 rev: 1
 ---
 
-DAAB (Dispute Avoidance and Adjudication Board) — FIDIC 2017 tartibidagi nizolarni oldini olish va tez yechish uchun yaratilgan doimiy organ. U shartnoma shartlariga ko'ra majburiy bo'lib, tomonlar arbitrajga murojaat qilishdan oldin DAABdan o'tishi shart. Olimpiya shahar Toshkent (EPC+F loyihasi, 2022–2025, IV O'rta Osiyosh yozgi o'yinlari uchun qurildi) kab million dollarlik infratuzilma loyihalarida DAAB muassisssalarining malakasi va tanlash tartibi loyiha manfaatlari uchun to'g'ridan-to'g'ri ta'sir ko'rsatadi.
+DAAB (Dispute Avoidance and Adjudication Board) — FIDIC 2017 tartibidagi nizolarni oldini olish va tez yechish uchun yaratilgan doimiy organ. U shartnoma shartlariga ko'ra majburiy bo'lib, tomonlar arbitrajga murojaat qilishdan oldin DAABdan o'tishi shart. Olimpiya shahar Toshkent (EPC+F loyihasi, 2022–2025, IV O'rta Osiyosh yozgi o'yinlari uchun qurildi) kab million dollarlik infratuzilma loyihalarida DAAB a'zolarining malakasi va tanlash tartibi loyiha manfaatlari uchun to'g'ridan-to'g'ri ta'sir ko'rsatadi.
 
-> **Qisqacha:** DAAB muassisssalari texnik malaka, yuridik tajriba va mustaqilligini bir vaqtda talab qiladi. Olimpiya shahar singari million dollarlik loyihalarda a'zolarni shartnomadan oldin tanlash — nizolarni arbitrajgacha olib borishdan saqlaydigan eng kafolat.
+> **Qisqacha:** DAAB a'zolari texnik malaka, yuridik tajriba va mustaqilligini bir vaqtda talab qiladi. Olimpiya shahar singari million dollarlik loyihalarda a'zolarni shartnomadan oldin tanlash — nizolarni arbitrajgacha olib borishdan saqlaydigan eng kafolat.
 
-## DAAB muassisssalari: nima uchun tanlash muhim — Olimpiya shahar va yirik loyihalar misolida
+## DAAB a'zolari: nima uchun tanlash muhim — Olimpiya shahar va yirik loyihalar misolida
 
-DAAB (Dispute Avoidance and Adjudication Board) — FIDIC 2017 tartibidagi nizolarni oldini olish va tez yechish uchun yaratilgan doimiy organ. U shartnoma shartlariga ko'ra majburiy bo'lib, tomonlar arbitrajga murojaat qilishdan oldin DAABdan o'tishi shart. Olimpiya shahar Toshkent (EPC+F loyihasi, 2022–2025, IV O'rta Osiyosh yozgi o'yinlari uchun qurildi) kab million dollarlik infratuzilma loyihalarida DAAB muassisssalarining malakasi va tanlash tartibi loyiha manfaatlari uchun to'g'ridan-to'g'ri ta'sir ko'rsatadi.
+DAAB (Dispute Avoidance and Adjudication Board) — FIDIC 2017 tartibidagi nizolarni oldini olish va tez yechish uchun yaratilgan doimiy organ. U shartnoma shartlariga ko'ra majburiy bo'lib, tomonlar arbitrajga murojaat qilishdan oldin DAABdan o'tishi shart. Olimpiya shahar Toshkent (EPC+F loyihasi, 2022–2025, IV O'rta Osiyosh yozgi o'yinlari uchun qurildi) kab million dollarlik infratuzilma loyihalarida DAAB a'zolarining malakasi va tanlash tartibi loyiha manfaatlari uchun to'g'ridan-to'g'ri ta'sir ko'rsatadi.
 
-Agar DAAB muassisssalarini tanlash vaqtida xato qilinsa, nizolar uzoq vaqt yechilmay qoladi va loyihaga ortiqcha xarajat va kechikish tushadi. To'g'ri tanlangan DAAB nizolarni oldidan tushirish funksiyasini bajardi, loyiha byudjeti va muddatlarini himoya qiladi va tomonlar o'rtasidagi ishonchni saqlaydi. Pudratchi va buyurtmachi uchun bir xil darajada muhim: tomonlar barobar ta'sir etadigan asosli qaror chiqarish mexanizmidir bu. FIDIC shartnoma etikasini bilgan, malakali mutaxassislar tanlash — loyiha muvaffaqiyatining kafolati.
+Agar DAAB a'zolarini tanlash vaqtida xato qilinsa, nizolar uzoq vaqt yechilmay qoladi va loyihaga ortiqcha xarajat va kechikish tushadi. To'g'ri tanlangan DAAB nizolarni oldidan tushirish funksiyasini bajardi, loyiha byudjeti va muddatlarini himoya qiladi va tomonlar o'rtasidagi ishonchni saqlaydi. Pudratchi va buyurtmachi uchun bir xil darajada muhim: tomonlar barobar ta'sir etadigan asosli qaror chiqarish mexanizmidir bu. FIDIC shartnoma etikasini bilgan, malakali mutaxassislar tanlash — loyiha muvaffaqiyatining kafolati.
 
 FIDIC shartnomalaridagi mojarolarni boshqarish evolyutsiyasi: DAB'dan DAAB'ga, dispute resolution'dan dispute avoidance'ga.
 
@@ -90,9 +90,9 @@ Kelishuv shartnomasida qatiy belgilanishi kerak bo'lgan asosiy shartlar:
 
 O'zbekistonda xalqaro loyihalar uchun FIDIC 2017 tartibida shartnomalar tuzilganda, DAAB a'zolari odatda o'zbek yoki xalqaro mutaxassislardan tanlanadi. Mahalliy qonun va qurilish sohasini yaxshi bilish katta afzallik bo'ladi, chunki DAAB qarorlarini amalga oshirish mahalliy qonun bilan bog'liq bo'lishi mumkin. TIAC va ICAC arbitraj markazlari a'zolari DAAB a'zoligiga nomzod bo'lish uchun yaxshi manba hisoblanadi. Tajriba ko'rsatishicha, o'zbekistonlik mutaxassislarning xalqaro FIDIC tajribasi bo'lganlar maxsus tanlashga afzal.
 
-## O'zbekistondagi Olimpiya shahar va boshqa yirik loyihalarda DAAB muassisssalarini tanlash jarayoni
+## O'zbekistondagi Olimpiya shahar va boshqa yirik loyihalarda DAAB a'zolarini tanlash jarayoni
 
-Olimpiya shahar Toshkent kab EPC+F miyomasidagi yirik loyihada DAAB muassisssalarini tanlash jarayoni o'ziga xos usulda olib boriladi. Asosiy shart — tanlashni loyiha boshlanishidan oldin tugatish va tomonlar birgalikda qaror qabul qilish.
+Olimpiya shahar Toshkent kab EPC+F miyomasidagi yirik loyihada DAAB a'zolarini tanlash jarayoni o'ziga xos usulda olib boriladi. Asosiy shart — tanlashni loyiha boshlanishidan oldin tugatish va tomonlar birgalikda qaror qabul qilish.
 
 EPC+F loyihalari uchun amal qilinadigan tanlash bosqichlari:
 
@@ -108,7 +108,7 @@ EPC+F loyihalari va MFI (Jahon banki, Osiyo-Tinqlik banki, EBRR) mablag'lari bil
 
 ## Amaliy xatolar va qanday qulay bo'lish kerak: subyektivlik, zaxira va vaqt me'yorlari
 
-DAAB muassisssalarini tanlash vaqtida amaliyotda kop uchraydigan xatoliklarga qanday yo'l qo'yish mumkin va ularni qanday qulay qilish kerak:
+DAAB a'zolarini tanlash vaqtida amaliyotda kop uchraydigan xatoliklarga qanday yo'l qo'yish mumkin va ularni qanday qulay qilish kerak:
 
 Dastlabki kuzatuvlar va ularning yechimi:
 
@@ -118,7 +118,7 @@ Dastlabki kuzatuvlar va ularning yechimi:
 - **Malakaning pastligi** — a'zoning FIDIC tajribasi yetarli emas. Yechim: nomzodlardan keys tajribasi va FIDIC 1999/2017 tartiblari bo'yicha bilim darajasini so'rash, kerakli sertifikatlarni talab qilish
 - **Manfaatlar ziddiyatliligi** — a'zo tomonlardan biri bilan bog'liq bo'lsa. Yechim: mustaqillik va imkoniyat shartlarida manfaatlar ziddiyatliligi to'g'risida ogohlantirish va ziddiyat paydo bo'lganda a'zoni almashtirish tartibini ko'rsatish
 
-Olimpiya shahar va bundan korimli infratuzilma loyihalarda DAAB muassisssalarini tanlash — strategik qaror. Tomonlar tanlash jarayoniga jiddiy yondashishlari, malaka va mustaqillik talablariga e'tibor berishlari va DAABni shartnoma boshlanishidan oldin tashkil etishlari kerak. Bunga yo'l qo'yish tomonlarga qulay: [to'liq shartnoma qo'llab-quvvatlash uchun biz bilan bog'laning](/contract-support/uz/). DAAB sifatida amal qiluvchi mutaxassislarni tayyorlash bo'yicha [BRIDGE Consult Akademiya kursini ko'ring](/academy/uz/).
+Olimpiya shahar va bundan korimli infratuzilma loyihalarda DAAB a'zolarini tanlash — strategik qaror. Tomonlar tanlash jarayoniga jiddiy yondashishlari, malaka va mustaqillik talablariga e'tibor berishlari va DAABni shartnoma boshlanishidan oldin tashkil etishlari kerak. Bunga yo'l qo'yish tomonlarga qulay: [to'liq shartnoma qo'llab-quvvatlash uchun biz bilan bog'laning](/contract-support/uz/). DAAB sifatida amal qiluvchi mutaxassislarni tayyorlash bo'yicha [BRIDGE Consult Akademiya kursini ko'ring](/academy/uz/).
 
 <figure class="bc-figure bc-quote"><picture><source srcset="/media/news/daab-members-how-to-select-uzbekistan/quote-uz.avif" type="image/avif" /><source srcset="/media/news/daab-members-how-to-select-uzbekistan/quote-uz.webp" type="image/webp" /><img src="/media/news/daab-members-how-to-select-uzbekistan/quote-uz.jpg" alt="Eng yaxshi nizo — hech qachon yuzaga kelmagan nizodir. Asosiy vazifa — loyihani, uning muddatlarini, byudjetini va ishtirokchilar o'rtasidagi munosabatlarni saqlab qolish." width="1600" height="900" loading="lazy" decoding="async" /></picture></figure>
 
