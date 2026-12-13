@@ -96,6 +96,16 @@
       "permanent": true
     },
     {
+      "source": "/news/en-:slug([a-z0-9-]+){/}?",
+      "destination": "/news/en/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/news/uz-:slug([a-z0-9-]+){/}?",
+      "destination": "/news/uz/:slug/",
+      "permanent": true
+    },
+    {
       "source": "/contract-support",
       "destination": "/contract-support/",
       "permanent": true

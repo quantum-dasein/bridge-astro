@@ -11,13 +11,21 @@ interface Props {
 
 const {
 	title = 'Bridge Consult | Инфраструктурные контракты и разрешение споров',
-	description = 'Независимая экспертиза международного уровня. Сопровождение проектов FIDIC и EPC.',
+	description: rawDescription = 'Независимая экспертиза международного уровня. Сопровождение проектов FIDIC и EPC.',
 	image = '/og-image.jpg',
 	type = 'website',
 	lang = 'ru',
 } = Astro.props;
 
-const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
+// Google показывает в выдаче ~155–160 символов; длиннее — обрежет сам, посреди слова.
+// Автопилот присылает описания до 260 символов, поэтому режем по границе слова здесь, для всех страниц.
+const MAX_DESC = 158;
+const description =
+	rawDescription.length <= MAX_DESC
+		? rawDescription
+		: rawDescription.slice(0, rawDescription.lastIndexOf(' ', MAX_DESC - 1)).replace(/[\s,;:.—–-]+$/, '') + '…';
+
+const pageUrl =new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
 const ogImage = image.startsWith('http') ? image : new URL(image, pageUrl).toString();
 ---
 
