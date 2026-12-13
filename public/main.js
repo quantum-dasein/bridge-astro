@@ -519,15 +519,35 @@ document.addEventListener('DOMContentLoaded', () => {
         mvs.forEach(mv => mv.setAttribute('src', mv.dataset.src));
         return;
     }
+    const load = (mv) => {
+        if (mv.hasAttribute('src')) return;
+        bcLoadModelViewer();
+        mv.setAttribute('src', mv.dataset.src);
+    };
+    // Разбор библиотеки (~170 мс) и модели — тяжёлая работа на главном потоке.
+    // Делаем её в паузу, когда страницу никто не листает, а не на подходе к статуе
+    // посреди прокрутки — иначе прокрутка запинается.
+    let quietTimer = 0;
+    const whenQuiet = () => {
+        clearTimeout(quietTimer);
+        quietTimer = setTimeout(() => {
+            window.removeEventListener('scroll', whenQuiet);
+            const go = () => mvs.forEach(load);
+            if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else go();
+        }, 1200);
+    };
+    const arm = () => { window.addEventListener('scroll', whenQuiet, { passive: true }); whenQuiet(); };
+    if (document.readyState === 'complete') setTimeout(arm, 1500);
+    else window.addEventListener('load', () => setTimeout(arm, 1500));
+    // Подстраховка: если до статуи долистали раньше — грузим заранее, за полтора экрана
     mvs.forEach(mv => {
         new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
-                bcLoadModelViewer();
-                mv.setAttribute('src', mv.dataset.src);
+                load(mv);
                 obs.unobserve(entry.target);
             });
-        }, { rootMargin: '600px 0px' }).observe(mv);
+        }, { rootMargin: '1400px 0px' }).observe(mv);
     });
 });
 
@@ -582,7 +602,8 @@ function bcNet(host, reduce) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const LINK = 165;
+    const LINK = 165, LINK2 = LINK * LINK;
+    const buckets = [[], [], [], [], [], []];
     const section = host.closest('section') || host;
     let w = 0, h = 0, nodes = [], raf = 0, sizeRaf = 0, onScreen = false, last = 0;
     let px = -9999, py = -9999;
@@ -607,34 +628,47 @@ function bcNet(host, reduce) {
             }
         }
         // Поверх холста лежит затемняющий градиент секции, поэтому рисуем
-        // светлым акцентом палитры — на экране он читается как приглушённый тауп
-        ctx.lineWidth = 1.2;
+        // светлым акцентом палитры — на экране он читается как приглушённый тауп.
+        // Линии раскладываем по 6 уровням прозрачности и рисуем одной кистью на уровень:
+        // раньше каждая линия была отдельным stroke() — сотни вызовов на кадр.
+        const B = 6;
+        for (let k = 0; k < B; k++) buckets[k].length = 0;
+        const put = (al, x1, y1, x2, y2) => {
+            const k = Math.min(B - 1, (al * B) | 0);
+            if (k <= 0 && al < 0.04) return;
+            buckets[k].push(x1, y1, x2, y2);
+        };
         for (let i = 0; i < nodes.length; i++) {
             const a = nodes[i];
-            ctx.strokeStyle = '#D4C3A3';
             for (let j = i + 1; j < nodes.length; j++) {
                 const b = nodes[j];
                 const dx = a.x - b.x, dy = a.y - b.y;
                 if (dx > LINK || dx < -LINK || dy > LINK || dy < -LINK) continue;
-                const d = Math.sqrt(dx * dx + dy * dy);
-                if (d > LINK) continue;
-                ctx.globalAlpha = (1 - d / LINK) * (0.3 + 0.7 * Math.min(a.z, b.z));
-                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                const d2 = dx * dx + dy * dy;
+                if (d2 > LINK2) continue;
+                put((1 - Math.sqrt(d2) / LINK) * (0.3 + 0.7 * Math.min(a.z, b.z)), a.x, a.y, b.x, b.y);
             }
             const cx = a.x - px, cy = a.y - py;
             if (cx < 190 && cx > -190 && cy < 190 && cy > -190) {
                 const cd = Math.sqrt(cx * cx + cy * cy);
-                if (cd < 190) { // связи тянутся к курсору
-                    ctx.globalAlpha = 1 - cd / 190;
-                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(px, py); ctx.stroke();
-                }
+                if (cd < 190) put(1 - cd / 190, a.x, a.y, px, py); // связи тянутся к курсору
             }
         }
-        ctx.fillStyle = '#D4C3A3';
-        for (const n of nodes) {
-            ctx.globalAlpha = 0.45 + n.z * 0.55;
-            ctx.beginPath(); ctx.arc(n.x, n.y, 1.2 + n.z * 1.8, 0, 6.2832); ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = '#D4C3A3';
+        for (let k = 0; k < B; k++) {
+            const L = buckets[k];
+            if (!L.length) continue;
+            ctx.globalAlpha = (k + 0.5) / B;
+            ctx.beginPath();
+            for (let m = 0; m < L.length; m += 4) { ctx.moveTo(L[m], L[m + 1]); ctx.lineTo(L[m + 2], L[m + 3]); }
+            ctx.stroke();
         }
+        ctx.fillStyle = '#D4C3A3';
+        ctx.globalAlpha = 0.8;
+        ctx.beginPath();
+        for (const n of nodes) { const r = 1.2 + n.z * 1.8; ctx.moveTo(n.x + r, n.y); ctx.arc(n.x, n.y, r, 0, 6.2832); }
+        ctx.fill();
         ctx.globalAlpha = 1;
     }
 
@@ -841,4 +875,52 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('DOMContentLoaded', update);
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
+})();
+
+// ── Появление блоков при прокрутке (вместо библиотеки AOS, 13.12.2026) ─────────
+// AOS проверял прокрутку раз в ~100 мс и считал позиции всех блоков — блоки
+// появлялись рывками и с задержками до 0,9 с. Здесь IntersectionObserver: браузер
+// сам сообщает, когда блок вошёл в экран; анимируются только opacity и transform.
+// Разметка прежняя (data-aos, data-aos-delay). Блоки, видимые при загрузке, не прячем.
+(function () {
+    if (window.AOS || !('IntersectionObserver' in window)) return;
+    var root = document.documentElement;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var done = function (el) {
+        el.removeAttribute('data-aos');
+        el.style.removeProperty('--rv-d');
+    };
+    var show = function (el, animate) {
+        if (!animate) { el.classList.add('bc-in'); done(el); return; }
+        var d = Math.min(parseInt(el.getAttribute('data-aos-delay'), 10) || 0, 400) * 0.6;
+        if (d) el.style.setProperty('--rv-d', Math.round(d) + 'ms');
+        el.classList.add('bc-in');
+        setTimeout(function () { done(el); }, d + 800);
+    };
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { io.unobserve(e.target); show(e.target, true); }
+            else if (e.boundingClientRect.bottom < 0) { io.unobserve(e.target); show(e.target, false); }
+        });
+    }, { rootMargin: '0px 0px -60px 0px' });
+
+    function init() {
+        var els = document.querySelectorAll('[data-aos]');
+        if (!els.length) return;
+        if (reduce) { els.forEach(function (el) { show(el, false); }); return; }
+        var covered = root.classList.contains('pl-on');
+        var vh = window.innerHeight;
+        // Что уже на экране и не закрыто прелоадером — оставляем как есть, без анимации
+        els.forEach(function (el) {
+            if (covered) return;
+            var r = el.getBoundingClientRect();
+            if (r.top < vh && r.bottom > 0) show(el, false);
+        });
+        root.classList.add('bc-rv');
+        var start = function () {
+            document.querySelectorAll('[data-aos]').forEach(function (el) { io.observe(el); });
+        };
+        if (covered && typeof bcAfterPreloader === 'function') bcAfterPreloader(start); else start();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

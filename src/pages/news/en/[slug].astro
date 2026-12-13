@@ -131,7 +131,7 @@ const videoJsonLd = video
 					<NewsPicture src={coverImage} alt={title} imgClass="aspect-[16/10] w-full object-cover" loading="eager" />
 				</figure>
 				)}
-				<p class="mb-10 border-l-2 border-bridge-taupe pl-6 text-lg font-light italic leading-relaxed text-bridge-dark md:text-xl" data-aos="fade-up">{excerpt}</p>
+				<p class="news-lead mb-10 text-lg font-light italic leading-relaxed text-bridge-dark md:text-xl" data-aos="fade-up">{excerpt}</p>
 				{post.data.expert && <ExpertByline expert={post.data.expert} lang="en" updated={post.data.updated} />}
 				<div class="news-body" data-aos="fade-up" data-aos-delay="100"><Content /></div>
 
@@ -199,5 +199,5 @@ const videoJsonLd = video
 	.news-body :global(ul) { margin:0 0 1.5rem; padding-left:1.25rem; list-style:none; }
 	.news-body :global(li) { position:relative; margin-bottom:.75rem; padding-left:1.25rem; color:#4b5563; font-weight:300; line-height:1.8; }
 	.news-body :global(li::before) { content:''; position:absolute; left:0; top:.7em; width:6px; height:6px; border-radius:999px; background:#8A7B66; }
-	.news-body :global(blockquote) { margin:2rem 0; padding:1.25rem 1.5rem; border-left:3px solid #8A7B66; background:#f5f4f2; border-radius:0 1rem 1rem 0; font-style:italic; color:#292724; }
+	.news-body :global(blockquote) { margin:2rem 0; padding:1.25rem 1.5rem; border:1px solid rgba(138,123,102,.22); background:#f5f4f2; border-radius:1rem; font-style:italic; color:#292724; }
 </style>

@@ -56,9 +56,8 @@
     </script>
 
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script>try{if(!sessionStorage.getItem('bc_pl')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){sessionStorage.setItem('bc_pl','1');document.documentElement.className+=' pl-on'}}catch(e){}</script>
-        <link rel="stylesheet" href="../style.css?v=20261214">
+        <link rel="stylesheet" href="../style.css?v=20261215">
     <link rel="icon" type="image/png" href="../favicon.png">
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
@@ -207,7 +206,6 @@
             setTimeout(function () {
                 h.classList.remove('pl-on'); h.classList.remove('pl-out');
                 if (pl.parentNode) pl.parentNode.removeChild(pl);
-                if (window.AOS && AOS.refreshHard) AOS.refreshHard();
                 window.dispatchEvent(new Event('scroll'));
             }, 1300);
         }
@@ -878,11 +876,9 @@
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="../projects-universe.js"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-<script src="../main.js?v=20261214"></script>
+<script src="../main.js?v=20261215"></script>
 <script>
-    AOS.init({ once: true, offset: 50 });
     VanillaTilt.init(document.querySelectorAll(".tilt-card"), { max: 5, speed: 400, glare: true, "max-glare": 0.2 });
 </script>
 <script>

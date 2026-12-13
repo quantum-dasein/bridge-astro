@@ -256,8 +256,7 @@ html.dark-theme .news-body a:not(.news-cta):hover {
   margin: 2.5rem 0 1rem;
   padding: 1.75rem 1.75rem 1.5rem;
   border: 1px solid rgba(138, 123, 102, 0.3);
-  border-left: 3px solid #8A7B66;
-  border-radius: 0 1.25rem 1.25rem 0;
+  border-radius: 1.25rem;
   background: linear-gradient(135deg, rgba(138, 123, 102, 0.1), rgba(138, 123, 102, 0.03));
   text-decoration: none;
   transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease,
@@ -855,8 +854,8 @@ html.dark-theme .bc-term-news li {
 .news-body.news-body .bc-expert blockquote {
   margin: 0;
   padding: 1.5rem 1.75rem;
-  border-left: 3px solid #8A7B66;
-  border-radius: 0 1rem 1rem 0;
+  border: 1px solid rgba(138, 123, 102, 0.22);
+  border-radius: 1rem;
   background: #ffffff;
   color: #292724;
   font-size: 1.12rem;
@@ -879,3 +878,16 @@ html.dark-theme .news-body.news-body .bc-expert blockquote {
 html.dark-theme .news-body .bc-expert figcaption strong {
   color: #f4f4f5;
 }
+
+/* Вводный абзац статьи: вместо полоски сбоку — короткая черта сверху.
+   Цитаты и врезки — цельная рамка с подложкой (без полоски сбоку). */
+.news-lead::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-bottom: 1.1rem;
+  border-radius: 2px;
+  background: #8A7B66;
+}
+html.dark-theme .news-body blockquote { border-color: rgba(212, 195, 163, 0.18); }

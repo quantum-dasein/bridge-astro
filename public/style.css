@@ -928,3 +928,31 @@ body.bc-home .bc-off *::after { animation-play-state: paused !important; }
     #cookie-banner p { min-width: 0; flex-basis: 100%; font-size: 11px; line-height: 1.45; }
     #cookie-banner .cookie-btn { padding: 7px 16px; }
 }
+
+/* ══ Появление блоков при прокрутке — своё, вместо AOS (13.12.2026) ══════════
+   Прячем только когда скрипт включил html.bc-rv: без JS всё видно сразу.
+   Только opacity и transform, короткий путь (24px вместо 100px у AOS). */
+html.bc-rv [data-aos] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity .55s cubic-bezier(.22, 1, .36, 1) var(--rv-d, 0ms), transform .7s cubic-bezier(.22, 1, .36, 1) var(--rv-d, 0ms);
+}
+html.bc-rv [data-aos="fade-right"] { transform: translate3d(-24px, 0, 0); }
+html.bc-rv [data-aos="fade-left"] { transform: translate3d(24px, 0, 0); }
+html.bc-rv [data-aos="fade-down"] { transform: translate3d(0, -24px, 0); }
+html.bc-rv [data-aos="fade-up-right"] { transform: translate3d(-16px, 16px, 0); }
+html.bc-rv [data-aos="fade-down-left"] { transform: translate3d(16px, -16px, 0); }
+html.bc-rv [data-aos="zoom-in"] { transform: scale(.96); }
+html.bc-rv [data-aos="zoom-in-up"] { transform: translate3d(0, 18px, 0) scale(.97); }
+html.bc-rv [data-aos="fade"] { transform: none; }
+html.bc-rv [data-aos].bc-in { opacity: 1; transform: none; }
+
+/* ══ Плавность прокрутки (13.12.2026) ══════════════════════════════════════
+   backdrop-filter пересчитывается каждый кадр, когда под ним что-то движется:
+   видео, параллакс первого экрана, страница под шапкой, «плавающие» плашки.
+   Подложки здесь и так почти непрозрачные — размытие на глаз не видно, а стоит дорого. */
+header.backdrop-blur-md { -webkit-backdrop-filter: none; backdrop-filter: none; }
+header.backdrop-blur-md:not(.header-scrolled) { background-color: rgba(255, 255, 255, .97); }
+.bc-hero .backdrop-blur-md { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgba(255, 255, 255, .14); }
+.bridge-floating-card { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(25, 23, 20, .93) !important; }
+.bridge-media-frame [style*="backdrop-filter"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(0, 0, 0, .68) !important; }
