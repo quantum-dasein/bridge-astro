@@ -891,3 +891,35 @@ html.dark-theme .news-body .bc-expert figcaption strong {
   background: #8A7B66;
 }
 html.dark-theme .news-body blockquote { border-color: rgba(212, 195, 163, 0.18); }
+
+/* ══ Лендинги Академии и «Подрядчикам»: шрифт как на основном сайте (15.12.2026) ══
+   Лариса попросила один шрифт везде. Было три: Playfair с засечками в заголовках
+   (местами курсивом), моноширинный в маркировке и Inter в тексте. Теперь только Inter:
+   заголовки жирные, акцентное слово выделено цветом, без курсива; маркировка —
+   жирный капслок в разрядку, как «01 / О компании» на главной. */
+.bc-main-type .font-serif {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.02em;
+}
+.bc-main-type :is(h1, h2).font-serif,
+.bc-main-type .academy-reveal-mask.font-serif,
+.bc-main-type dd.font-serif {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+/* Жирный Inter шире Playfair — заголовкам секций чуть больше места по ширине */
+.bc-main-type .academy-reveal-mask.font-serif {
+  max-width: 24ch;
+}
+.bc-main-type .font-serif .italic,
+.bc-main-type .font-serif.italic {
+  font-style: normal;
+}
+.bc-main-type .academy-mark {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
