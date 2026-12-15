@@ -1,152 +1,157 @@
 ---
-title: "Buxoro aeroporti uchun FIDIC shartnomasi: proforma, risklar va chek-list"
-seoTitle: "Buxoro aeroporti: FIDIC shartnomasi, risklar, chek-list"
+title: "Buxoro aeroporti uchun FIDIC shartnomasi: proforma, xavflar va cheki-rostlov ro'yxati"
+seoTitle: "Buxoro aeroporti: FIDIC, xavflar va cheki-rostlov"
 date: 2026-11-13
-excerpt: "Limak va HBK konsorsiumi «Yangi Buxoro» aeroporti tenderida BTO modeli boʻyicha gʻolib chiqdi. Bitimda qaysi FIDIC proformasi qoʻllanishini, risklar xususiy sherik, davlat va Engineer oʻrtasida qanday taqsimlanishini hamda imzolashdan oldin hujjatlarda nimani tekshirish kerakligini tahlil qilamiz."
-metaDescription: "Buxoro aeroportini Limak va HBK BTO modelida quradi: FIDIC proformasi, risklar taqsimoti, terminal va aerodrom chegarasi, imzolashgacha tekshiruvlar."
+updated: 2026-12-15
+excerpt: "Limak va HBK konsorsiyumi «Yangi Buxoro» aeroporti uchun BTO modelida o'tkazilgan konkurensni yutdi. Biz EPC-shartnomada qaysi FIDIC proformasi ehtimolga ko'ra qo'llanilishini, xavflar qanday taqsimlanishini va javobgarlik chegaralarini tahlil qilamiz. Imzolashgacha amaliy cheki-rostlov."
+metaDescription: "Buxoro aeroporti EPC-qurilishi uchun FIDIC shartnomasi: qaysi proforma, xavflar qanday taqsimlanadi, DAAB va O'zbekistondagi infrastruktura PPP-loyihasi uchun cheki-rostlov."
 coverImage: "/media/news/bukhara-airport-fidic-epc-contract-risks/cover.jpg"
 socialImage: "/media/news/bukhara-airport-fidic-epc-contract-risks/social-uz.jpg"
 tags:
   - "FIDIC"
-  - "DXSh"
   - "EPC-shartnomalar"
+  - "O'zbekiston infratuzilmasi"
 expert: "larisa"
 faq:
-  - q: "Oʻzbekistonda aeroport qurilishida qaysi FIDIC shartnomasi qoʻllaniladi?"
-    a: "Yagona proforma yoʻq: xususiy sherik loyihalaydigan terminal odatda Yellow Book yoki EPC-shartnoma asosida, loyihasi buyurtmachiniki boʻlgan aerodrom qismi esa Red Book asosida quriladi. DXSh sxemasida FIDIC sheriklik kelishuvining oʻrnini bosmaydi, uning ichiga joylashadi."
-  - q: "Yangi Buxoro aeroporti tenderida kim gʻolib chiqdi?"
-    a: "Turkiyaning Limak İnşaat Sanayi ve Ticaret A.Ş. va Qatarning Hamad Bin Khalid Contracting Company W.L.L. kompaniyalari konsorsiumi. Natijalarni 2026-yil 12-noyabrda davlatga qarashli «Uzbekistan Airports» AJ eʼlon qildi. Oldinda BTO modeli boʻyicha 23 yillik DXSh kelishuvi turibdi."
-  - q: "BTO modeli nima va u oddiy pudratdan nimasi bilan farq qiladi?"
-    a: "BTO — build, transfer, operate: xususiy sherik obyektni quradi, uni boshqaradi va keyin davlatga topshiradi. Pudratdan farqli ravishda sherik obyekt uchun oʻnlab yillar javob beradi, shuning uchun qurilish smetasini emas, hayotiy sikl qiymatini baholaydi."
-  - q: "Nega bunday loyihalarda terminal va aerodrom oʻrtasida nizo kelib chiqadi?"
-    a: "Terminalni xususiy sherik, uchish-qoʻnish yoʻlagi, perron va kirish yoʻlini esa davlat quradi. Bir qurilish ortda qolsa, ikkinchisi obyektni ishga tushira olmaydi va turib qolishga kimning kechikishi sabab boʻlgani haqida nizo boshlanadi. Shuning uchun hajmlar chegarasi va interfeyslar imzolashdan oldin qayd etiladi."
-  - q: "ICSIDning turk investorlari va Oʻzbekiston ishi boʻyicha qarori nimani koʻrsatdi?"
-    a: "2026-yil 26-oktyabrda tribunal 2021-yilda roʻyxatga olingan daʼvo boʻyicha arizachilarning barcha talablarini rad etdi. Ish koʻrish besh yildan ortiq davom etdi. Bu muddatning oʻzi doimiy DAAB va loyihadagi kelishmovchiliklarni erta hal qilish foydasiga dalildir."
+  - q: "O'zbekistonda aeroport qurilishida qaysi FIDIC shartnomasi qo'llaniladi?"
+    a: "Yagona proforma yo'q: shaxsiy partner loyihalaydigan terminal odatda Sariq kitob yoki EPC-shartnoma bo'yicha, buyurtmachi loyihasi bilan havo maydon qismi — Qizil kitob bo'yicha o'tiladi. Kutilayotgan arxitektura: PPP-bitimi + EPC-shartnoma (FIDIC proformasida) + boshqaruv shartnomasi; aniq FIDIC proformasi bitim matnida belgilanadi."
+  - q: "Buxoro yangi aeroporti uchun konkurensni kim yutdi?"
+    a: "Turkiya Limak İnşaat Sanayi ve Ticaret A.Ş. va Qatar Hamad Bin Khalid Contracting Company W.L.L. konsorsiyumi. Natijalarni davlat Uzbekistan Airports 2026-yil 12-noyabrda e'lon qildi, oldinda BTO modelida 23 yillik PPP-bitimi turadi."
+  - q: "BTO model nima va u oddiy pudratchidan nimda farq qiladi?"
+    a: "BTO — build, transfer, operate: shaxsiy partner obyektni quradi, boshqaradi va so'ngra davlatga topshiradi. Pudratchidan farqli o'laroq, partner obyektdan o'n yillab mas'ul, demak u qurilish smetasini emas, balki hayot sikli qiymatini baholaydi."
+  - q: "Bunday loyihalarda terminal va havo maydoni o'rtasida nima uchun munozara kelib chiqadi?"
+    a: "Terminalni shaxsiy partner quradi, yo'l, permenni va kirish yo'lni — davlat. Bitta qurilish orqada qolsa, ikkinchi obyekt ishga tushirilmaydi va kimning kechikishi to'xtashni chaqirgani bo'yicha munozara boshlanadi. Shuning uchun hajm chegarasi va interfeyslar imzolashdan oldin aniqlashtiriladi."
+  - q: "Turk sarmoyadorlar aynan O'zbekiston ICSID qarori nimani ko'rsatadi?"
+    a: "2026-yil 26-oktyabrda tribunal 2021-yilda ro'yxatga olingan ish bo'yicha arizalarning barcha talablarini rad etdi. Rad etish bes yildan oshdi — bu o'z-o'zidan doimiy DAAB va loyihadagi kelishmovchiliklarni erta hal qilish uchun argument."
 lang: "uz"
-rev: 2
+rev: 3
 ---
 
-«Yangi Buxoro» aeroportini turkiyalik Limak İnşaat va qatarlik Hamad Bin Khalid Contracting konsorsiumi BTO modeli asosida quradi, kelishuv muddati 23 yil. Mintaqadagi shartnomalar bozori uchun buning maʼnosi aniq: loyihada bitta pudrat shartnomasi emas, «davlat-xususiy sheriklik (DXSh) kelishuvi, terminal boʻyicha EPC-shartnoma va boshqaruv shartnomasi» toʻplami paydo boʻladi. Kechikish va qayta ishlash xarajatlarini kim toʻlashini gʻolib haqidagi xabar emas, aynan shu toʻplam belgilaydi.
+«Yangi Buxoro» aeroportini Turkiyaning Limak İnşaat va Qatarning Hamad Bin Khalid Contracting konsorsiyumi BTO modeli bo'yicha 23 yillik bitim muddati bilan qurmoqda. Mintaqa shartnomalar bozori uchun bu bir narsani anglatadi: loyihada bir ta qurilish shartnomasi emas, balki «PPP-bitimi plus terminal uchun EPC-shartnoma plus boshqaruv shartnomasi» majmuasi paydo bo'ladi — va xavflarni taqsimlashni shu majmua, savdolar g'olibi emas, belgilaydi.
 
-Quyida FIDIC proformalaridan qaysi biri qoʻllanishi ehtimoli yuqoriligi, xususiy sherik, aerodromning davlat buyurtmachisi va Engineer (FIDIC shartnomasini yurituvchi va tomonlar oʻrtasidagi masalalarda xolis qaror chiqaruvchi muhandis) oʻrtasida masʼuliyat chegarasi qayerdan oʻtishi, shuningdek kelishuv imzolanmaguncha tomonlar nimani tekshirib olishi kerakligi tahlil qilinadi.
+Maqolada EPC-shartnomada FIDIC proformasining qaysi narsa ehtimol bilan qo'llanilishini, shaxsiy partner, havo maydonining davlat buyurtmchisi va Muhandis o'rtasidagi javobgarlik chegarasi qayerdan o'tishini va tomonlarning imzolashgacha tender hujjatlarida nimalarni tekshirishi kerakligini tahlil qilamiz.
 
-> **Qisqacha:** «Yangi Buxoro» aeroporti tenderi gʻolibi Limak İnşaat va HBK Contracting konsorsiumi boʻldi. Oldinda BTO modeli boʻyicha 23 yillik DXSh kelishuvi turibdi: terminalni xususiy sherik quradi, uchish-qoʻnish yoʻlagi va perron uchun esa davlat javob beradi. Loyihadagi asosiy shartnomaviy risklar: ikki masʼuliyat zonasining tutashuvi, geologiya va muhandislik tarmoqlarini koʻchirish, Prezident belgilagan 2027-yil sentabr muddatiga moslangan grafik hamda arbitraj sharti. Bu shart imzolashdan keyin emas, oldin belgilanadi.
+> **Qisqacha:** Buxoro aeroporti uchun konkurens g'olibi — Limak İnşaat va HBK Contracting konsorsiyumi; oldinda BTO modelida 23 yillik PPP-bitimi turadi. Loyiyaning asosiy shartnomaviy xavflari — ikki javobgarlik zoni chegarasi, 370 ga maydondagi geologiya, kommunal tarmoqlarni ko'chirish va prezident muddati ta'siridagi muddatlar. Proforma va qo'llaniladigan huquq hali aniqlanmagan bo'lgani uchun buyurtmachi va pudratchilar shartnoma arxitekturasini va xavflarni taqsimlashni oldin o'rganib olishi lozim.
 
-## Aniq maʼlum faktlar: buyurtmachi, gʻolib va loyiha bosqichi
+## Haqiqatda nimalar ma'lum: buyurtmachi, g'olib va loyiha bosqichi
 
-Davlatga qarashli «Uzbekistan Airports» AJ 12-noyabrda «Yangi Buxoro» xalqaro aeroportini qurish va boshqarish boʻyicha tender yakunlanganini eʼlon qildi. Turkiyaning Limak İnşaat Sanayi ve Ticaret A.Ş. va Qatarning Hamad Bin Khalid Contracting Company W.L.L. kompaniyalari konsorsiumi gʻolib chiqdi. Ular aeroportni qurish va uni boshqarish boʻyicha qoʻshma loyihada ishtirok etadi.
+Davlat Uzbekistan Airports kompaniyasi 12-noyabrda «Yangi Buxoro» xalqaro aeroportini qurish va boshqarish bo'yicha konkurens yakunlanishini e'lon qildi. G'olib — Turkiyaning Limak İnşaat Sanayi ve Ticaret A.Ş. va Qatarning Hamad Bin Khalid Contracting Company W.L.L. konsorsiyumi bo'ldi — bu kompaniyalar havo portini qurish va uni boshqarish bo'yicha qo'shma loyihada ishtirok etadi.
 
-Bitim shakli oddiy pudrat emas, **BTO modelidagi davlat-xususiy sheriklik** (build — transfer — operate): xususiy sherik obyektni quradi, keyin uni boshqaradi, yakunda aktiv davlatga oʻtadi. Muddati **23 yil** boʻlgan DXSh kelishuvi tuzilishi kutilmoqda, bu muddatga uch yilgacha boʻlgan qurilish davri ham kiradi.
+Bitim shakli — pudrat emas, balki **BTO modelidagi davlat-xususiy hamkorlik** (build — Transfer — Operate): shaxsiy partner obyektni quradi, so'ngra boshqaradi, faol esa o'zaro davlatga o'tadi. PPP-bitimi **23 yillik** muddatga, qurilish davri uch yilgacha bo'lgan paytda ham nazarda tutilgan.
 
-Ishlar hajmi darhol va qatʼiy taqsimlangan. Xususiy sherik soatiga **1200 yoʻlovchi** oʻtkazish quvvatiga ega yoʻlovchilar terminali, vokzal oldi maydoni, avtoturargoh va yondosh infratuzilmani quradi. Davlat sherigi aerodrom majmuasini, yaʼni uchish-qoʻnish yoʻlagi va perronni qurish hamda boshqarish uchun javob beradi.
+Hajmlar bir yoqda va qat'iy taqsimlangan. Shaxsiy partner soatiga **1200 yo'lovchi** sig'imi bo'lgan yo'lovchi terminalini, terminal maydoni, avtoturargoh va qo'shma infratuzilmani quradi. Davlat partneri havo maydoni majmuasini — qo'nish-tiklanish yo'lagi va permenni qurish va boshqarishdan mas'ul.
 
-Loyiha konteksti: tender 12-martda boshlangan, saralash ikki bosqichda, malaka soʻrovi va takliflar soʻrovi orqali oʻtkazildi. Birinchi bosqichda oltita xalqaro kompaniyaning arizasi tanlab olindi. Qurilish rejalari ilk bor 2024-yil may oyida taqdim etilgan, dastlabki baho **$226 mln** edi; 2026-yil noyabr boshiga kelib qiymat **$300 mln** gacha oshdi. Loyiha uchun Buxoro shahridan tashqarida **370 ga** yer ajratilgan. Uzunligi 3,3 km boʻlgan uchish-qoʻnish yoʻlagi barcha turdagi havo kemalarini qabul qila olishi kerak. Aeroport va shahar oʻrtasida 23,8 km avtomobil yoʻli qurilmoqda, uning 2,7 km qismi yangi trassa.
+Loyiha konteksti: konkurens 12-martda boshlandi, saralash ikki bosqichda o'tkazildi, birinchi bosqichda olti xalqaro kompaniya qo'shildi. Qurilish rejalari 2024-yil mayida birinchi marta taqdim etildi va qo'shimcha **$226 mln** baholandi; 2026-yil noyabir boshiga kelib qiymati **$300 mln** ga oshdi. Loyihaga Buxoroda tashqarida **370 ga** maydon ajratildi, 3,3 km uzunlikdagi yo'l barcha turdagi parvozlarni qabul qilishi kerak, aeroport va shahar o'rtasida 23,8 km avtoyol qurilmoqda, jumladan 2,7 km yangi trassa bor.
 
-- DXSh kelishuvi matni, konsessiya proformasi va uning kelib chiqishi: davlat tomonidan ishlab chiqilgan hujjatmi, moslashtirilgan FIDICmi yoki xalqaro moliya institutlari (XMI) standartlari boʻyicha tayyorlangan hujjatmi.
-- Qoʻllaniladigan huquq, arbitraj joyi va doimiy DAAB (Dispute Avoidance/Adjudication Board, nizolarning oldini olish va ularni hal qilish kengashi) mavjudligi.
-- Moliyalashtirish manbai va tuzilmasi: konsorsiumning oʻz mablagʻlari, taraqqiyot banklari yoki eksport agentliklari kreditlari.
-- Risklarning tomonlar oʻrtasida taqsimlanishi va Engineer vazifalarini kim bajarishi.
-- Kelishuv imzolanadigan va ishlar boshlanadigan sana. Shu bilan birga, davlat rahbari majmua qurilishini 2027-yil sentabrigacha yakunlashni topshirgan.
+- PPP-bitimi matni, konsessiya proformasi va uning kelib chiqishi — davlat ishlari, moslashtirilgan FIDIC yoki xalqaro moliyaviy institutlar standartlari asosidagi hujjat.
+- Qo'llaniladigan huquq, arbitraj joyi va doimiy DAAB mavjudligi.
+- Moliyalashtirish manbai va tuzilishi: konsorsiyumning o'z mablag'lari, taraqqiyot banklari kreditlari yoki eksport agentliklari.
+- Xavflarni tomonlar o'rtasida taqsimlash va kim Muhandis funksiyasini bajaradi.
+- Bitim imzolanish sanasi va ishlarni boshlash sanasi — Prezident Shavkat Mirziyoyev esa majmuaning qurilishini 2027-yil sentyabrga qadar yakunlashni topshirdi.
 
-<aside class="bc-note"><strong>Muhim izoh</strong><p>Tender haqidagi xabarlarda xalqaro moliya institutlari tomonidan moliyalashtirish haqida bir ogʻiz ham soʻz yoʻq. Quyida XMI loyihalari haqida aytilganlarning barchasi ssenariy va mintaqadagi umumiy tajribaga asoslanadi, aynan shu aeroport sxemasi haqidagi daʼvo emas.</p></aside>
+<aside class="bc-note"><strong>Muhim ogohlantirish</strong><p>Konkurens haqidagi chop etishlarda xalqaro moliyaviy institutlar moliyalashtirishi haqida hech qanday gap yo'q. Pastda xalqaro moliyaviy institutlar loyihalari haqida aytilgani — bu ssenariy va mintaqa umumiy tajribasi, aynan shu aeroport sxemasi haqidagi e'lon emas.</p></aside>
 
-## Bu oddiy tender emas: 23 yil, ikki buyurtmachi va masʼuliyat tutashuvi
+Larisa Belousova FIDIC Kumush kitobidagi EPC shartnomaviy modeli va uning mahalliya tushunchasidan farqidani o'z kanalida yozgandi:
 
-Yigirma uch yillik konsessiya shuni anglatadiki, gʻolib loyihani qurilish smetasi bilan emas, **hayotiy sikl boʻyicha umumiy qiymat** bilan baholaydi. Terminal betoni yoki tomidagi har qanday nuqsonni u yana yigirma yil davomida oʻz hisobidan bartaraf etadi. Bu esa sifat va spetsifikatsiyalar boʻyicha muzokaralarda uning pozitsiyasini keskin oʻzgartiradi.
+<figure class="bc-expert"><blockquote>«Pudratchi natijadan javobgar — to'liq qurilgan obyektni, ishlatishga tayyor.»</blockquote><figcaption><strong>Larisa Belousova</strong>, FIDIC Certified Consulting Engineer — <a href="https://t.me/fidicuzb/125" target="_blank" rel="noopener">@fidicuzb Telegram-kanalida</a> (rus tilidan tarjima)</figcaption></figure>
 
-Ikkinchi xususiyat: loyihaning amalda ikki egasi bor. Terminalda xususiy sherik, aerodromda davlat. Uchish-qoʻnish yoʻlagi, perron, yorugʻlik-signal uskunalari va 23,8 km lik kirish yoʻli konsessioner shartnomasidan tashqarida quriladi, biroq ularsiz terminal ishlamaydi. Klassik **interfeys riski** avariya tufayli emas, ikki qurilish kalendarining bir-biriga mos kelmasligi sababli yuzaga keladi.
+## Nega bu «odatdagi konkurens» emas: bitim tuzilishi va davlat roli
 
-Bunday bitimning shartnomaviy arxitekturasi odatda bir nechta hujjatdan iborat boʻladi. Birinchisi davlat bilan DXSh kelishuvi: huquqlar, tariflar, muddat, kafolatlar, aktivni topshirish tartibi. Uning ostida terminal uchun EPC yoki design-build shartnomasi turadi, FIDIC proformasi aynan shu yerda paydo boʻladi. Alohida hujjatlar sifatida aeroportni boshqarish shartnomasi va, agar loyiha kredit asosida boʻlsa, **direct agreement** tuziladi. Bu kreditorlar bilan toʻgʻridan-toʻgʻri kelishuv boʻlib, ularga asosiy kelishuv bekor qilinishidan oldin aralashish huquqini beradi.
+Yigirma uch yillik konsessiya demak, g'olib loyihani qurilish smetasiga emas, balki **hayot siklining jami qiymati** orqali baholaydi. Terminal beton yoki tomning istalgan nuqsoni o'sha shaxs tomonan yigirma yil davomida o'z hisobidan tuzatiladi — bu sifat va spetsifikatsiyalar bo'yicha muzokaralarda uning pozitsiyasini keskin o'zgartiradi.
 
-Kalendarni ham tekshirish kerak. Uch yilgacha boʻlgan qurilish davri va majmuani 2027-yil sentabrigacha tugatish topshirigʻi bir-biriga yaxshi mos kelmaydi: kelishuv 2026-yil oxirida imzolansa, uch yillik qurilish tayyorlikni 2029-yil oxiriga yoki undan keyinga surib yuboradi. Demak, yo Contract Data (shartnoma maʼlumotlari, yaʼni loyihaning asosiy parametrlari keltirilgan ilova) hujjatida boshqa sana koʻrsatiladi, yo muddat maydonchaga erta kirish va loyihalashni parallel olib borish hisobiga qisqartiriladi. Ikkinchi holda pudratchi uchun risk profili butunlay boshqacha boʻladi.
+Ikkinchi xususiyat — loyihada amalda ikki xo'jayin bor: terminalda shaxsiy partner va havo maydonida davlat. Havo maydoni majmui (qo'nish-tiklanish yo'lagi, permenni va aloqa jihozlari) hamda 23,8 km kirish yo'li konsessiya operatori shartnomasi doirasida qurilmasligiga qaramay, ular bo'lmasa terminal ishlamasligi. Klassik **interfeys xavfi** avariya tufayli emas, balki ikki qurilish san'aviy mos kelmasligi tufayli kelib chiqadi.
 
-<figure class="bc-figure bc-info"><picture><source srcset="/media/news/bukhara-airport-fidic-epc-contract-risks/info-uz.avif" type="image/avif" /><source srcset="/media/news/bukhara-airport-fidic-epc-contract-risks/info-uz.webp" type="image/webp" /><img src="/media/news/bukhara-airport-fidic-epc-contract-risks/info-uz.jpg" alt="DXSh shartnomasi: imzolashdan oldin nimani tekshirish kerak" width="1080" height="1350" loading="lazy" decoding="async" /></picture><figcaption>Infografika: DXSh shartnomasi: imzolashdan oldin nimani tekshirish kerak</figcaption></figure>
+Bunday bitim shartnoma arxitekturasini odatda bir necha hujjat ko'rinadi. Avvalo — davlat bilan PPP-bitimi: huquqlar, tariflar, muddat, kafolatlar, faolni topshirish tartibi. U ostida — terminal uchun EPC yoki loyihalash-qurish shartnomasi, FIDIC proformasi aynan shunda paydo bo'ladi. Alohida — aeroport boshqaruv shartnomasi va loyiha kreditli bo'lsa, kreditorlar bilan **direct agreement**, ularni bekor qilishgacha aralashish huquqini beradi.
 
-## Qaysi FIDIC kitobi qoʻllanadi: Silver, Yellow yoki Red Book
+San'aviyni ham tekshirish kerak. Uch yillik qurilish davri va 2027-yil sentyabrga qadar majmuani yakunlash topshirig'i bir-biriga mos tushmaydi: agar bitim 2026-yil oxirida imzolansa, uch yil tayyorligi 2029-yilni oshiradi. Demak, Contract Data'da boshqa sana bo'lsa yoki muddat erta maydon berish va parallel loyihalash orqali siqiladi — shu paytda bu pudratchi uchun boshqa xavf profili bo'ladi.
 
-Butun aeroport uchun yagona proforma boʻlmaydi. Loyihasini buyurtmachi tayyorlaydigan aerodrom qismini **FIDIC Red Book** (Qizil kitob, loyiha buyurtmachi tomonidan beriladigan qurilish ishlari shartlari) asosida qurish mantiqan toʻgʻri: buyurtmachi chizmalar va spetsifikatsiyani beradi, toʻlov oʻlchovlar boʻyicha amalga oshiriladi, loyihalash xatolari riski esa buyurtmachida qoladi. Xususiy sherik 23 yillik ekspluatatsiyani hisobga olib oʻzi loyihalaydigan terminal esa **Yellow Book** (Sariq kitob, loyihalash va qurilish pudratchi zimmasida boʻlgan shartlar) yoki EPC modeliga yaqinroq.
+<figure class="bc-figure bc-info"><picture><source srcset="/media/news/bukhara-airport-fidic-epc-contract-risks/info-uz.avif" type="image/avif" /><source srcset="/media/news/bukhara-airport-fidic-epc-contract-risks/info-uz.webp" type="image/webp" /><img src="/media/news/bukhara-airport-fidic-epc-contract-risks/info-uz.jpg" alt="PPP-shartnomasini imzolashgacha nimalarni tekshirish kerak" width="1080" height="1350" loading="lazy" decoding="async" /></picture><figcaption>Infografika: PPP-shartnomasini imzolashgacha nimalarni tekshirish kerak</figcaption></figure>
 
-Buyurtmachining istagi tushunarli: **Silver Book** (Kumush kitob, EPC va «kalit topshirish» loyihalari shartlari) asosida pudratchiga imkon qadar koʻp risk oʻtkazib, qatʼiy narxga erishish. Biroq Silver Book shartlarida Engineer oʻrniga Employer’s Representative, yaʼni Employer (buyurtmachi) vakili ishlaydi, xolis shartnoma boshqaruvining odatiy mexanizmlari ham boshqacha amal qiladi. Davlat bir vaqtning oʻzida DXSh kelishuvi tarafi, regulyator va aerodrom egasi boʻlgan loyihada bu nomutanosiblik keltirib chiqaradi: Contractor (pudratchi) bahsli oʻzgarish boʻyicha xolis qaror olishi qiyinlashadi.
+## EPC-shartnomada qaysi FIDIC proformasi: Kumush kitob va Sariq hamda Qizil kitoblar
 
-<div class="bc-table"><table><thead><tr><th>Loyiha qismi</th><th>Ehtimoliy proforma</th><th>Bu nimani oʻzgartiradi</th></tr></thead><tbody><tr><td>Terminal, avtoturargohlar, vokzal oldi maydoni</td><td>Yellow Book 2017 yoki EPC-shartnoma</td><td>Pudratchi loyihalash va natijaning ekspluatatsiyaga yaroqliligi uchun javob beradi</td></tr><tr><td>Aerodrom: uchish-qoʻnish yoʻlagi, perron</td><td>Red Book 2017</td><td>Loyiha buyurtmachiniki, toʻlov oʻlchovlar boʻyicha, loyiha yechimlari riski buyurtmachida</td></tr><tr><td>Aeroportni boshqarish</td><td>O&amp;M (ekspluatatsiya va texnik xizmat) shartnomasi, FIDIC emas</td><td>KPI, tariflar, 23 yildan keyin aktivni davlatga topshirish tartibi</td></tr><tr><td>Moliyalashtirish va taʼminot</td><td>Direct agreement, kafolatlar</td><td>Kreditor kelishuv bekor qilinishidan oldin aralashish huquqini oladi</td></tr></tbody></table></div>
+Butun aeroport uchun bitta proforma bo'lmaydi. Agar havo maydoni davlat partneri tomonan loyihalansa, FIDIC Qizil kitob qo'llash mantiqiy: buyurtmachi chizmalari va spetsifikatsiyasini beradi, to'lov o'lchashlar asosida amalga oshadi, loyihaviy xatolar xavfi uningda qoladi. Loyihalash pudratchiga o'tkazilsa, Sariq yoki Kumush kitob mantiqiy. Shaxsiy partner o'z 23 yillik foydalanish uchun o'zi loyihalaydigan terminal **Sariq kitob** yoki EPC-modeliga yaqinroq.
 
-Buyurtmachi uchun amaliy xulosa: proforma tanlash didga emas, narxga bogʻliq masala. Pudratchiga qancha koʻp risk oʻtkazilsa, taklif narxidagi ustama shuncha yuqori boʻladi va mahalliy subpudratchilarning talablarga javob bera olish ehtimoli shuncha kamayadi. Kitoblardan birini qanday tanlash haqida [FIDIC Red Book yoki Yellow Book: shartnoma proformasini qanday tanlash kerak](/news/uz/fidic-red-vs-yellow-book/) maqolasida batafsil yozganmiz.
+Buyurtmachi uchun tushunarli ixtiyor: xavflarning maksimal qismini **Kumush kitob** orqali pudratchiga o'tkazish va aniq narx olish. Lekun Kumush kitobda Muhandis roli Buyurtmachi vakili bilan almashtiriladi, odatdagi neytral boshqaruv mexanizmlari boshqacha ishlaydi. Davlat bir vaqtda PPP-bitimi tomonasi, regulyator va havo maydoni egalari bo'lgan loyihada bu muvozanatsizlik yaratadi: pudratchi munozarali o'zgartirish bo'yicha adolatli qaror olishga qiyinroq bo'ladi.
 
-## Narxni belgilaydigan risklar: geologiya, tarmoqlar, ruxsatnomalar, valyuta
+<div class="bc-table"><table><thead><tr><th>Loyiha qismi</th><th>Ehtimoliy proforma</th><th>Bu nimaning o'zgarishini anglatadi</th></tr></thead><tbody><tr><td>Terminal, avtoturargohlar, terminal maydoni</td><td>2017-yil Sariq kitobi yoki EPC-shartnoma</td><td>Pudratchi loyihalash va foydalanishga muvofiqlikdan to'liq mas'ul</td></tr><tr><td>Havo maydoni: yo'l, permenni</td><td>2017-yil Qizil kitobi</td><td>Buyurtmachi loyihasi, o'lchashlar bo'yicha to'lov, loyihaviy qarorlar xavfi buyurtmachida</td></tr><tr><td>Aeroportni boshqarish</td><td>FIDIC proformalari ichiga kirmaydigan boshqaruv shartnomasi (O&amp;M)</td><td>KPI, tariflar, 23 yildan keyin davlatga faolni topshirish tartibi</td></tr><tr><td>Moliyalash va ta'minot</td><td>Direct agreement, kafolatlar</td><td>Kreditor bekor qilishgacha aralashish huquqiga ega bo'ladi</td></tr></tbody></table></div>
 
-Buxorodan tashqaridagi 370 ga maydonda chizmalarda koʻrinmaydigan narsalar deyarli aniq bor: boʻsh gruntlar, yer osti suvlari, eski kommunikatsiyalar, yer ishlari boshlanishidan oldin koʻchirilishi kerak boʻlgan tarmoqlar. 2017-yilgi Red Book va Yellow Book shartlarining General Conditions (Umumiy shartlar) qismida oldindan koʻrib boʻlmaydigan jismoniy sharoitlar **4.12-band** bilan tartibga solinadi. Bu band faqat pudratchi izlanish maʼlumotlariga koʻra ularni haqiqatan ham oldindan koʻra olmagan hollarda ishlaydi. EPC modelida, agar Particular Conditions (Maxsus shartlar) bu tartibni oʻzgartirmagan boʻlsa, risk deyarli toʻliq pudratchi zimmasiga tushadi.
+Buyurtmachi uchun amaliy xulosa: proformani tanlash bu — taom emas, balki narx masalasi. Pudratchiga o'tkazilgan xavflar qancha ko'p bo'lsa, taklif narxida premium shuncha yuqori va mahalliy subpudratchilarning talablarga mos kelish ehtimoli shuncha kam bo'ladi. Redaksiyalarni qanday tanlash haqida [Qizil kitob yoki Sariq kitob FIDIC: shartnoma proformasini qanday tanlash](/news/uz/fidic-red-vs-yellow-book/) materialda tahlil qilingan.
 
-- **Yer va kirish.** Maydonchani kim va qanday tayyorlik holatida topshiradi, nima kirish deb hisoblanadi va 8.1-band boʻyicha ishlarni boshlash sanasi haqidagi bildirishnomadan keyin muddatlar qachondan hisoblana boshlaydi.
-- **Tarmoqlarni koʻchirish va buzish ishlari.** DXSh sxemasida bu odatda davlat majburiyati, ammo muddatsiz «sharoit yaratib berish» degan ifoda daʼvolar manbaiga aylanadi.
-- **Ruxsatnomalar va sertifikatlash.** Aerodrom balandlik cheklovlari, parvozlar xavfsizligi zonalari va foydalanishga topshirish boʻyicha kelishuvlarni talab qiladi; ularni kim va qaysi muddatda olishini aniq yozib qoʻyish kerak.
-- **Valyuta va indeksatsiya.** Xarajatlar valyutada, tariflar va toʻlovlar soʻmda boʻlsa, kurs va 13.7-band boʻyicha indeksatsiya formulasi Contract Data hujjatiga kiritilishi shart, aks holda kompensatsiya boʻyicha nizo muqarrar.
-- **Qonunchilikning oʻzgarishi.** 2017-yil tahriridagi 13.6-band kompensatsiya mexanizmini beradi, lekin faqat Particular Conditions matnida toʻgʻri ifodalangan va qoʻllaniladigan milliy huquq haqida izoh berilgan boʻlsa.
-- **Mahalliy ulush.** Mahalliy subpudratchilar va materiallar ulushiga talablar paydo boʻlsa, ular preambuladagi deklaratsiya emas, oʻlchanadigan va tekshiriladigan boʻlishi kerak.
+## Narxni belgilovchi xavflar: geologiya, tarmoqlar, ruxsatlar, valyuta
 
-Surʼatlar alohida masala. 2027-yil sentabriga shoshilayotgan buyurtmachi realistik ish dasturisiz siqilgan grafikka rozi boʻlishga moyil. 2017-yil tahriridagi 8.3-bandga koʻra pudratchi dastlabki dasturni ishlarni boshlash sanasi haqidagi bildirishnomadan keyin 28 kun ichida taqdim etadi, Engineer uni 21 kun davomida koʻrib chiqadi. Dastur boshidanoq real boʻlmasa, keyinchalik Extension of Time (muddatni uzaytirish) boʻyicha nizo faktlar atrofida emas, kimning dasturi xato boʻlgani atrofida boradi.
+Buxoroda tashqaridagi 370 ga maydonda saylov ma'lumotlari va maydondagi kommunikatsiyalar hujjatlariga asosan; agar saylov ma'lumotlari to'liqsiz bo'lsa, 4.12-bandid pudratchi uchun ishlaydigan vosita bo'ladi. 2017-yil Qizil va Sariq kitoblarning Umumiy shartlari bo'yicha oldindan ko'rib bo'lmaydigan jismoniy sharoitlarni **4.12-band** tartibga tushiradi va bu band faqat pudratchi ularni saylov ma'lumotlariga asosan aslida kutib bo'lmagan holatda ishlaydi. EPC-modelida bu xavf, Osobiy shartlar uni o'zgartirmagan bo'lsa, deyarli to'liq pudratchiga o'tadi.
 
-## Nizolar va ularning oldini olish: DAAB, qoʻllaniladigan huquq va Obuzlar ishi saboqlari
+- **Yer va kirish.** Kim maydonni qanday holatda topshiradi, nima kirish hisoblanadi va 8.1-bandga ko'ra boshlanish sanasi xabarnomasidan keyin muddatlar qachon boshlanadi.
+- **Tarmoqlarni ko'chirish va demontaj.** PPP-sxemada bu odatda davlat majburiyati, lekin muddatlarsiz «sharoit yaratish» iborasi da'volar manbagiga aylanadi.
+- **Ruxsatlar va sertifikatlash.** Havo maydoni balandlik cheklovlarini, parvozlar xavfsizlik zonalarini, ishga tushirish kelishuvlarini talab qiladi; kim va qanday muddatlarda ularni olishi aniq yozilishi kerak.
+- **Valyuta va indeksatsiya.** Xarajatlar valyutada, tariflar va to'lovlar somda bo'lsa, 13.7-band (2017-yil tahriri; 1999-yil tahririda 13.7 va 13.8) bo'yicha kurs va indeksatsiya formulasi Contract Data'da bo'lishi shart, aks holda kompensatsiya bo'yicha munozara hal qilinasli.
+- **Qonunchilik o'zgarishi.** 2017-yil tahriridagi 13.6-band kompensatsiya mexanizmini beradi, lekin Osobiy shartlarda to'g'ri iboralar va qo'llaniladigan milliy huquq haqidagi o'zaro kelishuvlar bilan.
+- **Mahalliya qamrov.** Mahalliy subpudratchilar va material ulushiga talablar paydo bo'lsa, ular o'lchanadigan va tekshiriladigan bo'lishi kerak, muqaddimada deklaratsiya emas.
 
-13-noyabrda Adliya vazirligi xabar berishicha, ICSID (Investitsiya nizolarini hal qilish xalqaro markazi) arbitraj tribunali 26-oktyabrda uchta Turkiya fuqarosi va Obuzlar Gıda kompaniyasining Oʻzbekistonga nisbatan barcha talablarini rad etgan. Ariza 2021-yil 4-iyunda roʻyxatga olingan, ish koʻrish besh yildan ortiq davom etgan, mazmunan tinglovlar 2024-yil 1–10-iyul kunlari Vashingtonda boʻlib oʻtgan. Davlat manfaatlarini Adliya vazirligi va Curtis, Mallet-Prevost, Colt &amp; Mosle firmasi himoya qilgan. Nizo oziq-ovqat sanoatidagi korxonaga oid boʻlib, 1992-yilgi investitsiyalarni oʻzaro himoya qilish toʻgʻrisidagi ikki tomonlama bitimga asoslangan.
+Alohida — temp. 2027-yil sentyabrga yetkazishga shoshilayotgan buyurtmachi haqiqiy ishlar dasturi bo'lmaydigan siqilgan jadvalga rozi bo'ladi. 2017-yil tahririning 8.3-bandiga ko'ra dastlabki ishlar dasturini pudratchi boshlanish sanasi xabarnomasidan keyin 28 kun ichida taqdim etadi, Muhandis esa uni 21 kun ichida ko'rib chiqadi. Agar dastur aslida haqiqatsiz bo'lsa, keyingi muddatni uzaytirish bo'yicha munozara faktlar emas, balki qaysi dastur xatoliq bo'lgani haqida bo'ladi.
 
-Ochiq materiallardan qaysi choralar ustidan shikoyat qilingani va qancha summa talab qilingani koʻrinmaydi. Shuning uchun «investorlar doim yutqazadi» degan xulosa chiqarib boʻlmaydi: bu oʻziga xos holatlarga ega yakka ish. Ammo u bitta signalni aniq beradi: davlat qaror chiqquncha borishga va talablar hujjatlar bilan zaif tasdiqlangan joyda gʻalaba qozonishga tayyor.
+## Munozaralar va ularning oldini olish: DAAB, qo'llaniladigan huquq va Obuzlar ishi saboqlari
 
-Shu bois 2017-yil tahriridagi **doimiy DAAB** amaliy ahamiyatga ega: kengash butun loyiha davomida ishlaydi va kelishmovchiliklarni ularni hal qilish hali arzon boʻlgan bosqichda koʻrib chiqadi. 21-bandga koʻra DAAB qaroridan qoniqmagan tomonda Notice of Dissatisfaction (norozilik haqida bildirishnoma, NOD) berish uchun 28 kun bor, aks holda qaror yakuniy va majburiy boʻladi. Xorijiy investor uchun aynan shu vosita terminal va aerodrom tutashuvidagi muammolarni besh yildan keyingi arbitrajgacha olib bormaslikka imkon beradi. Mexanizm [FIDIC shartnomalarida DAAB nima va u loyihangizga nima uchun kerak](/news/uz/fidic-daab-explained/) maqolasida tahlil qilingan.
+13-noyabrda Adliya vazirligi xabar berdi: Xalqaro sarmoya nizolarini hal qilish markazi (ICSID) arbitraj tribunali 26-oktyabrda O'zbekiston aynan uch turk fuqarosi va Obuzlar Gıda kompaniyasiga qarshi barcha talablarni rad etdi. Ariza 2021-yil 4-iyunda ro'yxatga olingan, rad etish bes yildan uzun davom etdi, muhokama 2024-yil 1–10-iyunda Vashingtonda bo'lib o'tdi, O'zbekiston Adliya vazirligi va xalqaro Curtis, Mallet-Prevost, Colt &amp; Mosle advokatlar byurosini vakil qilib qo'ydi. Munozara oziq-ovqat sohasidagi korxona bo'yicha va 1992-yildagi ikki tomonlama sarmoyalarni himoya qilish kelishuviga tayanib olib borildi. Batafsil — [Xalqaro arbitraj turk sarmoyadorlari aynan O'zbekiston: FIDIC-shartnomalar uchun nima anglatishadi](/news/uz/fidic-contracts-uic-arbitration-uzbekistan/) tahlilida.
 
-Bunday loyihalarda odatiy nizolar xaritasi oldindan maʼlum: maydonchani topshirishning kechikishi; kech berilgan chizmalar va koʻrsatmalar; kelishilmagan hajm oʻzgarishlari; bitta obyektda ikki pudratchining parallel kechikishlari; 20.2-band boʻyicha 28 kunlik Notice of Claim (daʼvo haqida bildirishnoma) muddati oʻtkazib yuborilgani sababli muddatni uzaytirishni rad etish; nihoyat, milliy normalar shartnomaviy mexanizmlarni cheklaganda qoʻllaniladigan huquq haqidagi nizo.
+Ochiq materiallardan qaysi chora aynan munozaraga olib chiqilgan va qanday summa talab qilingani ko'rinmaydi, demak, «sarmoyadorlar har doim yutqazadi» degani xulosa chiqarib bo'lmaydi — bu aniq sharoitlarga ega yolg'iz ish. Lekun u aniq bir signalni beradi: davlat hujjatlarda zaif asoslangan talablar bo'lgan joyda qarorigacha borishga tayyor.
 
-## Imzolashdan oldingi chek-list: buyurtmachi, pudratchi, Engineer
+Bu esa 2017-yil tahririda **doimiy DAAB** ning amaliy ahamiyatini beradi: kengash doimiy loyihada ishlaydi va ular hali arzon bo'lgan paytda kelishmovchiliklarni hal qiladi. 2017-yil tahririda (21-band) DAAB qarorini 28 kun ichida NOD orqali rad etish mumkin; Pink Book asosidagi (1999-yil tahriri) loyihalarda o'xshash mexanizm DAB bo'ladi va Sariq/Kumush kitoblarda DAB ad hoc, doimiy emas, tayinlanadi. Chet el sarmoyadori uchun bu aynan terminal va havo maydoni chegarasini bes yil o'tib arbitrajga yetkazmaslik imkoni beradigan vosita. Kengash tuzilish mexanikasi va tartibi [FIDIC-shartnomalarda DAAB nima va uning loyihangizga nima kerakligi](/news/uz/fidic-daab-explained/) hamda [DAAB a'zolari: kimlar kengashga kirishi va ularni qanday tanlash](/news/uz/daab-members-how-to-select-uzbekistan/) maqolalarida tahlil qilingan.
 
-1. **Hajmlar chegarasini qayd etish.** Roʻyxatli yagona hujjat: xususiy sherik nimani quradi, davlat nimani quradi, tayyor obyektlarni bir-biriga kim va qachon topshiradi. Ikki xil talqinga oʻrin qoldirmaslik kerak.
-2. **Muddatlar mosligini tekshirish.** Imzolash sanasi, 8.1-band boʻyicha boshlanish sanasi, qurilish muddati va tashqi oxirgi muddatni solishtirish; tafovutni yigʻilish bayonnomasida emas, Contract Data hujjatida qayd etish.
-3. **Risklar auditini oʻtkazish.** Izlanishlar, tarmoqlar, ruxsatnomalar, valyuta sharti, 13.7-band boʻyicha indeksatsiya: har bir band boʻyicha risk yo buyurtmachi zimmasida qoladi, yo taklif narxiga kiritiladi.
-4. **Bildirishnomalar va yozuvlar tartibini belgilash.** Notice shakli, 20.2.3-band boʻyicha joriy yozuvlarni yuritish tartibi, site diary (qurilish maydonchasi jurnali) talablari birinchi nizodan keyin emas, qurilishning birinchi haftasigacha belgilanadi.
-5. **Nizolarni hal qilish tizimini shakllantirish.** Doimiy DAAB, uning tarkibi va muddatlari, qoʻllaniladigan huquq, arbitraj joyi va 28 kunlik NOD qoidasi.
-6. **Mahalliy zanjirni tekshirish.** Subpudratchilar uchun shartlar: toʻlov, taʼminot, mahalliy ulush talablari, risklarni asosiy shartnoma bilan uzilishsiz quyi boʻgʻinga oʻtkazish.
+Bunday loyihalarda tipik munozaralar xaritasi o'qiladigan: maydonni topshirish kechikishi; kech chizmalar va ko'rsatmalar; kelishilmagan hajm o'zgarishlari; bir obyektga ikkita pudratchi parallel kechikishi; 20.2-bandga ko'ra 28 kunlik xabarnomani o'tkazib yuborish sababi muddatni uzaytirishdan rad etish; milliy qonunlar shartnomaviy mexanizmlarni cheklagan paytda qo'llaniladigan huquq bo'yicha munozara.
 
-Buyurtmachi Engineer kim boʻlishini va u DXSh tuzilmasidan mustaqil boʻladimi-yoʻqmi, oldindan hal qilib olgani maʼqul. Pudratchi faqat qurilishni emas, terminalga yigirma yil davomida xizmat koʻrsatish qiymatini ham hisoblab chiqishi kerak. Engineer esa Particular Conditions uni amalda buyurtmachi vakiliga aylantirib qoʻymaganiga ishonch hosil qilishi lozim. Amaliyotda bu uch rol ajratilmagan joyda nizolar mobilizatsiya bosqichidayoq boshlanadi. Bunday ishning toʻliq sikli [Pudratchilar va buyurtmachilar uchun FIDIC shartnomalarini yuritishda koʻmak](/contract-support/uz/) boʻlimida tasvirlangan.
+## Amaliy qadamlar: buyurtmachi, pudratchi va Muhandis uchun cheki-rostlov
 
-<figure class="bc-figure bc-quote"><picture><source srcset="/media/news/bukhara-airport-fidic-epc-contract-risks/quote-uz.avif" type="image/avif" /><source srcset="/media/news/bukhara-airport-fidic-epc-contract-risks/quote-uz.webp" type="image/webp" /><img src="/media/news/bukhara-airport-fidic-epc-contract-risks/quote-uz.jpg" alt="Ikki buyurtmachili loyihada, yaʼni terminalda xususiy, aerodromda davlat buyurtmachisi boʻlganda, nizo narxi arbitrajda emas, hajmlarni ajratish bosqichida belgilanadi." width="1600" height="900" loading="lazy" decoding="async" /></picture></figure>
+1. **Hajm chegarasini aniqlashtirish.** Bir hujjatda ro'yxat: kimni shaxsiy partner, kimni davlat quradi, kim qachon tayyor obyektni ikkinchi tomonga topshiradi. Ikki yoqali talqin bo'lmasligi kerak.
+2. **Muddatlarni moslikka tekshirish.** Imzolash sanasi, 8.1-bandga ko'ra boshlanish sanasi, qurilish muddati va tashqi chegara — mos kelmaslikni Contract Data'da, yig'iliq protokollarida emas, aniqlashtiriladi.
+3. **Xavflar auditini o'tkazish.** Saylovlar, tarmoqlar, ruxsatlar, valyuta qo'shimchasi, 13.7-band bo'yicha indeksatsiya — har bir bo'yicha xavf buyurtmachida yoki taklif narxida.
+4. **Xabarnomalar va yozuvlar tartibini yozish.** Notice shakli, 20.2.3-bandga ko'ra joriy yozuvlarni olib borish tartibi, site diary talablari — birinchi qurilish haftasiga qadar, birinchi munozaradan keyin emas.
+5. **Munozaralar hal qilish tizimini jamlash.** Doimiy DAAB, uning tarkibi va muddatlar, qo'llaniladigan huquq, arbitraj joyi va 28 kun ichida NOD qoidasi.
+6. **Mahalliya zanjirini tekshirish.** Subpudratchilar uchun shartlar: to'lov, ta'minot, mahalliya qamrov talablari, asosiy shartnomadan uzilmas xavflarni pastga topshirish.
 
-## Keyingi qadamlar: $232 mlrd, loyihalar navbati va hujjatlarni tayyorlash
+Buyurtmachi oldindan kim uning Muhandisi bo'lishi va u PPP-tuzilmasidan mustaqil bo'ladimi yechim topishi kerak. Pudratchi — qurilishni emas, terminalni yigirma yil boshqarish xarajatlarini hisoblashi kerak. Muhandisga — Osobiy shartlar uni aslida buyurtmachi vakiliga aylantirmaganini tekshirish lozim. Bunday ishning to'liq sikli [Pudratchilar va buyurtmachi uchun FIDIC-shartnomalar yurishini qo'llab-quvvatlash](/contract-support/uz/) bo'limida tavsif qilingan.
 
-Buxoro aeroporti alohida obyekt emas, investitsiya toʻlqinining bir qismi. 2026-yil yakunlari boʻyicha Oʻzbekiston iqtisodiyoti kamida 8% oʻsishi kutilmoqda, 2027-yilga esa **7% oʻsish va $232 mlrd hajmidagi YaIM** prognoz qilinmoqda. Inflyatsiya 6% gacha pasayishi, byudjet taqchilligi YaIMning 3% doirasida qolishi kerak. 2027-yilda **$65 mlrd** tashqi investitsiya jalb qilish rejalashtirilgan.
+<figure class="bc-figure bc-quote"><picture><source srcset="/media/news/bukhara-airport-fidic-epc-contract-risks/quote-uz.avif" type="image/avif" /><source srcset="/media/news/bukhara-airport-fidic-epc-contract-risks/quote-uz.webp" type="image/webp" /><img src="/media/news/bukhara-airport-fidic-epc-contract-risks/quote-uz.jpg" alt="Ikki buyurtmachiga ega loyihada — terminalda shaxsiy va havo maydonida davlat — munozara narxi hajmlar chegaralash bosqichida qo'yiladi, arbitrajda emas." width="1600" height="900" loading="lazy" decoding="async" /></picture></figure>
 
-2027-yilgi byudjet loyihasida daromadlar 416 trln soʻm, xarajatlar 464 trln soʻm qilib belgilangan. Taxminan 176 trln soʻm taʼlim va sogʻliqni saqlashga, yana **70 trln soʻm** hududlar va mahallalar infratuzilmasiga yoʻnaltiriladi. Alohida vazifa sifatida investitsiya dasturidagi qurilish loyihalarini amalga oshirishda byudjet mablagʻlari sarflanishini nazorat qiluvchi raqamli tizimni tajriba tariqasida joriy etish belgilangan.
+## Keyin nima: iqtisodiyot $232 mlrdgacha o'sishi va hujjatlarni tayyorlash
 
-Shartnomalar bozori uchun bu ikki narsani anglatadi. Birinchidan, buyurtmachilar nafaqat muddatlar, balki har bir soʻmning izini kuzatish mumkinligi boʻyicha ham tekshiriladi. Demak, dalolatnomalar, oʻlchovlar va asoslashlar sifati rasmiyatchilik boʻlmay qoladi va tekshiruv predmetiga aylanadi. Ikkinchidan, loyihalar navbati katta va shoshilinch tayyorlangan hujjatlar odatdagidan qimmatga tushadi: amalga oshirish bosqichida Particular Conditions matnini qayta ishlash tendergacha puxta ishlashdan bir necha baravar qimmat.
+Buxoro aeroporti alohida obyekt emas, balki sarmoya to'lqinining qismi. 2026-yil yakuniga ko'ra O'zbekiston iqtisodiyoti kamida 8% o'sishi kutiladi, 2027-yil uchun esa **7% o'sish va $232 mlrd YID** prognoz qilingan, inflyatsiya 6% ga tushishi, byudjet defitsi YID ning 3% da qolishi kerak. 2027-yil uchun **$65 mlrd** tashqi sarmoyalarni jalb qilish rejalashtirilgan.
 
-Buxoro boʻyicha kelishuv imzolanmaguncha tomonlarda kam uchraydigan ustunlik bor: vaqt. Uni Contract Data auditiga, proformani risklarning real taqsimoti bilan solishtirishga va loyiha jamoasini bildirishnomalar va yozuvlar bilan ishlashga oʻrgatishga sarflash oqilona. Birinchi kelishmovchilik qanday hal boʻlishini preambuladagi omadli ifoda emas, aynan shu koʻnikmalar belgilaydi.
+2027-yil byudjet loyihasida daromadlar 416 trln so'm, sarflar 464 trln so'm, reja bo'yicha byudjet 2027 yilda ta'lim va sog'liqni saqlashga jami taxminan 176 trln so'm ajratiladi, yana **70 trln so'm** — hududlar va mahallalar infratuzilmasiga. Alohida vazifa — sarmoya dasturi qurilish loyihalarini amalga oshirishda byudjet mablag'laridan foydalanishni nazorat qilish raqamli tizimining sinovdan o'tkazish.
+
+Shartnomalar bozori uchun bu ikki narsani anglatadi. Birinchisi: buyurtmalarni muddatlar bo'yicha emas, balki har bir so'mni kuzatish imkoni bo'yicha tekshirishadi — demak, dalolatnomalar, o'lchashlar va asoslanish sifati tekshiruv obyekti bo'ladi, rasmiy emas. Ikkinchisi: loyihalar navbati uzun va shoshilinch tayyorlangan hujjatlar oddiyga nisbatan qimmatga tushadi. Osobiy shartlarni amalga oshish bosqichida qayta ishlash tenderdan oldin aniq ishga nisbatan ancha ko'proqga tushadi. Xalqaro moliyaviy institutlar hozirgi tendirlarini [2026-yil dekabr sharhi](/news/uz/mdb-tenders-uzbekistan-central-asia-2026-12/) da kuzatish mumkin.
+
+Buxorodagi bitim imzolanganacha tomonlar uchun noyob afzallik bor — vaqt. U Contract Data auditiga, proformani haqiqiy xavflar taqsimoti bilan moslashtirish va loyiha jamoasini xabarnomalar hamda yozuvlar bilan ishlashga o'rgatishga sarflashadi. Bu ko'nikmalarni [Bridge Consult FIDIC akademiyasida](/academy/uz/) olish mumkin, unda «Kuchaytirilgan shartnomalar boshqaruvi» dasturi mintaqa amaliy misollarini tahlil qiladi.
 
 ## Koʻp beriladigan savollar
 
-### Oʻzbekistonda aeroport qurilishida qaysi FIDIC shartnomasi qoʻllaniladi?
+### O'zbekistonda aeroport qurilishida qaysi FIDIC shartnomasi qo'llaniladi?
 
-Yagona proforma yoʻq: xususiy sherik loyihalaydigan terminal odatda Yellow Book yoki EPC-shartnoma asosida, loyihasi buyurtmachiniki boʻlgan aerodrom qismi esa Red Book asosida quriladi. DXSh sxemasida FIDIC sheriklik kelishuvining oʻrnini bosmaydi, uning ichiga joylashadi.
+Yagona proforma yo'q: shaxsiy partner loyihalaydigan terminal odatda Sariq kitob yoki EPC-shartnoma bo'yicha, buyurtmachi loyihasi bilan havo maydon qismi — Qizil kitob bo'yicha o'tiladi. Kutilayotgan arxitektura: PPP-bitimi + EPC-shartnoma (FIDIC proformasida) + boshqaruv shartnomasi; aniq FIDIC proformasi bitim matnida belgilanadi.
 
-### Yangi Buxoro aeroporti tenderida kim gʻolib chiqdi?
+### Buxoro yangi aeroporti uchun konkurensni kim yutdi?
 
-Turkiyaning Limak İnşaat Sanayi ve Ticaret A.Ş. va Qatarning Hamad Bin Khalid Contracting Company W.L.L. kompaniyalari konsorsiumi. Natijalarni 2026-yil 12-noyabrda davlatga qarashli «Uzbekistan Airports» AJ eʼlon qildi. Oldinda BTO modeli boʻyicha 23 yillik DXSh kelishuvi turibdi.
+Turkiya Limak İnşaat Sanayi ve Ticaret A.Ş. va Qatar Hamad Bin Khalid Contracting Company W.L.L. konsorsiyumi. Natijalarni davlat Uzbekistan Airports 2026-yil 12-noyabrda e'lon qildi, oldinda BTO modelida 23 yillik PPP-bitimi turadi.
 
-### BTO modeli nima va u oddiy pudratdan nimasi bilan farq qiladi?
+### BTO model nima va u oddiy pudratchidan nimda farq qiladi?
 
-BTO — build, transfer, operate: xususiy sherik obyektni quradi, uni boshqaradi va keyin davlatga topshiradi. Pudratdan farqli ravishda sherik obyekt uchun oʻnlab yillar javob beradi, shuning uchun qurilish smetasini emas, hayotiy sikl qiymatini baholaydi.
+BTO — build, transfer, operate: shaxsiy partner obyektni quradi, boshqaradi va so'ngra davlatga topshiradi. Pudratchidan farqli o'laroq, partner obyektdan o'n yillab mas'ul, demak u qurilish smetasini emas, balki hayot sikli qiymatini baholaydi.
 
-### Nega bunday loyihalarda terminal va aerodrom oʻrtasida nizo kelib chiqadi?
+### Bunday loyihalarda terminal va havo maydoni o'rtasida nima uchun munozara kelib chiqadi?
 
-Terminalni xususiy sherik, uchish-qoʻnish yoʻlagi, perron va kirish yoʻlini esa davlat quradi. Bir qurilish ortda qolsa, ikkinchisi obyektni ishga tushira olmaydi va turib qolishga kimning kechikishi sabab boʻlgani haqida nizo boshlanadi. Shuning uchun hajmlar chegarasi va interfeyslar imzolashdan oldin qayd etiladi.
+Terminalni shaxsiy partner quradi, yo'l, permenni va kirish yo'lni — davlat. Bitta qurilish orqada qolsa, ikkinchi obyekt ishga tushirilmaydi va kimning kechikishi to'xtashni chaqirgani bo'yicha munozara boshlanadi. Shuning uchun hajm chegarasi va interfeyslar imzolashdan oldin aniqlashtiriladi.
 
-### ICSIDning turk investorlari va Oʻzbekiston ishi boʻyicha qarori nimani koʻrsatdi?
+### Turk sarmoyadorlar aynan O'zbekiston ICSID qarori nimani ko'rsatadi?
 
-2026-yil 26-oktyabrda tribunal 2021-yilda roʻyxatga olingan daʼvo boʻyicha arizachilarning barcha talablarini rad etdi. Ish koʻrish besh yildan ortiq davom etdi. Bu muddatning oʻzi doimiy DAAB va loyihadagi kelishmovchiliklarni erta hal qilish foydasiga dalildir.
+2026-yil 26-oktyabrda tribunal 2021-yilda ro'yxatga olingan ish bo'yicha arizalarning barcha talablarini rad etdi. Rad etish bes yildan oshdi — bu o'z-o'zidan doimiy DAAB va loyihadagi kelishmovchiliklarni erta hal qilish uchun argument.
 
 ## Material nimalarga tayanadi
 
-- [Spot – Oʻzbekiston biznes yangiliklari: «Buxoroning yangi aeroportini Turkiya va Qatar kompaniyalari quradi»](https://www.spot.uz/ru/2026/11/12/bukhara-airport-winners/)
-- [Gazeta.uz: «Xalqaro arbitraj turk investorlarining Oʻzbekistonga nisbatan talablarini rad etdi»](https://www.gazeta.uz/ru/2026/11/13/icsid/)
-- [Spot – Oʻzbekiston biznes yangiliklari: «2027-yilda Oʻzbekiston iqtisodiyoti 7% oʻsib, $232 mlrd ga yetishi kutilmoqda»](https://www.spot.uz/ru/2026/11/13/budget-project/)
-- FIDIC Red Book 2017, 4.12, 8.1, 13.7, 20.2-bandlar
-- FIDIC Yellow Book 2017, 21-band (DAAB)
+- [Spot – O'zbekiston biznes yangiliklari: «Yangi Buxoro aeroportini Turkiya va Qatar kompaniyalari quradi»](https://www.spot.uz/ru/2026/11/12/bukhara-airport-winners/)
+- [Gazeta.uz: «Xalqaro arbitraj turk sarmoyadorlarining O'zbekistonga talablarini rad etdi»](https://www.gazeta.uz/ru/2026/11/13/icsid/)
+- [Spot – O'zbekiston biznes yangiliklari: «2027-yilda O'zbekiston iqtisodiyoti 7% ga o'sadi — $232 mlrd»](https://www.spot.uz/ru/2026/11/13/budget-project/)
+- FIDIC Qizil kitobi 2017 (Red Book): 4.12 — oldindan ko'rib bo'lmaydigan jismoniy sharoitlar; 8.1 — ishlarni boshlash; 13.7 — narxlar indeksatsiyasi; 20.2 — da'volar
+- FIDIC Sariq kitobi 2017, 21-bandid (DAAB)
 
 ## Bridge Consult qanday yordam beradi
 
@@ -154,4 +159,4 @@ Bridge Consult buyurtmachi va pudratchilarni FIDIC shartnomalarida qoʻllab-quvv
 
 > Amaldagi shartnoma boʻyicha savolingiz bormi? [Biz bilan bogʻlaning](/UZ/#contact-form) — vaziyatingizni birga koʻrib chiqamiz.
 
-<!--bc:aa9dd9cc5f7cc4321:2-->
+<!--bc:aa9dd9cc5f7cc4321:3-->
