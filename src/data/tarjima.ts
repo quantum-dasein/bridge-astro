@@ -98,7 +98,7 @@ export const tarjima = {
 			head: ['По-английски', 'Дословно', 'В контракте'],
 		},
 		video: {
-			title: 'Ролик «Бу дарахт!»',
+			title: 'Ролик «Бу дарахт!»',
 			lead: 'Открывают электростанцию. Инженер читает из контракта: «Install the Plant!». Дешёвый переводчик переводит дословно, и кран ставит дерево.',
 			play: 'Смотреть ролик',
 			credits: 'Авторы 3D-моделей',
@@ -175,7 +175,7 @@ export const tarjima = {
 			head: ['Inglizcha', 'So‘zma-so‘z', 'Shartnomada'],
 		},
 		video: {
-			title: '«Бу дарахт!» videosi',
+			title: '«Бу дарахт!» videosi',
 			lead: 'Elektr stansiyasi ochilyapti. Muhandis shartnomadan o‘qiydi: “Install the Plant!”. Arzon tarjimon so‘zma-so‘z o‘giradi va kran daraxt o‘rnatadi.',
 			play: 'Videoni ko‘rish',
 			credits: '3D modellar mualliflari',
@@ -254,7 +254,7 @@ export const tarjima = {
 			head: ['English', 'Word for word', 'In the contract'],
 		},
 		video: {
-			title: 'The video: “Бу дарахт!” (“That’s a tree!”)',
+			title: 'The video: “Бу дарахт!” (“That’s a tree!”)',
 			lead: 'A power station is being opened. The engineer reads from the contract: “Install the Plant!” A cheap translator takes it word for word, and the crane puts a tree in place.',
 			play: 'Watch the video',
 			credits: '3D model credits',

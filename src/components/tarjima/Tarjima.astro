@@ -355,9 +355,11 @@ const note = lang === 'en' ? { word: tarjima.en.hero.wordNote, tarjima: tarjima.
 	td small { display: block; font-size: 0.9rem; }
 
 	.film { display: grid; gap: 2rem; justify-items: center; background: var(--ink); color: #fff; }
-	.film > div { max-width: 34rem; }
+	.film > div { max-width: 46rem; }
+	.film > div p { max-width: 34rem; }
 	.film p { margin-top: 1.1rem; color: #d5daee; }
-	.film video { width: auto; max-width: 100%; height: min(78svh, 46rem); aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
+	/* Ширина считается от высоты экрана: рамка всегда 9:16, чёрных полос над роликом нет. */
+	.film video { display: block; width: min(100%, calc(min(78svh, 46rem) * 9 / 16)); height: auto; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
 
 	/* Заявка */
 	.ask { display: grid; gap: 4rem; background: var(--mist); }
@@ -446,6 +448,8 @@ const note = lang === 'en' ? { word: tarjima.en.hero.wordNote, tarjima: tarjima.
 		.how h2, .how ol, .how .note { grid-column: 1; }
 		.how figure { grid-area: 1 / 2 / 4 / 3; align-self: center; }
 		.film { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: 5rem; }
+		.film h2 { font-size: clamp(3rem, 5.8vw, 5.6rem); }
+		.film video { width: calc(min(78svh, 46rem) * 9 / 16); }
 		.ask { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 6rem; }
 		.side h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
 	}

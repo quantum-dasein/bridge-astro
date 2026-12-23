@@ -14,7 +14,7 @@ const { lang } = Astro.props;
 const c = tarjima[lang];
 const file = `/tarjima/daraxt-${lang}.mp4`;
 const video = fs.existsSync(`public${file}`)
-	? { name: c.video.title, description: c.video.lead, contentUrl: file, thumbnailUrl: `/tarjima/daraxt-${lang}.jpg`, uploadDate: '2026-12-23T09:00:00+05:00', duration: 'PT28S' }
+	? { name: c.video.title, description: c.video.lead, contentUrl: file, thumbnailUrl: `/tarjima/daraxt-${lang}.jpg`, uploadDate: '2026-12-23T13:15:00+05:00', duration: 'PT28S' }
 	: undefined;
 ---
 
