@@ -293,6 +293,9 @@ export const tarjima = {
 	},
 } as const;
 
+/** Показывать ли список авторов внизу страницы. Временно выключен 23.12.2026, вернуть true вместе с новой версией ролика. */
+export const showModelCredits: boolean = false;
+
 /** Модели со Sketchfab в ролике и на картинках страницы. CC BY 4.0 требует назвать автора и дать ссылку. */
 export const modelCredits: { title: string; author: string; uid: string }[] = [
 	{ title: 'Stylized Boy', author: 'Miran Osman', uid: 'da90c25bafb44b8aa6dfba1eb800c985' },

@@ -11,7 +11,7 @@
  * книги под таблицей слов.
  */
 import fs from 'node:fs';
-import { tarjima, tarjimaPath, traps, modelCredits, type TarjimaLang } from '../../data/tarjima';
+import { tarjima, tarjimaPath, traps, modelCredits, showModelCredits, type TarjimaLang } from '../../data/tarjima';
 
 interface Props {
 	lang: TarjimaLang;
@@ -175,7 +175,7 @@ const note = lang === 'en' ? { word: tarjima.en.hero.wordNote, tarjima: tarjima.
 		<a href={privacy}>{c.footer.privacy}</a>
 		<a href="/tarjima/teacher/" rel="nofollow">{c.teacher}</a>
 	</nav>
-	{modelCredits.length > 0 && (
+	{showModelCredits && modelCredits.length > 0 && (
 		<details>
 			<summary>{c.video.credits}</summary>
 			<p>{c.video.creditsLead}</p>
