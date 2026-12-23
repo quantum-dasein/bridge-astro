@@ -235,6 +235,36 @@
   </url>
 
   <url>
+    <loc>https://www.bridgeconsult.uz/tarjima/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.bridgeconsult.uz/tarjima/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bridgeconsult.uz/tarjima/en/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://www.bridgeconsult.uz/tarjima/uz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bridgeconsult.uz/tarjima/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.bridgeconsult.uz/tarjima/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.bridgeconsult.uz/tarjima/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bridgeconsult.uz/tarjima/en/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://www.bridgeconsult.uz/tarjima/uz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bridgeconsult.uz/tarjima/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.bridgeconsult.uz/tarjima/uz/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.bridgeconsult.uz/tarjima/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bridgeconsult.uz/tarjima/en/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://www.bridgeconsult.uz/tarjima/uz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bridgeconsult.uz/tarjima/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://www.bridgeconsult.uz/summer-school-georgia-2026/</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>daily</changefreq>

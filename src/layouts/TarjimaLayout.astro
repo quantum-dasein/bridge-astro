@@ -1,0 +1,87 @@
+---
+/**
+ * Лейаут публичной страницы Tarjima.
+ *
+ * Свой, а не AcademyLayout: тому нужны световые пятна и стекло Академии, а
+ * здесь цвет задают кадры ролика. Стили — в компоненте страницы, Tailwind
+ * не подключается: страницу открывают с телефона из Telegram и Instagram,
+ * лишние сто килобайт ей ни к чему.
+ */
+interface Props {
+	title: string;
+	description: string;
+	lang: string;
+	image: string;
+	langLinks: { ru: string; uz: string; en: string };
+	schema?: unknown;
+}
+
+const { title, description, lang, image, langLinks, schema } = Astro.props;
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const pageUrl = new URL(Astro.url.pathname, site).toString();
+const ogImage = new URL(image, site).toString();
+const ogLocale = lang === 'en' ? 'en_US' : lang === 'uz' ? 'uz_UZ' : 'ru_RU';
+const alternates = [
+	{ hreflang: 'ru', href: langLinks.ru },
+	{ hreflang: 'en', href: langLinks.en },
+	{ hreflang: 'uz', href: langLinks.uz },
+	{ hreflang: 'x-default', href: langLinks.ru },
+].map((a) => ({ ...a, href: new URL(a.href, site).toString() }));
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="UTF-8" />
+		{
+			/* Раньше по этому адресу жила панель преподавателя. Закладка в
+			   браузере, где лежит ключ, и старые ссылки с параметрами занятия
+			   должны открывать её как прежде — до того, как что-то нарисуется.
+			   ?about — посмотреть публичную страницу и с ключом.
+
+			   Ролик на узбекском, а напечатанная в нём ссылка ведёт на русскую
+			   страницу. Телефон с узбекским языком сразу получает узбекскую;
+			   тот, кто выбрал русский переключателем, на русской и остаётся. */
+		}
+		<script is:inline>
+			(function () {
+				var q = new URLSearchParams(location.search), key = null;
+				try { key = localStorage.getItem('tarjima:key'); } catch (e) {}
+				if (q.has('about')) return;
+				if (key || q.has('from') || q.has('to') || q.has('room')) return location.replace('/tarjima/teacher/' + location.search);
+				if (document.documentElement.lang === 'ru' && /^uz\b/i.test(navigator.language || '') && document.referrer.indexOf(location.origin + '/') !== 0) location.replace('/tarjima/uz/' + location.hash);
+			})();
+		</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={pageUrl} />
+		<meta name="theme-color" content="#0B6F86" />
+		<meta name="color-scheme" content="light" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:url" content={pageUrl} />
+		<meta property="og:site_name" content="BRIDGE Consult" />
+		<meta property="og:locale" content={ogLocale} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+		{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+		{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+		<slot name="head" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

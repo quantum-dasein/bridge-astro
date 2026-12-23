@@ -83,6 +83,13 @@ const contractSupportAlternates = {
 	'x-default': '/contract-support/',
 };
 
+const tarjimaAlternates = {
+	ru: '/tarjima/',
+	en: '/tarjima/en/',
+	uz: '/tarjima/uz/',
+	'x-default': '/tarjima/',
+};
+
 const academyAlternates = {
 	ru: '/academy/',
 	en: '/academy/en/',
@@ -140,6 +147,12 @@ entries.push(urlEntry({ loc: '/academy/uz/', alternates: academyAlternates, chan
 entries.push(urlEntry({ loc: '/contract-support/', alternates: contractSupportAlternates, changefreq: 'monthly', priority: '0.9' }));
 entries.push(urlEntry({ loc: '/contract-support/en/', alternates: contractSupportAlternates, changefreq: 'monthly', priority: '0.8' }));
 entries.push(urlEntry({ loc: '/contract-support/uz/', alternates: contractSupportAlternates, changefreq: 'monthly', priority: '0.8' }));
+
+// Tarjima — живые субтитры. Панель преподавателя (/tarjima/teacher/) и страница
+// слушателя (/tarjima/view.html) закрыты от индексации, их здесь нет.
+entries.push(urlEntry({ loc: '/tarjima/', alternates: tarjimaAlternates, changefreq: 'monthly', priority: '0.8' }));
+entries.push(urlEntry({ loc: '/tarjima/en/', alternates: tarjimaAlternates, changefreq: 'monthly', priority: '0.7' }));
+entries.push(urlEntry({ loc: '/tarjima/uz/', alternates: tarjimaAlternates, changefreq: 'monthly', priority: '0.7' }));
 
 // Лендинг Summer School Georgia 2026 (программа 12-20 августа 2026).
 // Страница живёт в public/ отдельно от Astro, поэтому её нужно перечислить руками.

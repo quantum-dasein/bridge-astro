@@ -151,8 +151,89 @@
       "permanent": true
     },
     {
+      "source": "/tarjima/",
+      "has": [
+        {
+          "type": "query",
+          "key": "from"
+        }
+      ],
+      "destination": "/tarjima/teacher/",
+      "permanent": false
+    },
+    {
+      "source": "/tarjima/",
+      "has": [
+        {
+          "type": "query",
+          "key": "to"
+        }
+      ],
+      "destination": "/tarjima/teacher/",
+      "permanent": false
+    },
+    {
+      "source": "/tarjima/",
+      "has": [
+        {
+          "type": "query",
+          "key": "room"
+        }
+      ],
+      "destination": "/tarjima/teacher/",
+      "permanent": false
+    },
+    {
+      "source": "/tarjima",
+      "has": [
+        {
+          "type": "query",
+          "key": "from"
+        }
+      ],
+      "destination": "/tarjima/teacher/",
+      "permanent": false
+    },
+    {
+      "source": "/tarjima",
+      "has": [
+        {
+          "type": "query",
+          "key": "to"
+        }
+      ],
+      "destination": "/tarjima/teacher/",
+      "permanent": false
+    },
+    {
+      "source": "/tarjima",
+      "has": [
+        {
+          "type": "query",
+          "key": "room"
+        }
+      ],
+      "destination": "/tarjima/teacher/",
+      "permanent": false
+    },
+    {
       "source": "/tarjima",
       "destination": "/tarjima/",
+      "permanent": true
+    },
+    {
+      "source": "/tarjima/uz",
+      "destination": "/tarjima/uz/",
+      "permanent": true
+    },
+    {
+      "source": "/tarjima/en",
+      "destination": "/tarjima/en/",
+      "permanent": true
+    },
+    {
+      "source": "/tarjima/teacher",
+      "destination": "/tarjima/teacher/",
       "permanent": true
     }
   ],

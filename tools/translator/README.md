@@ -6,8 +6,15 @@
 Работает с Zoom, Google Meet, Telegram — с чем угодно: интеграция с
 конференцией не нужна, участники просто открывают ссылку.
 
-- **преподаватель** — https://www.bridgeconsult.uz/tarjima/ (Chrome)
+- **преподаватель** — https://www.bridgeconsult.uz/tarjima/teacher/ (Chrome)
 - **слушатели** — https://www.bridgeconsult.uz/tarjima/view.html
+- **все остальные** — https://www.bridgeconsult.uz/tarjima/ (и `/uz/`, `/en/`):
+  публичная страница с роликом и заявкой, `src/components/tarjima/`
+
+До 22.12.2026 панель преподавателя жила на `/tarjima/`. Закладки работают:
+браузер, в котором сохранён ключ, и ссылки с `?from=`, `?to=`, `?room=`
+уходят в панель сами. Посмотреть публичную страницу из такого браузера —
+`/tarjima/?about`.
 
 ## Как устроено
 
@@ -115,7 +122,7 @@ TARJIMA_KEY=… node tools/translator/eval.mjs --yes
 
 - **Языки**: «Я говорю» — русский, English, O‘zbekcha; «Субтитры» — один или
   два других языка. Запоминаются; можно задать адресом —
-  `/tarjima/?from=en&to=uz,ru`, удобно держать закладку на курс. В Zoom
+  `/tarjima/teacher/?from=en&to=uz,ru`, удобно держать закладку на курс. В Zoom
   уходит первый язык субтитров.
 - **Кольцо вокруг кнопки дышит с голосом** — видно, что микрофон жив, ещё до
   первого перевода. Состояние — в углу: «Слушаю · RU», «Переподключаю…»,
@@ -283,7 +290,7 @@ node tools/translator/dev.mjs                                  # модель п
 node tools/translator/dev.mjs --env C:/Users/user/.tarjima.env # настоящая модель
 ```
 
-Преподаватель — `http://localhost:8790/tarjima/` (ключ `dev`), слушатели —
+Преподаватель — `http://localhost:8790/tarjima/teacher/` (ключ `dev`), слушатели —
 `http://localhost:8790/tarjima/view.html`. Ключи читаются из файла и не
 печатаются; токен самой консоли (`ANTHROPIC_AUTH_TOKEN`) отбрасывается, а
 функция явно передаёт SDK `authToken: null`, чтобы он не ушёл на шлюз.

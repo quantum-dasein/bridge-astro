@@ -10,7 +10,7 @@
 //                                                   TARJIMA_API_KEY=… и/или
 //                                                   ANTHROPIC_API_KEY=…
 //
-// Преподаватель — http://localhost:8790/tarjima/ (ключ «dev»),
+// Преподаватель — http://localhost:8790/tarjima/teacher/ (ключ «dev»),
 // слушатели — http://localhost:8790/tarjima/view.html.
 //
 // Redis — в памяти процесса. Zoom не вызывается: адреса *.zoom.us
@@ -128,6 +128,8 @@ http
       res.writeHead(r.status, Object.fromEntries(r.headers));
       return res.end(text);
     }
+    // Публичную страницу собирает Astro, здесь её нет: по старому адресу — в панель.
+    if (/^\/tarjima\/?$/.test(url.pathname)) return res.writeHead(302, { location: '/tarjima/teacher/' + url.search }).end();
     let file = path.normalize(path.join(pub, decodeURIComponent(url.pathname)));
     if (!file.startsWith(pub)) return res.writeHead(403).end();
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
@@ -136,7 +138,7 @@ http
     fs.createReadStream(file).pipe(res);
   })
   .listen(PORT, () => {
-    console.log(`Tarjima dev: http://localhost:${PORT}/tarjima/  (ключ: ${process.env.TARJIMA_KEY === 'dev' ? 'dev' : 'из TARJIMA_KEY'})`);
+    console.log(`Tarjima dev: http://localhost:${PORT}/tarjima/teacher/  (ключ: ${process.env.TARJIMA_KEY === 'dev' ? 'dev' : 'из TARJIMA_KEY'})`);
     console.log(`слушатели:  http://localhost:${PORT}/tarjima/view.html`);
     console.log(real ? `модель: настоящая${process.env.TARJIMA_API_KEY ? ', сначала шлюз бота' : ''}` : 'модель: подменная (без денег)');
   });

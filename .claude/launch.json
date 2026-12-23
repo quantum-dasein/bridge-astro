@@ -42,6 +42,17 @@
         "tools/translator/dev.mjs"
       ],
       "port": 8790
+    },
+    {
+      "name": "astro-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "astro",
+        "dev",
+        "--port",
+        "4331"
+      ],
+      "port": 4331
     }
   ]
 }

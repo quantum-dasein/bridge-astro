@@ -1,0 +1,457 @@
+---
+/**
+ * Публичная страница Tarjima: сюда ведёт ссылка из ролика «Бу дарахт!».
+ *
+ * Главное на странице — рубильник первого экрана. «Дословно»: на постаменте
+ * дерево, день. «Tarjima»: турбина, вечер, город в огнях. Обе картинки сняты
+ * одной камерой в сцене ролика, поэтому переключение выглядит как подмена.
+ * Работает на радиокнопках и :has(), без скрипта тоже.
+ *
+ * Всё остальное намеренно тихое: белый, один шрифт сайта, жёлтый контрактной
+ * книги под таблицей слов.
+ */
+import fs from 'node:fs';
+import { tarjima, tarjimaPath, traps, modelCredits, type TarjimaLang } from '../../data/tarjima';
+
+interface Props {
+	lang: TarjimaLang;
+}
+
+const { lang } = Astro.props;
+const c = tarjima[lang];
+const rows = traps(lang);
+const EMAIL = 'bridgeconsultuzb@gmail.com';
+const PHONE = '+998 33 000 15 30';
+const home = { ru: '/', uz: '/UZ/', en: '/EN/' }[lang];
+const academy = { ru: '/academy/', uz: '/academy/uz/', en: '/academy/en/' }[lang];
+const privacy = { ru: '/privacy/', uz: '/privacy/uz/', en: '/privacy/en/' }[lang];
+const langs: [TarjimaLang, string][] = [['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English']];
+
+// Раздел с роликом появляется, когда файл ролика лежит в public/.
+const video = `/tarjima/daraxt-${lang}.mp4`;
+const hasVideo = fs.existsSync(`public${video}`);
+const note = lang === 'en' ? { word: tarjima.en.hero.wordNote, tarjima: tarjima.en.hero.tarjimaNote } : null;
+---
+
+<a class="skip" href="#main">{c.skip}</a>
+
+<header class="top">
+	<a class="logo" href={home} aria-label="BRIDGE Consult"><img src="/bridge%202.svg" alt="BRIDGE Consult" width="1705" height="641" /></a>
+	<nav aria-label={c.langs}>
+		{langs.map(([l, name]) => <a href={tarjimaPath[l]} lang={l} hreflang={l} aria-current={l === lang ? 'page' : undefined}>{name}</a>)}
+	</nav>
+	<a class="teacher" href="/tarjima/teacher/" rel="nofollow">{c.teacher}</a>
+</header>
+
+<main id="main">
+	<section class="hero">
+		<div class="scene">
+			{(['day', 'eve'] as const).map((when) => (
+				<picture class={when}>
+					<source media="(max-width: 699px), (max-width: 899px) and (orientation: portrait)" type="image/avif" srcset={`/tarjima/hero-${when}-tall.avif`} />
+					<source media="(max-width: 699px), (max-width: 899px) and (orientation: portrait)" type="image/webp" srcset={`/tarjima/hero-${when}-tall.webp`} />
+					<source type="image/avif" srcset={`/tarjima/hero-${when}-wide.avif`} />
+					<img
+						src={`/tarjima/hero-${when}-wide.webp`}
+						alt={when === 'day' ? c.hero.altWord : c.hero.altTarjima}
+						width="2240"
+						height="1260"
+						decoding="async"
+						fetchpriority={when === 'day' ? 'high' : 'low'}
+					/>
+				</picture>
+			))}
+		</div>
+
+		<h1>{c.hero.title.map((line) => <span>{line} </span>)}</h1>
+		<p class="lead">{c.hero.lead}</p>
+		<p class="acts">
+			<a class="btn" href="#apply">{c.hero.cta}</a>
+			{hasVideo && <a class="quiet" href="#video">{c.hero.video}</a>}
+		</p>
+
+		<fieldset class="demo">
+			<legend class="vh">{c.hero.legend}</legend>
+			<input class="vh" type="radio" name="how" id="how-word" value="word" checked aria-describedby="sub-word" />
+			<input class="vh" type="radio" name="how" id="how-tarjima" value="tarjima" aria-describedby="sub-tarjima" />
+			<p class="sub sub-word" id="sub-word"><b lang={lang === 'ru' ? 'ru' : 'uz'}>{c.hero.wordText}</b>{note && <i>{note.word}</i>}<span lang="en">{c.hero.source}</span></p>
+			<p class="sub sub-tarjima" id="sub-tarjima"><b lang={lang === 'ru' ? 'ru' : 'uz'}>{c.hero.tarjimaText}</b>{note && <i>{note.tarjima}</i>}<span lang="en">{c.hero.source}</span></p>
+			<div class="knife">
+				<label for="how-word">{c.hero.word}</label>
+				<svg class="lever" viewBox="0 0 132 84" width="132" height="84" aria-hidden="true">
+					<rect class="foot" x="42" y="72" width="48" height="10" rx="4" />
+					<g class="jaw" transform="rotate(-43 66 74)"><path d="M58 28v16h16V28" /></g>
+					<g class="jaw" transform="rotate(43 66 74)"><path d="M58 28v16h16V28" /></g>
+					<g class="spark" transform="rotate(43 66 74)"><path d="M50 34h-9M52 24l-7-6M82 34h9M80 24l7-6" /></g>
+					<g class="arm"><rect class="blade" x="62.5" y="16" width="7" height="58" rx="2" /><rect class="grip" x="57" y="-12" width="18" height="32" rx="8" /></g>
+					<circle class="pin" cx="66" cy="74" r="5.5" />
+				</svg>
+				<label for="how-tarjima">{c.hero.tarjima}</label>
+			</div>
+		</fieldset>
+	</section>
+
+	<section class="how">
+		<h2>{c.how.title}</h2>
+		<ol>
+			{c.how.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+		</ol>
+		<figure>
+			<div class="phone"><img src={`/tarjima/phone-${lang}.webp`} alt={c.how.phoneAlt} width="600" height="1300" loading="lazy" decoding="async" /></div>
+			<figcaption>{c.how.phoneNote}</figcaption>
+		</figure>
+		<p class="note">{c.how.note}</p>
+	</section>
+
+	<section class="traps">
+		<h2>{c.traps.title}</h2>
+		<p class="intro">{c.traps.lead}</p>
+		<table>
+			<thead><tr>{c.traps.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+			<tbody>
+				{rows.map((r) => (
+					<tr>
+						<th scope="row" lang="en">{r.en}</th>
+						<td data-h={c.traps.head[1]}><s lang={lang === 'ru' ? 'ru' : 'uz'}>{r.word}</s>{r.wordNote && <small>{r.wordNote}</small>}</td>
+						<td data-h={c.traps.head[2]}><b lang={lang === 'ru' ? 'ru' : 'uz'}>{r.right}</b>{r.rightNote && <small>{r.rightNote}</small>}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	</section>
+
+	{hasVideo && (
+		<section class="film" id="video">
+			<div>
+				<h2>{c.video.title}</h2>
+				<p>{c.video.lead}</p>
+			</div>
+			<video controls playsinline preload="none" poster={`/tarjima/daraxt-${lang}.jpg`} width="720" height="1280" aria-label={c.video.title}>
+				<source src={video} type="video/mp4" />
+			</video>
+		</section>
+	)}
+
+	<section class="ask">
+		<form id="apply" method="POST" action="/api/apply" data-sending={c.form.sending} data-sent={c.form.sent} data-failed={c.form.failed} data-missing={c.form.missing} data-email={EMAIL} data-phone={PHONE} novalidate>
+			<h2>{c.form.title}</h2>
+			<p class="intro">{c.form.lead}</p>
+			<input type="hidden" name="source" value={`Tarjima (${lang.toUpperCase()})`} />
+			<div class="pair">
+				<label>{c.form.name}<input name="name" autocomplete="name" required aria-describedby="form-note" /></label>
+				<label>{c.form.contact}<input name="contact" autocomplete="tel" required aria-describedby="form-note" /></label>
+			</div>
+			<div class="pair">
+				<label>{c.form.role}<input name="role" autocomplete="organization" /></label>
+				<label>{c.form.event}<select name="event">{c.form.events.map((o) => <option>{o}</option>)}</select></label>
+			</div>
+			<fieldset class="chips">
+				<legend>{c.form.languages}</legend>
+				{c.form.languageOptions.map((o) => <label><input type="checkbox" name="languages" value={o} />{o}</label>)}
+			</fieldset>
+			<label>{c.form.message}<textarea name="message" rows="3" placeholder={c.form.messageHint}></textarea></label>
+			<!-- Ловушка для ботов, как в остальных формах сайта: /api/apply помечает, а не выбрасывает. -->
+			<input class="vh" type="text" name="hp_ref" tabindex="-1" autocomplete="off" aria-hidden="true" />
+			<button class="btn solid" type="submit">{c.form.submit}</button>
+			<p class="state" id="form-note" role="status" aria-live="polite"></p>
+			<p class="fine">{c.form.privacy} <a href={privacy}>{c.form.privacyLink}</a>.</p>
+		</form>
+		<div class="side">
+			<h2>{c.faq.title}</h2>
+			<dl>
+				{c.faq.items.map((i) => <div><dt>{i.q}</dt><dd>{i.a}</dd></div>)}
+			</dl>
+			<h3>{c.form.direct}</h3>
+			<p class="direct"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={`tel:${PHONE.replace(/\s/g, '')}`}>{PHONE}</a></p>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<a class="logo" href={home}><img src="/bridge%202.svg" alt="BRIDGE Consult" width="1705" height="641" loading="lazy" /></a>
+	<nav>
+		<a href={home}>{c.footer.site}</a>
+		<a href={academy}>{c.footer.academy}</a>
+		<a href={privacy}>{c.footer.privacy}</a>
+		<a href="/tarjima/teacher/" rel="nofollow">{c.teacher}</a>
+	</nav>
+	{modelCredits.length > 0 && (
+		<details>
+			<summary>{c.video.credits}</summary>
+			<p>{c.video.creditsLead}</p>
+			<ul>
+				{modelCredits.map((m) => <li><a href={`https://sketchfab.com/3d-models/${m.uid}`} rel="nofollow noopener">{m.title}</a>, {m.author}</li>)}
+			</ul>
+			<p><a href="https://creativecommons.org/licenses/by/4.0/" rel="license nofollow noopener">CC BY 4.0</a></p>
+		</details>
+	)}
+	<p class="fine">© 2016–2026 BRIDGE Consult</p>
+</footer>
+
+<script>
+	const hero = document.querySelector<HTMLElement>('.hero');
+	const word = document.getElementById('how-word') as HTMLInputElement | null;
+	const right = document.getElementById('how-tarjima') as HTMLInputElement | null;
+	const lever = document.querySelector<SVGElement>('.lever');
+
+	if (hero && word && right && lever) {
+		let touched = false;
+		const stop = () => (touched = true);
+		word.addEventListener('change', stop);
+		right.addEventListener('change', stop);
+		// Ручка — самое заметное место, по ней и щёлкают.
+		lever.addEventListener('click', () => {
+			stop();
+			(word.checked ? right : word).checked = true;
+		});
+
+		// Один раз рубильник переключается сам: иначе вторую картинку увидят не
+		// все. Ждём, пока она загрузится, и не мешаем тому, кто уже взялся.
+		const eve = hero.querySelector<HTMLImageElement>('.eve img');
+		if (eve && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			eve.decode().then(() => setTimeout(() => {
+				if (!touched && scrollY < innerHeight / 2) right.checked = true;
+			}, 2400)).catch(() => {});
+		}
+	}
+
+	const form = document.getElementById('apply') as HTMLFormElement | null;
+	const state = document.getElementById('form-note');
+	if (form && state) {
+		const button = form.querySelector('button') as HTMLButtonElement;
+		const say = (kind: string, text: string) => {
+			state.className = 'state ' + kind;
+			state.textContent = text;
+		};
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			const data = new FormData(form);
+			const empty = ['name', 'contact'].find((k) => !String(data.get(k) ?? '').trim());
+			for (const k of ['name', 'contact']) (form.elements.namedItem(k) as HTMLInputElement).setAttribute('aria-invalid', String(!String(data.get(k) ?? '').trim()));
+			if (empty) {
+				say('bad', form.dataset.missing ?? '');
+				(form.elements.namedItem(empty) as HTMLInputElement).focus();
+				return;
+			}
+			// Функция берёт одно значение на поле, а языков бывает несколько.
+			data.set('languages', data.getAll('languages').join(', '));
+			button.disabled = true;
+			say('', form.dataset.sending ?? '');
+			try {
+				const r = await fetch('/api/apply', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+				if (!r.ok) throw new Error(String(r.status));
+				form.reset();
+				say('good', form.dataset.sent ?? '');
+			} catch {
+				say('bad', (form.dataset.failed ?? '').replace('{email}', form.dataset.email ?? '').replace('{phone}', form.dataset.phone ?? ''));
+			}
+			button.disabled = false;
+		});
+	}
+</script>
+
+<style is:global>
+	:root {
+		--ink: #161c3d;
+		--soft: #4a5173;
+		--line: #c9d0e0;
+		--sky: #0b6f86;
+		--book: #f9c923;
+		--maple: #c23a12;
+		--mist: #eef5f6;
+	}
+	*, *::before, *::after { box-sizing: border-box; }
+	html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+	body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.55 Inter, system-ui, sans-serif; }
+	h1, h2, h3, p, ol, ul, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; }
+	fieldset { border: 0; min-width: 0; }
+	img { display: block; max-width: 100%; height: auto; }
+	a { color: inherit; text-underline-offset: 0.18em; }
+	h1, h2 { font-weight: 800; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+	h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+	h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+	:focus-visible { outline: 3px solid var(--book); outline-offset: 3px; }
+	.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.skip { position: fixed; left: 1rem; top: -4rem; z-index: 9; padding: 0.7rem 1rem; background: #fff; border-radius: 8px; }
+	.skip:focus { top: 1rem; }
+
+	/* Шапка лежит на небе */
+	.top { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; gap: 1rem; padding: 0.9rem clamp(1.1rem, 4vw, 3.5rem); color: #fff; }
+	.logo img { width: auto; height: 2.1rem; filter: brightness(0) invert(1); }
+	.top nav { display: flex; gap: 0.2rem; margin-left: auto; font-size: 0.84rem; font-weight: 500; }
+	.top nav a { padding: 0.55rem 0.45rem; text-decoration: none; }
+	.top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+	.top a:hover { text-decoration: underline; }
+	.teacher { display: none; }
+
+	/* Первый экран. На телефоне — как кадр ролика, лид под картинкой. */
+	.hero { position: relative; display: grid; grid-template-rows: auto 1fr auto auto auto; padding: 0 clamp(1.1rem, 4vw, 3.5rem); isolation: isolate; }
+	.scene { position: relative; z-index: -1; grid-area: 1 / 1 / 5 / 2; margin: 0 calc(-1 * clamp(1.1rem, 4vw, 3.5rem)); min-height: min(100svh, 56rem); overflow: hidden; background: var(--sky); }
+	.scene picture, .scene img { position: absolute; inset: 0; width: 100%; height: 100%; }
+	.scene img { object-fit: cover; object-position: 50% 100%; }
+	.scene::before, .scene::after { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 46%; background: linear-gradient(#05485ae0, #05485a99 45%, #05485a00); pointer-events: none; }
+	.scene::after { inset: auto 0 0; height: 38%; background: linear-gradient(#0d123000, #0d1230b8); }
+	.eve { clip-path: circle(0 at 50% 82%); transition: clip-path 1s cubic-bezier(0.55, 0, 0.2, 1); }
+	.hero:has(#how-tarjima:checked) .eve { clip-path: circle(150% at 50% 82%); }
+	h1 { grid-area: 1 / 1; padding-top: 5rem; color: #fff; font-size: clamp(2.9rem, 13.4vw, 5rem); }
+	h1 span { display: block; }
+	.demo { grid-area: 3 / 1; justify-self: center; display: grid; width: min(100%, 27rem); text-align: center; color: #fff; }
+	.sub { grid-area: 1 / 1; align-self: end; justify-self: center; visibility: hidden; width: fit-content; max-width: 100%; margin: 0 0 0.7rem; padding: 0.55rem 0.95rem 0.6rem; border-radius: 6px; background: #0d1230e6; line-height: 1.3; }
+	.sub b { display: block; font-size: 1.28rem; font-weight: 650; }
+	.sub i { display: block; font-size: 1rem; font-style: normal; }
+	.sub span { display: block; margin-top: 0.15rem; font-size: 0.9rem; color: #c3cae6; }
+	.hero:has(#how-word:checked) .sub-word, .hero:has(#how-tarjima:checked) .sub-tarjima { visibility: visible; }
+
+	/* Рубильник */
+	.knife { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem; padding: 0.5rem 0.9rem 0.6rem; border-radius: 14px; background: #0d1230e6; }
+	.knife label { padding: 0.8rem 0.2rem; font-weight: 600; color: #c3cae6; cursor: pointer; }
+	.knife label:hover { color: #fff; }
+	.hero:has(#how-word:checked) .knife label:first-child, .hero:has(#how-tarjima:checked) .knife label:last-child { color: var(--book); }
+	.hero:has(#how-word:focus-visible) .knife label:first-child, .hero:has(#how-tarjima:focus-visible) .knife label:last-child { outline: 3px solid var(--book); border-radius: 8px; }
+	.lever { width: 7.4rem; height: auto; overflow: visible; cursor: pointer; }
+	.jaw path { fill: none; stroke: #e08a4a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+	.foot { fill: #7d86ad; }
+	.blade { fill: #f0a56a; }
+	.grip { fill: var(--book); }
+	.pin { fill: #f0a56a; stroke: #0d1230; stroke-width: 2; }
+	.arm { transform-origin: 66px 74px; transform: rotate(-43deg); transition: transform 0.34s cubic-bezier(0.6, 0, 0.3, 1.5); }
+	.hero:has(#how-tarjima:checked) .arm { transform: rotate(43deg); }
+	.spark path { stroke: var(--book); stroke-width: 3; stroke-linecap: round; opacity: 0; }
+	.hero:has(#how-tarjima:checked) .spark path { animation: spark 0.5s 0.24s ease-out; }
+	@keyframes spark { 20% { opacity: 1; } 100% { opacity: 0; } }
+
+	.acts { grid-area: 4 / 1; display: grid; gap: 0.4rem; justify-items: center; padding: 0.9rem 0 1.4rem; }
+	.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: 0.7rem 1.9rem; border: 0; border-radius: 10px; background: var(--book); color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: background 0.15s; }
+	.btn:hover { background: #ffdb57; }
+	.acts .btn { width: min(100%, 27rem); }
+	.quiet { padding: 0.5rem; color: #fff; font-weight: 600; }
+	.lead { grid-area: 5 / 1; padding: 2rem 0 0; font-size: 1.2rem; line-height: 1.5; text-wrap: pretty; }
+
+	/* Как проходит занятие */
+	.how, .traps, .film, .ask, footer { padding: clamp(3.5rem, 8vw, 7rem) clamp(1.1rem, 4vw, 3.5rem); }
+	.how { display: grid; gap: 2.2rem; }
+	.how ol { display: grid; gap: 1.9rem; counter-reset: s; list-style: none; }
+	.how li { display: grid; grid-template-columns: 2.4rem 1fr; }
+	.how li::before { counter-increment: s; content: counter(s); grid-row: 1 / 3; color: var(--maple); font-size: 2rem; font-weight: 800; line-height: 1; }
+	.how li p { margin-top: 0.35rem; color: var(--soft); max-width: 34rem; }
+	.how figure { justify-self: center; }
+	.phone { width: min(72vw, 17.5rem); padding: 0.55rem; border-radius: 2.3rem; background: var(--ink); }
+	.phone img { border-radius: 1.8rem; }
+	figcaption, .fine { font-size: 0.9rem; color: var(--soft); }
+	figcaption { margin-top: 0.9rem; max-width: 17.5rem; }
+	.note { max-width: 34rem; font-weight: 600; }
+
+	/* Жёлтая книга */
+	.traps { background: var(--book); }
+	.intro { margin-top: 1.1rem; max-width: 38rem; }
+	table { width: 100%; margin-top: 2.2rem; border-collapse: collapse; text-align: left; }
+	thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	tbody tr { display: block; padding: 0.95rem 0; border-top: 2px solid var(--ink); }
+	tbody th { display: block; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+	tbody td { display: block; }
+	tbody td:last-child { font-size: 1.12rem; }
+	s { font-size: 1.12rem; text-decoration-color: var(--maple); text-decoration-thickness: 1.5px; text-decoration-skip-ink: none; }
+	td b { font-weight: 700; }
+	td small { display: block; font-size: 0.9rem; }
+
+	.film { display: grid; gap: 2rem; justify-items: center; background: var(--ink); color: #fff; }
+	.film > div { max-width: 34rem; }
+	.film p { margin-top: 1.1rem; color: #d5daee; }
+	.film video { width: auto; max-width: 100%; height: min(78svh, 46rem); aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
+
+	/* Заявка */
+	.ask { display: grid; gap: 4rem; background: var(--mist); }
+	form { display: grid; gap: 1.2rem; scroll-margin-top: 2rem; }
+	form .intro { margin: -0.2rem 0 0.4rem; }
+	.pair { display: grid; gap: 1.2rem; }
+	form label { display: grid; gap: 0.4rem; font-weight: 600; font-size: 0.98rem; }
+	form :is(input:not([type='checkbox'], .vh), select, textarea) { width: 100%; min-height: 3.2rem; padding: 0.75rem 0.9rem; border: 1px solid #8790ae; border-radius: 9px; background: #fff; color: var(--ink); font: 400 1.0625rem/1.4 Inter, system-ui, sans-serif; }
+	form :is(input, select, textarea):focus-visible { outline: 3px solid var(--sky); outline-offset: 1px; }
+	form [aria-invalid='true'] { border-color: var(--maple); box-shadow: inset 0 0 0 1px var(--maple); }
+	::placeholder { color: #626a8a; opacity: 1; }
+	.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.chips legend { margin-bottom: 0.5rem; font-weight: 600; font-size: 0.98rem; }
+	.chips label { display: flex; align-items: center; gap: 0.55rem; min-height: 2.9rem; padding: 0.4rem 1rem; border: 1px solid #8790ae; border-radius: 9px; background: #fff; font-weight: 500; cursor: pointer; }
+	.chips input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--sky); }
+	.chips label:has(:checked) { border-color: var(--sky); box-shadow: inset 0 0 0 1px var(--sky); }
+	.solid { background: var(--ink); color: #fff; justify-self: start; }
+	.solid:hover { background: #2a3368; }
+	.solid:disabled { opacity: 0.6; cursor: default; }
+	.state { font-weight: 600; }
+	.state:empty { margin-bottom: -1.2rem; }
+	.state.good { color: #17663a; }
+	.state.bad { color: var(--maple); }
+	dl { display: grid; gap: 1.6rem; margin-top: 1.6rem; }
+	dt { font-weight: 700; }
+	dd { margin-top: 0.3rem; color: var(--soft); max-width: 36rem; }
+	.side h3 { margin-top: 2.6rem; }
+	.direct { display: grid; gap: 0.3rem; margin-top: 0.6rem; justify-items: start; }
+
+	footer { display: grid; gap: 1.6rem; padding-block: 3rem; background: var(--ink); color: #fff; }
+	footer nav { display: flex; flex-wrap: wrap; gap: 0.7rem 1.6rem; }
+	footer nav a { text-decoration: none; }
+	footer nav a:hover { text-decoration: underline; }
+	footer :is(.fine, details) { color: #c3cae6; font-size: 0.9rem; }
+	summary { cursor: pointer; }
+	details :is(p, ul) { margin-top: 0.7rem; }
+	details ul { padding-left: 1.1rem; }
+
+	/* Невысокий телефон: ужимаем управление, чтобы герои остались над плашкой */
+	@media (max-width: 699px) and (max-height: 720px) {
+		h1 { padding-top: 4.1rem; font-size: clamp(2.6rem, 12vw, 4rem); }
+		.sub { margin-bottom: 0.5rem; padding: 0.4rem 0.85rem 0.45rem; }
+		.sub b { font-size: 1.16rem; }
+		.knife { padding: 0.25rem 0.9rem 0.35rem; }
+		.lever { width: 6.2rem; }
+		.acts { padding: 0.6rem 0 0.9rem; }
+		.acts .btn { min-height: 3rem; }
+	}
+
+	@media (min-width: 700px) {
+		.scene img { object-position: 85% 50%; }
+		.pair { grid-template-columns: 1fr 1fr; }
+		thead { position: static; width: auto; height: auto; clip-path: none; }
+		tr, tbody tr { display: table-row; }
+		thead th { padding: 0 1.5rem 0.7rem 0; font-weight: 600; font-size: 0.98rem; }
+		tbody :is(th, td) { display: table-cell; width: 33.3%; padding: 1rem 1.5rem 1rem 0; border-top: 2px solid var(--ink); vertical-align: baseline; }
+		tbody th { font-size: 1.5rem; }
+		tbody td, tbody td:last-child, s { font-size: 1.2rem; }
+	}
+
+	/* Планшет стоя: высокая картинка, герои над плашкой */
+	@media (min-width: 700px) and (max-width: 899px) and (orientation: portrait) {
+		.scene img { object-position: 50% 66%; }
+	}
+
+	@media (min-width: 900px) {
+		.top { padding-top: 1.4rem; }
+		.logo img { height: 2.6rem; }
+		.top nav { font-size: 0.95rem; gap: 0.6rem; }
+		.teacher { display: block; margin-left: 1rem; padding: 0.55rem 0; font-size: 0.95rem; font-weight: 500; text-decoration: none; }
+		.hero { grid-template: 1fr auto auto auto 1fr / minmax(0, 11fr) minmax(0, 12fr); column-gap: 3rem; min-height: min(100svh, 62rem); }
+		.scene { grid-area: 1 / 1 / -1 / -1; min-height: 0; }
+		.scene img { object-position: 66% 60%; }
+		.scene::before { inset: 0 auto 0 0; width: 62%; height: auto; background: linear-gradient(90deg, #053f50e8, #053f50b0 45%, #053f5000); }
+		.top { background: linear-gradient(#053f50b8, #053f5000); padding-bottom: 2.2rem; }
+		.scene::after { height: 24%; }
+		.eve { clip-path: circle(0 at 73% 86%); }
+		.hero:has(#how-tarjima:checked) .eve { clip-path: circle(150% at 73% 86%); }
+		h1 { grid-area: 2 / 1; padding-top: 0; font-size: clamp(3.6rem, 6.6vw, 7rem); }
+		.lead { grid-area: 3 / 1; max-width: 34rem; padding: 1.6rem 0 0; color: #fff; }
+		.acts { grid-area: 4 / 1; grid-auto-flow: column; justify-content: start; align-items: center; gap: 1.4rem; padding: 2rem 0 0; }
+		.acts .btn { width: auto; }
+		.demo { grid-area: 1 / 2 / -1 / 3; align-self: end; margin-bottom: 2rem; }
+		.sub b { font-size: 1.5rem; }
+		.how { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 4rem; }
+		.how h2, .how ol, .how .note { grid-column: 1; }
+		.how figure { grid-area: 1 / 2 / 4 / 3; align-self: center; }
+		.film { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: 5rem; }
+		.ask { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 6rem; }
+		.side h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html { scroll-behavior: auto; }
+		*, *::before, *::after { animation: none !important; transition: none !important; }
+	}
+</style>

@@ -1,0 +1,34 @@
+---
+/** Страница Tarjima целиком: лейаут, разметка для поиска, предзагрузка первой картинки. */
+import fs from 'node:fs';
+import TarjimaLayout from '../../layouts/TarjimaLayout.astro';
+import Tarjima from './Tarjima.astro';
+import { tarjima, tarjimaPath, type TarjimaLang } from '../../data/tarjima';
+import { tarjimaSchema } from '../../data/schema';
+
+interface Props {
+	lang: TarjimaLang;
+}
+
+const { lang } = Astro.props;
+const c = tarjima[lang];
+const file = `/tarjima/daraxt-${lang}.mp4`;
+const video = fs.existsSync(`public${file}`)
+	? { name: c.video.title, description: c.video.lead, contentUrl: file, thumbnailUrl: `/tarjima/daraxt-${lang}.jpg`, uploadDate: '2026-12-23T09:00:00+05:00', duration: 'PT28S' }
+	: undefined;
+---
+
+<TarjimaLayout
+	title={c.meta.title}
+	description={c.meta.description}
+	lang={lang}
+	image={`/tarjima/social-${lang}.jpg`}
+	langLinks={tarjimaPath}
+	schema={tarjimaSchema(lang, c.meta.title, c.meta.description, video)}
+>
+	<Fragment slot="head">
+		<link rel="preload" as="image" type="image/avif" href="/tarjima/hero-day-tall.avif" media="(max-width: 699px), (max-width: 899px) and (orientation: portrait)" fetchpriority="high" />
+		<link rel="preload" as="image" type="image/avif" href="/tarjima/hero-day-wide.avif" media="(min-width: 900px), (min-width: 700px) and (orientation: landscape)" fetchpriority="high" />
+	</Fragment>
+	<Tarjima lang={lang} />
+</TarjimaLayout>

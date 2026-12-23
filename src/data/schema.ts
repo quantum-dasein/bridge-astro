@@ -198,3 +198,58 @@ export function offerSchema(lang: Lang, name: string, description: string, direc
 		],
 	};
 }
+
+/**
+ * Схема публичной страницы Tarjima.
+ *
+ * Service, а не SoftwareApplication: для приложения Google ждёт цену или
+ * оценки, а их нет. VideoObject появляется только вместе с самим роликом.
+ */
+export function tarjimaSchema(
+	lang: Lang,
+	name: string,
+	description: string,
+	video?: { name: string; description: string; contentUrl: string; thumbnailUrl: string; uploadDate: string; duration: string }
+) {
+	const url = `${SITE}/tarjima/${lang === 'ru' ? '' : `${lang}/`}`;
+	return {
+		'@context': 'https://schema.org',
+		'@graph': [
+			organization,
+			person,
+			{
+				'@type': 'Service',
+				'@id': `${url}#service`,
+				name: 'Tarjima',
+				description,
+				url,
+				serviceType: 'Live translation subtitles for FIDIC training and project meetings',
+				provider: { '@id': ORG_ID },
+				areaServed: { '@type': 'Country', name: 'Uzbekistan' },
+				availableLanguage: ['uz', 'ru', 'en'],
+			},
+			{
+				'@type': 'WebPage',
+				'@id': url,
+				url,
+				name,
+				description,
+				inLanguage: langTag[lang],
+				isPartOf: { '@id': `${SITE}/#website` },
+				about: { '@id': `${url}#service` },
+			},
+			...(video
+				? [
+						{
+							'@type': 'VideoObject',
+							'@id': `${url}#video-object`,
+							...video,
+							contentUrl: SITE + video.contentUrl,
+							thumbnailUrl: SITE + video.thumbnailUrl,
+							publisher: { '@id': ORG_ID },
+						},
+					]
+				: []),
+		],
+	};
+}
