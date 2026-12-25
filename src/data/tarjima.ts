@@ -203,10 +203,6 @@ export const tarjima = {
 			play: 'Смотреть ролик',
 			name: 'Видеокомикс «Kuyov salom»',
 			chapters: ['«Говорит: привет»', '«Проголодался»', '«И машину дайте»', 'Свисток', 'Видеоповтор', 'По рукам!', 'Красная карточка'],
-			second: { title: '«Бу дарахт!»', lead: 'Инженер читает: «Install the Plant!». Дешёвый переводчик переводит дословно, и кран ставит дерево.', play: 'Смотреть «Бу дарахт!»', back: 'Вернуться к «Kuyov salom»' },
-			credit: 'Модель машины: «Generic Sedan Car», автор MMC Works, Sketchfab, лицензия CC BY 4.0. Мы её перекрасили и повязали бант.',
-			credits: 'Авторы 3D-моделей',
-			creditsLead: 'В ролике «Бу дарахт!» есть модели из каталога Sketchfab с лицензией CC BY 4.0. Мы их перекрасили и доработали.',
 		},
 		faq: {
 			title: ['Вопросы'],
@@ -336,10 +332,6 @@ export const tarjima = {
 			play: 'Videoni ko‘rish',
 			name: '“Kuyov salom” videokomiksi',
 			chapters: ['“Salom deyapti”', '“Qornim ochdi”', '“Mashina ham bering”', 'Hushtak', 'Videotakror', 'Kelishdik!', 'Qizil kartochka'],
-			second: { title: '“Bu daraxt!”', lead: 'Muhandis o‘qiydi: “Install the Plant!”. Arzon tarjimon so‘zma-so‘z o‘giradi va kran daraxt o‘rnatadi.', play: '“Bu daraxt!”ni ko‘rish', back: '“Kuyov salom”ga qaytish' },
-			credit: 'Mashina modeli: “Generic Sedan Car”, muallif MMC Works, Sketchfab, CC BY 4.0 litsenziyasi. Biz uni qayta bo‘yab, bant taqdik.',
-			credits: '3D modellar mualliflari',
-			creditsLead: '“Bu daraxt!” videosida Sketchfab katalogidan CC BY 4.0 litsenziyali modellar bor. Biz ularni qayta bo‘yab, o‘zgartirganmiz.',
 		},
 		faq: {
 			title: ['Savollar'],
@@ -469,10 +461,6 @@ export const tarjima = {
 			play: 'Watch the film',
 			name: 'The video comic “Kuyov salom”',
 			chapters: ['“He says hello”', '“He’s hungry”', '“And a car, please”', 'The whistle', 'The replay', 'Deal!', 'Red card'],
-			second: { title: '“That’s a tree!”', lead: 'The engineer reads out: “Install the Plant!” A cheap translator takes it word for word, and the crane puts up a tree.', play: 'Watch “That’s a tree!”', back: 'Back to “Kuyov salom”' },
-			credit: 'Car model: “Generic Sedan Car” by MMC Works, Sketchfab, licensed under CC BY 4.0. We repainted it and tied on a bow.',
-			credits: '3D model credits',
-			creditsLead: 'The film “That’s a tree!” uses models from Sketchfab under the CC BY 4.0 licence. We recoloured and modified them.',
 		},
 		faq: {
 			title: ['Questions'],
@@ -510,25 +498,3 @@ export const tarjima = {
 };
 
 export type Copy = (typeof tarjima)['ru'];
-
-/** Показывать ли список авторов моделей под роликами. Выключен 23.12.2026 по просьбе Родиона «пока что»; включать, когда скажет. */
-export const showModelCredits: boolean = false;
-
-/** Модели со Sketchfab во второй версии «Бу дарахт!» (стоит на странице с 25.12.2026). CC BY 4.0 требует назвать автора и дать ссылку. */
-export const modelCredits: { title: string; author: string; uid: string }[] = [
-	{ title: 'Daewoo - Nexia\\Cielo', author: 'sMoKi', uid: '90006f59fd594d2b95f1469f651491f1' },
-	{ title: 'Construction site Collection', author: 'Mr. Max', uid: 'd7b800dfc0b44b799acdd454ac294411' },
-	{ title: 'Stylized Plant Pack', author: 'Marbles studio', uid: 'd866603021fa4939b8e7bc28f22bb47c' },
-	{ title: 'Uzbek Flatbread', author: 'yanix', uid: '4dcb9fcf35764e4f96ed74450e0fcc36' },
-	{ title: 'A kettle Choynak dumaloq', author: 'Yaypan', uid: 'cb61d2868d2746a48a700713840dff29' },
-	{ title: 'Samovar', author: 'hellotaia', uid: 'f428aa1644724b61895f1287b5a8db93' },
-	{ title: 'Garlic (Game Ready / 2K PBR)', author: 'Meerschaum Digital', uid: '65c61cd8b9be4d7eb66c201833cb7765' },
-	{ title: 'Stylized Tree', author: 'danielpetrov', uid: '2a00182b3ca4403da3f9e157184e4b42' },
-	{ title: 'Platano Tree', author: 'rodrigogelmi', uid: 'ef48485b7c534acc905c0d9964c5fe7c' },
-	{ title: 'Red Ribbon Bow', author: 'prestonboy132', uid: '0dec36e8af9a4e51a68cb40f2ceda94d' },
-	{ title: 'Burlap Drawstring Sack', author: 'kestonevideo', uid: '2c713db0c51a4cdf8e3f7d838c2504d2' },
-	{ title: 'Old scout Soviet bot "E-walking-44"', author: 'Groccel', uid: 'af6329e2b7ef45d6b35f08755b980203' },
-	{ title: 'Battery Charger', author: '03HenryV04 (Henry Vu)', uid: 'd0bf5baae52b45d6b44db4dfe21b729c' },
-	{ title: 'Emergency Stop Button', author: 'phoenix-storms (Miljan Bojovic)', uid: '012e4809a41445ca9de17286f677fabb' },
-	{ title: 'Uzbek girl Doppi', author: 'nurali_cg', uid: '95e233e060694a469bbe844a5b424e5c' },
-];

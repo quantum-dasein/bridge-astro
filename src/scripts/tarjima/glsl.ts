@@ -43,7 +43,8 @@ uniform vec3 uLamp;
 varying vec2 vUv;
 varying vec3 vCol;
 varying float vInk, vGlow, vShade, vGlint, vTarget, vFog;
-varying float vSeed, vEdge;
+varying float vEdge;
+flat varying vec2 vCell;
 uniform vec4 uFocus;
 ${ARC}
 ${HASH}
@@ -92,7 +93,11 @@ void main(){
 	vec3 L = normalize(uLamp - w), H = normalize(L + V);
 	vGlint = pow(max(dot(wn, H), 0.), 700.) * step(.86, g);
 	vShade = .5 + .5 * abs(dot(wn, V));
-	vUv = uv; vCol = t.rgb; vInk = t.a; vSeed = id;
+	vUv = uv; vCol = t.rgb; vInk = t.a;
+	// Номер экрана считаем целыми числами и передаём без сглаживания: иначе соседние
+	// пиксели из-за округления берут текст с разных экранов, и телефон рябит.
+	int cell = (gl_InstanceID * 7 + gl_InstanceID / 13) % 8;
+	vCell = vec2(float(cell % 4), float(cell / 4));
 	vGlow = up * .55 + ring * .6 + f * .16 + mw * .1;
 	vCol *= smoothstep(0., .5, uPower * 1.6 - distance(c, uOrigin) * .035 - h * .3);
 	vec2 fo = (c - uFocus.xy) / uFocus.zw;
@@ -107,10 +112,11 @@ precision highp float;
 uniform vec2 uSize;
 uniform vec3 uBack, uHaze, uTargetCol;
 uniform sampler2D tScreens;
-uniform float uDetail, uFull;
+uniform float uDetail, uFull, uBlank;
 varying vec2 vUv;
 varying vec3 vCol;
-varying float vInk, vGlow, vShade, vGlint, vTarget, vFog, vSeed, vEdge;
+varying float vInk, vGlow, vShade, vGlint, vTarget, vFog, vEdge;
+flat varying vec2 vCell;
 float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
 void main(){
 	float asp = uSize.y / uSize.x;
@@ -127,9 +133,7 @@ void main(){
 	if (near > .001) {
 		// Вблизи видно, что это телефоны с субтитрами слушателей. Экран остаётся
 		// цвета своего пикселя, буквы на нём тёмные или светлые, что читается лучше.
-		float n = mod(vSeed * 7. + floor(vSeed / 13.), 8.);
-		vec2 q = vec2(mod(n, 4.), floor(n / 4.));
-		vec2 u = vec2((vUv.x + q.x) / 4., (vUv.y + 1. - q.y) / 2.);
+		vec2 u = vec2((vUv.x + vCell.x) / 4., (vUv.y + 1. - vCell.y) / 2.);
 		vec3 t = texture2D(tScreens, u).rgb;
 		float lum = dot(vCol, vec3(.3, .59, .11));
 		vec3 ink = lum > .5 ? vec3(.02, .2, .13) : vec3(1., .97, .88);
@@ -144,7 +148,12 @@ void main(){
 	float gl = smoothstep(.02, .0, abs(p.x * .8 + p.y * .5 - .12)) + smoothstep(.09, .0, abs(p.x * .8 + p.y * .5 - .3)) * .6;
 	s += gl * near * .06 * (1. - vTarget);
 	s = s * vShade + vGlow * (vCol * .5 + .32) + vGlint * .4 * (1. - near);
-	s = mix(s, mix(uTargetCol, vec3(.01), cam), vTarget * near);
+	// Телефон, в который влетает камера: сначала обычный экран, вблизи текст гаснет.
+	if (vTarget * near > 0.) {
+		vec3 t = texture2D(tScreens, vec2((vUv.x + vCell.x) / 4., (vUv.y + 1. - vCell.y) / 2.)).rgb * (1. - uBlank);
+		vec3 page = mix(mix(uTargetCol, vec3(.02, .2, .13), max(t.r, t.g * .62)), vec3(.2, .66, .3), t.b);
+		s = mix(s, mix(page, vec3(.01), cam), vTarget * near);
+	}
 	if (near > .5 && body < .02) discard;
 
 	vec3 col = mix(mix(uBack, vCol * .42, .7 - .7 * near), frame * (.6 + .4 * vShade) + vCol * .12 * (1. - near), body);

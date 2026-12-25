@@ -4,9 +4,8 @@ import { calm } from './util';
 export function film() {
 	const box = document.querySelector<HTMLElement>('.player'), v = document.querySelector<HTMLVideoElement>('#movie');
 	if (!box || !v) return () => {};
-	const src = v.querySelector('source')!, marks = [...document.querySelectorAll<HTMLButtonElement>('.screens button')];
-	const at = marks.map((b) => Number(b.dataset.at)), swap = document.querySelector<HTMLButtonElement>('.swap');
-	let second = false;
+	const marks = [...document.querySelectorAll<HTMLButtonElement>('.screens button')];
+	const at = marks.map((b) => Number(b.dataset.at));
 	// Обложку берём, когда до плеера почти дошли. Штатную полосу управления — только с началом ролика:
 	// браузер строит её десятую секунды, и прокрутка на этом месте спотыкалась.
 	const near = new IntersectionObserver((l) => {
@@ -16,14 +15,6 @@ export function film() {
 	}, { rootMargin: '1200px 0px' });
 	near.observe(box);
 
-	const load = (two: boolean) => {
-		if (two === second) return;
-		second = two;
-		src.src = (two ? v.dataset.second : v.dataset.main) ?? '';
-		v.poster = (two ? v.dataset.secondPoster : v.dataset.mainPoster) ?? '';
-		v.load();
-		if (swap) swap.querySelector('span')!.textContent = (swap.dataset.names ?? '').split('|')[two ? 1 : 0];
-	};
 	const run = (t = 0) => {
 		box.classList.add('playing');
 		v.controls = true;
@@ -37,15 +28,14 @@ export function film() {
 	};
 
 	box.querySelector('.start')!.addEventListener('click', () => { run(); v.focus({ preventScroll: true }); });
-	marks.forEach((b, i) => b.addEventListener('click', () => { load(false); run(at[i]); show(); }));
-	swap?.addEventListener('click', () => { load(!second); run(); show(); });
+	marks.forEach((b, i) => b.addEventListener('click', () => { run(at[i]); show(); }));
 	v.addEventListener('play', () => box.classList.add('playing'));
 	v.addEventListener('timeupdate', () => {
 		let k = -1;
-		if (!second && !v.paused) at.forEach((t, i) => { if (v.currentTime >= t - 0.3) k = i; });
+		if (!v.paused) at.forEach((t, i) => { if (v.currentTime >= t - 0.3) k = i; });
 		marks.forEach((b, i) => b.parentElement!.classList.toggle('cur', i === k));
 	});
 	// Ушли далеко от плеера — ролик встаёт на паузу.
 	new IntersectionObserver((l) => { if (!l[0].isIntersecting && !v.paused && document.pictureInPictureElement !== v) v.pause(); }).observe(box);
-	return () => { load(false); run(); };
+	return () => run();
 }

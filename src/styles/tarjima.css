@@ -357,13 +357,6 @@ td small { display: block; font-size: 0.88rem; }
 .screens span { display: block; margin-top: 0.55rem; }
 .screens button:hover img { border-color: var(--gold); }
 .screens .cur img { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
-.second { display: grid; grid-template-columns: 6.4rem 1fr; gap: 1rem; align-items: center; margin-top: 1.6rem; padding-top: 1.6rem; border-top: 2px solid #1f6a4b; }
-.second img { border-radius: 10px; }
-.second h3 { font-weight: 800; font-size: 1.4rem; line-height: 1.15; }
-.second p { margin-top: 0.4rem; color: #cfe6da; font-size: 0.98rem; line-height: 1.42; }
-.second .btn { margin-top: 0.8rem; min-height: 2.9rem; padding-inline: 1rem; font-size: 0.95rem; }
-.credit { margin-top: 1.6rem; color: #b6d3c5; max-width: 38rem; }
-.credit details { margin-top: 0.8rem; }
 
 /* ── заявка ───────────────────────────────────────────────────────────── */
 .gap { height: 66vh; height: 66svh; }
@@ -550,8 +543,6 @@ footer .fine { color: #b6d3c5; }
 	.screens li:not(.hint):hover, .screens .cur { --turn: 0deg; --out-z: 50px; z-index: 1; }
 	.screens img { aspect-ratio: 4 / 5; object-position: 50% 45%; }
 	.screens .hint { padding: 0; font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.16; }
-	.second { grid-column: 1 / -1; grid-template-columns: 8rem minmax(0, 34rem); gap: 1.8rem; margin-top: 3.4rem; padding-top: 2.4rem; }
-	.credit { grid-column: 1 / -1; }
 	.apply { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40rem); padding-inline: var(--edge); align-items: start; min-height: 100svh; }
 	.gap { height: auto; }
 	.sheet { margin: 14.8rem 0 5rem; border-radius: 24px; overflow: visible; box-shadow: 0 40px 70px -34px #03190fcc; }

@@ -150,7 +150,7 @@ export class Stage {
 			uPoint: { value: new Vector4(0, 3, 0, 1.15) }, tFrom: { value: null }, tTo: { value: null },
 			uLamp: { value: new Vector3(3, 12, 3) }, uRip: { value: [0, 1, 2].map(() => new Vector4(0, 0, -1, 0)) },
 			uBack: { value: new Vector3(0.012, 0.16, 0.1) }, uHaze: { value: new Vector3(0.1, 0.5, 0.33) },
-			uTargetCol: { value: new Vector3(1, 0.965, 0.878) }, tScreens: { value: null }, uDetail: { value: 0 }, uFull: { value: 0 }, uQuiet: { value: -99 },
+			uTargetCol: { value: new Vector3(1, 0.965, 0.878) }, tScreens: { value: null }, uDetail: { value: 0 }, uFull: { value: 0 }, uBlank: { value: 0 }, uQuiet: { value: -99 },
 			tLed: { value: null }, uTile: { value: 26 }, tGrass: { value: null }, uFade: { value: 1 },
 			uSpot: { value: [new Vector4(0, 0.06, 1.35, 0.42), new Vector4(0.12, 0.88, 0.3, 0.13), new Vector4(-0.92, 0.76, 0.17, 0.1)] }, uArea: { value: new Vector3(9, -0.1, 4.2) },
 			uDeep: { value: new Vector3(0.02, 0.27, 0.165) },
@@ -174,7 +174,7 @@ export class Stage {
 		g.setAttribute('uv', plane.getAttribute('uv'));
 		this.wall = new Mesh(g, new ShaderMaterial({
 			vertexShader: glsl.wallVert, fragmentShader: glsl.wallFrag, side: 2,
-			uniforms: this.pick('uR uZ0 uH0 uLean uGrid uStep uSize uOrigin uTime uT uSpeed uDur uTarget uCalm uMex uPower uPoint tFrom tTo uLamp uRip uBack uHaze uTargetCol tScreens uDetail uFull uFocus'),
+			uniforms: this.pick('uR uZ0 uH0 uLean uGrid uStep uSize uOrigin uTime uT uSpeed uDur uTarget uCalm uMex uPower uPoint tFrom tTo uLamp uRip uBack uHaze uTargetCol tScreens uDetail uFull uBlank uFocus'),
 		}));
 		// Стена за телефонами и бегущая строка
 		const strip = new PlaneGeometry(1, 1, 72, 1);
@@ -815,6 +815,7 @@ export class Stage {
 		for (const b of this.beams) (b.material as ShaderMaterial).uniforms.uPow.value = 0.2 * (1 - ss(0.05, 0.3, f));
 		this.u.uDetail.value = ss(0.3, 0.5, f);
 		this.u.uFull.value = ss(0.93, 0.985, f);
+		this.u.uBlank.value = ss(0.74, 0.9, f);
 		if (f > 0.2) this.warm();
 	}
 
