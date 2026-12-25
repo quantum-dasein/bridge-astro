@@ -511,15 +511,11 @@ export const tarjima = {
 
 export type Copy = (typeof tarjima)['ru'];
 
-/** Показывать ли список авторов внизу страницы. Временно выключен 23.12.2026, вернуть true вместе с новой версией ролика. */
+/** Показывать ли список авторов моделей под роликами. Выключен 23.12.2026 по просьбе Родиона «пока что»; включать, когда скажет. */
 export const showModelCredits: boolean = false;
 
-/** Модели со Sketchfab в ролике и на картинках страницы. CC BY 4.0 требует назвать автора и дать ссылку. */
+/** Модели со Sketchfab во второй версии «Бу дарахт!» (стоит на странице с 25.12.2026). CC BY 4.0 требует назвать автора и дать ссылку. */
 export const modelCredits: { title: string; author: string; uid: string }[] = [
-	{ title: 'Stylized Boy', author: 'Miran Osman', uid: 'da90c25bafb44b8aa6dfba1eb800c985' },
-	{ title: '18x Stylized Men’s Heads', author: 'Jungle Jim', uid: '355aa1074b38452d92176f90a1aa8bb2' },
-	{ title: '12x Stylized Women’s Heads', author: 'Jungle Jim', uid: '8a9a546f928e4fdda786fa9708cdcec2' },
-	{ title: '6x Stylized Grandpa Heads', author: 'Jungle Jim', uid: 'dac02f08a19445a6b023bfd392958be4' },
 	{ title: 'Daewoo - Nexia\\Cielo', author: 'sMoKi', uid: '90006f59fd594d2b95f1469f651491f1' },
 	{ title: 'Construction site Collection', author: 'Mr. Max', uid: 'd7b800dfc0b44b799acdd454ac294411' },
 	{ title: 'Stylized Plant Pack', author: 'Marbles studio', uid: 'd866603021fa4939b8e7bc28f22bb47c' },
@@ -527,4 +523,12 @@ export const modelCredits: { title: string; author: string; uid: string }[] = [
 	{ title: 'A kettle Choynak dumaloq', author: 'Yaypan', uid: 'cb61d2868d2746a48a700713840dff29' },
 	{ title: 'Samovar', author: 'hellotaia', uid: 'f428aa1644724b61895f1287b5a8db93' },
 	{ title: 'Garlic (Game Ready / 2K PBR)', author: 'Meerschaum Digital', uid: '65c61cd8b9be4d7eb66c201833cb7765' },
+	{ title: 'Stylized Tree', author: 'danielpetrov', uid: '2a00182b3ca4403da3f9e157184e4b42' },
+	{ title: 'Platano Tree', author: 'rodrigogelmi', uid: 'ef48485b7c534acc905c0d9964c5fe7c' },
+	{ title: 'Red Ribbon Bow', author: 'prestonboy132', uid: '0dec36e8af9a4e51a68cb40f2ceda94d' },
+	{ title: 'Burlap Drawstring Sack', author: 'kestonevideo', uid: '2c713db0c51a4cdf8e3f7d838c2504d2' },
+	{ title: 'Old scout Soviet bot "E-walking-44"', author: 'Groccel', uid: 'af6329e2b7ef45d6b35f08755b980203' },
+	{ title: 'Battery Charger', author: '03HenryV04 (Henry Vu)', uid: 'd0bf5baae52b45d6b44db4dfe21b729c' },
+	{ title: 'Emergency Stop Button', author: 'phoenix-storms (Miljan Bojovic)', uid: '012e4809a41445ca9de17286f677fabb' },
+	{ title: 'Uzbek girl Doppi', author: 'nurali_cg', uid: '95e233e060694a469bbe844a5b424e5c' },
 ];

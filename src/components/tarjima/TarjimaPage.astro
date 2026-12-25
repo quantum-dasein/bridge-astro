@@ -12,9 +12,10 @@ interface Props {
 const { lang } = Astro.props;
 const c = tarjima[lang];
 const cut = lang === 'en' ? 'en' : 'uz';
+// Файлы лежат в кеше браузеров неделю: у заменённых под старым именем меняется метка версии.
 const videos = [
 	{ id: 'kuyov-salom', name: c.film.name, description: c.film.lead, contentUrl: `/tarjima/salom-${cut}.mp4`, thumbnailUrl: '/tarjima/salom.jpg', uploadDate: '2026-12-25T17:00:00+05:00', duration: 'PT56S' },
-	{ id: 'bu-daraxt', name: c.film.second.title, description: c.film.second.lead, contentUrl: `/tarjima/daraxt-${lang}.mp4`, thumbnailUrl: `/tarjima/daraxt-${lang}.jpg`, uploadDate: '2026-12-23T13:15:00+05:00', duration: 'PT28S' },
+	{ id: 'bu-daraxt', name: c.film.second.title, description: c.film.second.lead, contentUrl: `/tarjima/daraxt-${lang}.mp4?v=2`, thumbnailUrl: `/tarjima/daraxt-${lang}.jpg?v=2`, uploadDate: '2026-12-25T20:50:00+05:00', duration: 'PT28S' },
 ];
 const still = `/tarjima/s/still-${lang}-a`;
 ---
@@ -23,7 +24,7 @@ const still = `/tarjima/s/still-${lang}-a`;
 	title={c.meta.title}
 	description={c.meta.description}
 	lang={lang}
-	image={`/tarjima/social-${lang}.jpg`}
+	image={`/tarjima/social-${lang}.jpg?v=2`}
 	langLinks={tarjimaPath}
 	schema={tarjimaSchema(lang, c.meta.title, c.meta.description, videos)}
 >
