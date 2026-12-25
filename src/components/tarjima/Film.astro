@@ -1,5 +1,5 @@
 ---
-/** Комната VAR: ролик и мониторы с его главами. */
+/** Комната VAR: ролик и мониторы с его главами. У ролика две нарезки: стоячая для телефона и широкая для компьютера, главы на тех же секундах. */
 import Banner from './Banner.astro';
 import Icon from './Icon.astro';
 import { chapters, type Copy, type TarjimaLang } from '../../data/tarjima';
@@ -19,7 +19,7 @@ const cut = lang === 'en' ? 'en' : 'uz';
 			<p class="big">{c.film.lead}</p>
 		</div>
 		<div class="player">
-			<video id="movie" playsinline preload="none" width="720" height="1280" aria-label={c.film.name} data-main={`/tarjima/salom-${cut}.mp4`} data-main-poster={`/tarjima/s/cover-${cut}.webp`}>
+			<video id="movie" playsinline preload="none" width="720" height="1280" aria-label={c.film.name} data-main={`/tarjima/salom-${cut}.mp4`} data-main-poster={`/tarjima/s/cover-${cut}.webp`} data-wide={`/tarjima/salom-wide-${cut}.mp4`} data-wide-poster={`/tarjima/s/cover-wide-${cut}.webp`}>
 				<source src={`/tarjima/salom-${cut}.mp4`} type="video/mp4" />
 			</video>
 			<button class="start" type="button"><span class="btn gold"><Icon name="play" size={24} />{c.film.play}</span></button>
@@ -30,7 +30,10 @@ const cut = lang === 'en' ? 'en' : 'uz';
 			{c.film.chapters.map((name, i) => (
 				<li>
 					<button type="button" data-at={chapters[i]}>
-						<img src={`/tarjima/s/ch${i + 1}-${cut}.webp`} alt="" width="360" height="640" loading="lazy" decoding="async" />
+						<picture>
+							<source media="(min-width: 900px)" srcset={`/tarjima/s/chw${i + 1}-${cut}.webp`} width="480" height="270" />
+							<img src={`/tarjima/s/ch${i + 1}-${cut}.webp`} alt="" width="360" height="640" loading="lazy" decoding="async" />
+						</picture>
 						<span>{name}</span>
 					</button>
 				</li>

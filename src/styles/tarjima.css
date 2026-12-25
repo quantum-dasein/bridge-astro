@@ -349,6 +349,7 @@ td small { display: block; font-size: 0.88rem; }
 .start .btn { width: 100%; padding-inline: 0.8rem; white-space: nowrap; }
 .start:hover .btn { background: #ffdf7d; }
 .playing .start { display: none; }
+.playing video { object-fit: contain; }
 .screens { display: flex; gap: 0.7rem; margin: 1.7rem calc(-1 * var(--pad)) 0; padding: 0.3rem var(--pad) 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: none; }
 .screens li { flex: 0 0 7.6rem; scroll-snap-align: start; }
 .screens .hint { flex-basis: 8.6rem; padding: 0.2rem 0.4rem 0 0; color: var(--gold); font-weight: 800; font-size: 1.12rem; line-height: 1.22; }
@@ -529,20 +530,26 @@ footer .fine { color: #b6d3c5; }
 	.traps .wide { grid-template-rows: auto auto auto 1fr; }
 	.traps details, .gloss { grid-column: 1; }
 	.traps tbody th { font-size: 1.05rem; }
-	.film .wide { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2.6rem, 5vw, 5rem); }
-	.film .intro { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: end; }
+	.film .wide { display: block; }
+	.film .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: end; }
 	.film .big { margin-top: 0; }
-	.player { width: clamp(17rem, (100svh - 18rem) * 9 / 16, 24rem); margin: 2.6rem 0 0; align-self: start; }
-	/* Стена мониторов: четыре столбца стоят дугой, как в комнате видеоповтора */
-	.screens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.3rem 1.1rem; align-content: start; margin: 2.6rem 0 0; padding: 0; overflow: visible; perspective: 1500px; }
+	.player { width: min(100%, (100svh - 7.5rem) * 16 / 9); margin: 2.6rem auto 0; border-radius: 24px; }
+	.player video { aspect-ratio: 16 / 9; }
+	.start { padding-bottom: clamp(1.4rem, 3.2vw, 2.8rem); }
+	.start .btn { width: auto; padding-inline: 2.4rem; }
+	.screens { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.1rem clamp(0.6rem, 1.2vw, 1.1rem); margin: 2.4rem 0 0; padding: 0; overflow: visible; perspective: 1500px; }
 	.screens li { transform: rotateY(var(--turn)) translateZ(var(--out-z, 0)); transition: transform 0.45s var(--ease); }
-	.screens li:nth-child(4n + 1) { --turn: 15deg; }
-	.screens li:nth-child(4n + 2) { --turn: 5deg; --out-z: -14px; }
-	.screens li:nth-child(4n + 3) { --turn: -5deg; --out-z: -14px; }
-	.screens li:nth-child(4n) { --turn: -15deg; }
+	.screens li:nth-child(2) { --turn: 24deg; --out-z: 26px; }
+	.screens li:nth-child(3) { --turn: 15deg; --out-z: 8px; }
+	.screens li:nth-child(4) { --turn: 7deg; }
+	.screens li:nth-child(5) { --turn: 0deg; }
+	.screens li:nth-child(6) { --turn: -7deg; }
+	.screens li:nth-child(7) { --turn: -15deg; --out-z: 8px; }
+	.screens li:nth-child(8) { --turn: -24deg; --out-z: 26px; }
 	.screens li:not(.hint):hover, .screens .cur { --turn: 0deg; --out-z: 50px; z-index: 1; }
-	.screens img { aspect-ratio: 4 / 5; object-position: 50% 45%; }
-	.screens .hint { padding: 0; font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.16; }
+	.screens img { height: auto; aspect-ratio: 16 / 9; }
+	.screens button { font-size: clamp(0.76rem, 1.25vw, 0.92rem); }
+	.screens .hint { grid-column: 1 / -1; padding: 0; font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.16; transform: none; }
 	.apply { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40rem); padding-inline: var(--edge); align-items: start; min-height: 100svh; }
 	.gap { height: auto; }
 	.sheet { margin: 14.8rem 0 5rem; border-radius: 24px; overflow: visible; box-shadow: 0 40px 70px -34px #03190fcc; }

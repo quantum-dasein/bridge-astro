@@ -6,12 +6,24 @@ export function film() {
 	if (!box || !v) return () => {};
 	const marks = [...document.querySelectorAll<HTMLButtonElement>('.screens button')];
 	const at = marks.map((b) => Number(b.dataset.at));
+	// Широкая нарезка — с той же ширины, с которой её ждёт раскладка. Начатый ролик посреди показа не меняем.
+	const wide = matchMedia('(min-width: 900px)');
+	let close = false;
+	const dress = () => {
+		if (box.classList.contains('playing')) return;
+		const d = v.dataset, src = (wide.matches ? d.wide : d.main)!;
+		if (v.getAttribute('src') !== src) v.src = src;
+		if (close) v.poster = (wide.matches ? d.widePoster : d.mainPoster) ?? '';
+	};
+	dress();
+	wide.addEventListener('change', dress);
 	// Обложку берём, когда до плеера почти дошли. Штатную полосу управления — только с началом ролика:
 	// браузер строит её десятую секунды, и прокрутка на этом месте спотыкалась.
 	const near = new IntersectionObserver((l) => {
 		if (!l.some((e) => e.isIntersecting)) return;
 		near.disconnect();
-		if (!v.poster) v.poster = v.dataset.mainPoster ?? '';
+		close = true;
+		dress();
 	}, { rootMargin: '1200px 0px' });
 	near.observe(box);
 
