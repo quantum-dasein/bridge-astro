@@ -19,7 +19,7 @@ const cut = lang === 'en' ? 'en' : 'uz';
 			<p class="big">{c.film.lead}</p>
 		</div>
 		<div class="player">
-			<video id="movie" playsinline preload="none" width="720" height="1280" aria-label={c.film.name} data-main={`/tarjima/salom-${cut}.mp4`} data-main-poster="/tarjima/s/cover.webp" data-second={`/tarjima/daraxt-${lang}.mp4?v=2`} data-second-poster={`/tarjima/daraxt-${lang}.jpg?v=2`}>
+			<video id="movie" playsinline preload="none" width="720" height="1280" aria-label={c.film.name} data-main={`/tarjima/salom-${cut}.mp4`} data-main-poster={`/tarjima/s/cover-${cut}.webp`} data-second={`/tarjima/daraxt-${lang}.mp4?v=2`} data-second-poster={`/tarjima/daraxt-${lang}.jpg?v=2`}>
 				<source src={`/tarjima/salom-${cut}.mp4`} type="video/mp4" />
 			</video>
 			<button class="start" type="button"><span class="btn gold"><Icon name="play" size={24} />{c.film.play}</span></button>
