@@ -1,0 +1,60 @@
+---
+/** Комната VAR: ролик и мониторы с его главами. */
+import Banner from './Banner.astro';
+import Icon from './Icon.astro';
+import { chapters, modelCredits, showModelCredits, type Copy, type TarjimaLang } from '../../data/tarjima';
+
+interface Props {
+	c: Copy;
+	lang: TarjimaLang;
+}
+const { c, lang } = Astro.props;
+const cut = lang === 'en' ? 'en' : 'uz';
+---
+
+<section class="film" id="film">
+	<div class="wide">
+		<div class="intro">
+			<Banner lines={c.film.title} />
+			<p class="big">{c.film.lead}</p>
+		</div>
+		<div class="player">
+			<video id="movie" playsinline preload="none" width="720" height="1280" aria-label={c.film.name} data-main={`/tarjima/salom-${cut}.mp4`} data-main-poster="/tarjima/s/cover.webp" data-second={`/tarjima/daraxt-${lang}.mp4`} data-second-poster={`/tarjima/daraxt-${lang}.jpg`}>
+				<source src={`/tarjima/salom-${cut}.mp4`} type="video/mp4" />
+			</video>
+			<button class="start" type="button"><span class="btn gold"><Icon name="play" size={24} />{c.film.play}</span></button>
+			<noscript><a class="start" href={`/tarjima/salom-${cut}.mp4`}><span class="btn gold">{c.film.play}</span></a></noscript>
+		</div>
+		<ol class="screens">
+			<li class="hint">{c.film.hint}</li>
+			{c.film.chapters.map((name, i) => (
+				<li>
+					<button type="button" data-at={chapters[i]}>
+						<img src={`/tarjima/s/ch${i + 1}-${cut}.webp`} alt="" width="360" height="640" loading="lazy" decoding="async" />
+						<span>{name}</span>
+					</button>
+				</li>
+			))}
+		</ol>
+		<div class="second">
+			<img src={`/tarjima/s/daraxt-${lang}.webp`} alt="" width="400" height="711" loading="lazy" decoding="async" />
+			<div>
+				<h3>{c.film.second.title}</h3>
+				<p>{c.film.second.lead}</p>
+				<button class="btn line swap" type="button" data-names={`${c.film.second.play}|${c.film.second.back}`}><Icon name="play" size={20} /><span>{c.film.second.play}</span></button>
+			</div>
+		</div>
+		<div class="credit fine">
+			<p>{c.film.credit}</p>
+			{showModelCredits && modelCredits.length > 0 && (
+				<details>
+					<summary>{c.film.credits}</summary>
+					<p>{c.film.creditsLead}</p>
+					<ul>
+						{modelCredits.map((m) => <li><a href={`https://sketchfab.com/3d-models/${m.uid}`} rel="nofollow noopener">{m.title}</a>, {m.author}</li>)}
+					</ul>
+				</details>
+			)}
+		</div>
+	</div>
+</section>

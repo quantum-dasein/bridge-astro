@@ -1,9 +1,8 @@
 ---
 /** Страница Tarjima целиком: лейаут, разметка для поиска, предзагрузка первой картинки. */
-import fs from 'node:fs';
 import TarjimaLayout from '../../layouts/TarjimaLayout.astro';
 import Tarjima from './Tarjima.astro';
-import { tarjima, tarjimaPath, type TarjimaLang } from '../../data/tarjima';
+import { stills, tarjima, tarjimaPath, type TarjimaLang } from '../../data/tarjima';
 import { tarjimaSchema } from '../../data/schema';
 
 interface Props {
@@ -12,10 +11,12 @@ interface Props {
 
 const { lang } = Astro.props;
 const c = tarjima[lang];
-const file = `/tarjima/daraxt-${lang}.mp4`;
-const video = fs.existsSync(`public${file}`)
-	? { name: c.video.title, description: c.video.lead, contentUrl: file, thumbnailUrl: `/tarjima/daraxt-${lang}.jpg`, uploadDate: '2026-12-23T13:15:00+05:00', duration: 'PT28S' }
-	: undefined;
+const cut = lang === 'en' ? 'en' : 'uz';
+const videos = [
+	{ id: 'kuyov-salom', name: c.film.name, description: c.film.lead, contentUrl: `/tarjima/salom-${cut}.mp4`, thumbnailUrl: '/tarjima/salom.jpg', uploadDate: '2026-12-25T17:00:00+05:00', duration: 'PT56S' },
+	{ id: 'bu-daraxt', name: c.film.second.title, description: c.film.second.lead, contentUrl: `/tarjima/daraxt-${lang}.mp4`, thumbnailUrl: `/tarjima/daraxt-${lang}.jpg`, uploadDate: '2026-12-23T13:15:00+05:00', duration: 'PT28S' },
+];
+const still = `/tarjima/s/still-${lang}-a`;
 ---
 
 <TarjimaLayout
@@ -24,11 +25,10 @@ const video = fs.existsSync(`public${file}`)
 	lang={lang}
 	image={`/tarjima/social-${lang}.jpg`}
 	langLinks={tarjimaPath}
-	schema={tarjimaSchema(lang, c.meta.title, c.meta.description, video)}
+	schema={tarjimaSchema(lang, c.meta.title, c.meta.description, videos)}
 >
 	<Fragment slot="head">
-		<link rel="preload" as="image" type="image/avif" href="/tarjima/hero-day-tall.avif" media="(max-width: 699px), (max-width: 899px) and (orientation: portrait)" fetchpriority="high" />
-		<link rel="preload" as="image" type="image/avif" href="/tarjima/hero-day-wide.avif" media="(min-width: 900px), (min-width: 700px) and (orientation: landscape)" fetchpriority="high" />
+		{stills.map(([size, media]) => <link rel="preload" as="image" type="image/avif" href={`${still}-${size}.avif`} media={media} fetchpriority="high" />)}
 	</Fragment>
 	<Tarjima lang={lang} />
 </TarjimaLayout>

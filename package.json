@@ -20,6 +20,10 @@
     "@astrojs/mdx": "^6.0.3",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^6.4.2",
-    "tailwindcss": "^4.3.0"
+    "tailwindcss": "^4.3.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0"
   }
 }

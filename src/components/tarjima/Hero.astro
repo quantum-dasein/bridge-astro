@@ -1,0 +1,40 @@
+---
+/** Первый экран: стадион, инвестор говорит, трибуна показывает перевод. */
+import Icon from './Icon.astro';
+import type { Copy, TarjimaLang } from '../../data/tarjima';
+
+interface Props {
+	c: Copy;
+	lang: TarjimaLang;
+}
+const { c, lang } = Astro.props;
+const first = c.hero.scenes[0];
+const words = (t: string) => t.split(' ');
+---
+
+<section class="hero" id="top" data-window="hero">
+	<div class="pin">
+		<div class="talk">
+			<p class="said" lang="en">
+				<img src="/tarjima/s/investor.webp" alt="" width="160" height="160" />
+				<span class="text">{words(first.said).map((w) => <><span>{w}</span>{' '}</>)}</span>
+			</p>
+			<p class="gave" data-by="groom" aria-live="polite">
+				<b class="who">{c.hero.groom}</b>
+				<span class="what"><span class="tr" lang={lang === 'ru' ? 'ru' : 'uz'}>{first.groom}</span>{first.gloss && <i>{first.gloss}</i>}</span>
+			</p>
+		</div>
+		<button class="var" type="button">
+			<span class="cap"><b>VAR</b><span class="do">{c.hero.check}</span></span>
+		</button>
+		<div class="copy">
+			<h1 class="ban one"><span class="ln"><span>{c.hero.title}</span></span></h1>
+			<p class="lead">{c.hero.lead}</p>
+			<p class="acts">
+				<a class="btn gold" href="#apply">{c.hero.cta}</a>
+				<a class="btn line" href="#film" data-play><Icon name="play" size={20} />{c.hero.film}</a>
+			</p>
+		</div>
+		<p class="note" aria-hidden="true"><span>{c.hero.flightNote}</span></p>
+	</div>
+</section>

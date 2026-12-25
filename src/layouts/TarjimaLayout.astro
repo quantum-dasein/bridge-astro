@@ -2,11 +2,15 @@
 /**
  * Лейаут публичной страницы Tarjima.
  *
- * Свой, а не AcademyLayout: тому нужны световые пятна и стекло Академии, а
- * здесь цвет задают кадры ролика. Стили — в компоненте страницы, Tailwind
- * не подключается: страницу открывают с телефона из Telegram и Instagram,
- * лишние сто килобайт ей ни к чему.
+ * Свой, а не AcademyLayout: здесь другой мир, стадион из ролика «Kuyov salom».
+ * Стили — в src/styles/tarjima.css, шрифт лежит рядом с сайтом. Tailwind и
+ * Google Fonts не подключаются: страницу открывают с телефона из Telegram и
+ * Instagram, лишние сто килобайт ей ни к чему.
  */
+import '../styles/tarjima.css';
+import latin from '../assets/tarjima/fonts/roboto-flex-latin.woff2?url';
+import cyrillic from '../assets/tarjima/fonts/roboto-flex-cyrillic.woff2?url';
+
 interface Props {
 	title: string;
 	description: string;
@@ -52,13 +56,15 @@ const alternates = [
 				if (key || q.has('from') || q.has('to') || q.has('room')) return location.replace('/tarjima/teacher/' + location.search);
 				if (document.documentElement.lang === 'ru' && /^uz\b/i.test(navigator.language || '') && document.referrer.indexOf(location.origin + '/') !== 0) location.replace('/tarjima/uz/' + location.hash);
 			})();
+			// Пролёт над стадионом удлиняет первый экран, поэтому решаем о нём до первой отрисовки.
+			if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fly');
 		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={pageUrl} />
-		<meta name="theme-color" content="#0B6F86" />
+		<meta name="theme-color" content="#0A5A38" />
 		<meta name="color-scheme" content="light" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
@@ -77,9 +83,8 @@ const alternates = [
 		{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 		{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
 		<slot name="head" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" />
+		<link rel="preload" as="font" type="font/woff2" href={latin} crossorigin />
+		{lang === 'ru' && <link rel="preload" as="font" type="font/woff2" href={cyrillic} crossorigin />}
 	</head>
 	<body>
 		<slot />

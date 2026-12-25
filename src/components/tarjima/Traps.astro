@@ -1,0 +1,63 @@
+---
+/** Слова-ловушки: игра с жёлтой карточкой и полный список для чтения. */
+import Banner from './Banner.astro';
+import Icon from './Icon.astro';
+import { traps, type Copy, type TarjimaLang } from '../../data/tarjima';
+
+interface Props {
+	c: Copy;
+	lang: TarjimaLang;
+}
+const { c, lang } = Astro.props;
+const rows = traps(lang);
+const other = lang === 'ru' ? 'ru' : 'uz';
+---
+
+<section class="traps" id="words">
+	<div class="wide">
+		<div class="intro">
+			<Banner lines={c.traps.title} />
+			<p class="big">{c.traps.lead}</p>
+		</div>
+		<div class="game" data-rows={JSON.stringify(rows)} data-lang={other}>
+			<div class="deck">
+				<div class="flip">
+					<div class="face front">
+						<p class="step"></p>
+						<p class="term" lang="en"></p>
+						<div class="answers"><button type="button"></button><button type="button"></button></div>
+					</div>
+					<div class="face back" aria-live="polite">
+						<p class="verdict"></p>
+						<p class="term" lang="en"></p>
+						<p class="label">{c.traps.contract}</p>
+						<p class="right" lang={other}></p>
+						<p class="hint"></p>
+						<button class="btn ink go" type="button"></button>
+					</div>
+				</div>
+			</div>
+			<div class="ref" aria-hidden="true">
+				<img class="ok" src="/tarjima/s/boy-show.webp" alt="" width="445" height="700" loading="lazy" />
+				<img class="no" src="/tarjima/s/boy-card.webp" alt="" width="438" height="700" loading="lazy" />
+			</div>
+			<ol class="marks" aria-hidden="true">{rows.map(() => <li />)}</ol>
+		</div>
+		<details>
+			<summary>{c.traps.list}</summary>
+			<table>
+				<thead><tr>{c.traps.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+				<tbody>
+					{rows.map((r) => (
+						<tr>
+							<th scope="row" lang="en">{r.en}</th>
+							<td lang={other}><s>{r.word}</s>{r.wordNote && <small lang="en">{r.wordNote}</small>}</td>
+							<td lang={other}><b>{r.right}</b>{r.rightNote && <small lang="en">{r.rightNote}</small>}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</details>
+		<p class="gloss">{c.traps.glossary}</p>
+	</div>
+</section>

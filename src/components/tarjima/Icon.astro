@@ -1,0 +1,17 @@
+---
+/** Значки страницы: одна толщина линии, скруглённые концы. */
+interface Props {
+	name: 'play' | 'sound' | 'mute' | 'mic' | 'share' | 'undo';
+	size?: number;
+}
+const { name, size = 24 } = Astro.props;
+---
+
+<svg class={`ico ico-${name}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+	{name === 'play' && <path d="M7 4.5v15L19.5 12z" fill="currentColor" />}
+	{name === 'sound' && <><path d="M4 9.5v5h3.6l4.4 4v-13l-4.4 4z" fill="currentColor" /><path d="M15.6 9a4.4 4.4 0 0 1 0 6M18.2 6.2a8.4 8.4 0 0 1 0 11.6" /></>}
+	{name === 'mute' && <><path d="M4 9.5v5h3.6l4.4 4v-13l-4.4 4z" fill="currentColor" /><path d="m16 9.5 5 5m0-5-5 5" /></>}
+	{name === 'mic' && <><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></>}
+	{name === 'share' && <path d="M12 15V4m0 0L7.8 8.2M12 4l4.2 4.2M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />}
+	{name === 'undo' && <path d="M4.5 5v5h5M5 10a7.5 7.5 0 1 1-.6 5" />}
+</svg>

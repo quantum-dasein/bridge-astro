@@ -1,0 +1,39 @@
+---
+/** Окно на стадион: посетитель пишет фразу, зять переводит как умеет. */
+import Banner from './Banner.astro';
+import Icon from './Icon.astro';
+import type { Copy, TarjimaLang } from '../../data/tarjima';
+
+interface Props {
+	c: Copy;
+	lang: TarjimaLang;
+}
+const { c, lang } = Astro.props;
+---
+
+<section class="check" id="check" data-window="check">
+	<div class="pin">
+		<p class="reply" aria-live="polite" hidden><b lang="uz">{c.check.groom}</b>{c.check.gloss && <span>{c.check.gloss}</span>}</p>
+		<div class="copy">
+			<Banner lines={c.check.title} class="one" />
+			<p class="lead">{c.check.lead}</p>
+			<form class="ask">
+				<label class="vh" for="phrase">{c.check.label}</label>
+				<input id="phrase" name="phrase" maxlength="90" autocomplete="off" enterkeyhint="send" placeholder={c.check.label} lang={lang} />
+				<button class="btn gold" type="submit">{c.check.say}</button>
+			</form>
+			<ul class="picks">
+				{c.check.picks.map((p, i) => <li><button type="button" data-pick={i}>{p.text}</button></li>)}
+			</ul>
+			<div class="after" hidden>
+				<p class="truth" aria-live="polite"></p>
+				<p class="acts">
+					<button class="btn gold hear" type="button">{c.check.hear}</button>
+					<a class="btn gold book" href="#apply" hidden>{c.check.book}</a>
+					<button class="btn line share" type="button"><Icon name="share" size={20} /><span>{c.check.share}</span></button>
+				</p>
+			</div>
+			<p class="fine">{c.check.note}</p>
+		</div>
+	</div>
+</section>

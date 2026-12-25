@@ -1,0 +1,45 @@
+---
+/** Заявка: слева или сверху видно стадион, анкета лежит на кремовом листе. */
+import Banner from './Banner.astro';
+import type { Copy, TarjimaLang } from '../../data/tarjima';
+
+interface Props {
+	c: Copy;
+	lang: TarjimaLang;
+	email: string;
+	phone: string;
+	privacy: string;
+}
+const { c, lang, email, phone, privacy } = Astro.props;
+---
+
+<section class="apply" id="apply" data-window="form">
+	<div class="gap" aria-hidden="true"></div>
+	<div class="sheet">
+		<img class="lean" src="/tarjima/s/boy-down.webp" alt="" width="525" height="760" loading="lazy" decoding="async" />
+		<form id="request" method="POST" action="/api/apply" data-sending={c.form.sending} data-sent={c.form.sent} data-failed={c.form.failed} data-missing={c.form.missing} data-email={email} data-phone={phone} novalidate>
+			<Banner lines={c.form.title} />
+			<p class="big">{c.form.lead}</p>
+			<input type="hidden" name="source" value={`Tarjima (${lang.toUpperCase()})`} />
+			<div class="pair">
+				<label>{c.form.name}<input name="name" autocomplete="name" required aria-describedby="form-note" /></label>
+				<label>{c.form.contact}<input name="contact" autocomplete="tel" required aria-describedby="form-note" /></label>
+			</div>
+			<fieldset class="chips">
+				<legend>{c.form.event}</legend>
+				{c.form.events.map((o, i) => <label><input type="radio" name="event" value={o} checked={i === 0} /><span>{o}</span></label>)}
+			</fieldset>
+			<fieldset class="chips">
+				<legend>{c.form.languages}</legend>
+				{c.form.languageOptions.map((o) => <label><input type="checkbox" name="languages" value={o} /><span>{o}</span></label>)}
+			</fieldset>
+			<label>{c.form.role}<input name="role" autocomplete="organization" /></label>
+			<label>{c.form.message}<textarea name="message" rows="3" placeholder={c.form.messageHint}></textarea></label>
+			<!-- Ловушка для ботов, как в остальных формах сайта: /api/apply помечает, а не выбрасывает. -->
+			<input class="vh" type="text" name="hp_ref" tabindex="-1" autocomplete="off" aria-hidden="true" />
+			<button class="btn ink" type="submit">{c.form.submit}</button>
+			<p class="state" id="form-note" role="status" aria-live="polite"></p>
+			<p class="fine">{c.form.privacy} <a href={privacy}>{c.form.privacyLink}</a>.</p>
+		</form>
+	</div>
+</section>

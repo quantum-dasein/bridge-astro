@@ -1,0 +1,67 @@
+---
+/** Экран телефона, в который влетела камера: как это работает, с живым примером. */
+import Banner from './Banner.astro';
+import Icon from './Icon.astro';
+import { samples, type Copy, type TarjimaLang } from '../../data/tarjima';
+
+interface Props {
+	c: Copy;
+	lang: TarjimaLang;
+}
+const { c, lang } = Astro.props;
+const all: TarjimaLang[] = ['uz', 'ru', 'en'];
+// Говорят на языке страницы, на английской — по-английски: так пример понятен сразу.
+const src = lang;
+const out = all.filter((l) => l !== src);
+---
+
+<section class="how" id="how">
+	<div class="wide">
+		<Banner lines={c.how.title} />
+		<div class="demo" data-src={src}>
+			<div class="speech">
+				<p class="big">{c.how.lead}</p>
+				<fieldset class="pick">
+					<legend class="vh">{c.how.speech}</legend>
+					{all.map((l) => (
+						<label><input type="radio" name="speech" value={l} checked={l === src} /><span>{c.how.names[l]}</span></label>
+					))}
+				</fieldset>
+				<div class="mic">
+					<span class="dot"><Icon name="mic" size={26} /></span>
+					<svg class="wave" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+						{Array.from({ length: 33 }, (_, i) => <rect x={i * 6.1 + 1} y="0" width="3" height="40" rx="1.5" style={`--i:${i};--h:${(0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43))).toFixed(2)}`} />)}
+					</svg>
+					<p class="words" lang={src} data-i="0">{samples[0][src]}</p>
+				</div>
+				<p class="acts more">
+					<button class="btn ink" type="button" data-next><Icon name="undo" size={20} />{c.how.next}</button>
+				</p>
+				<p class="fine">{c.how.sample}</p>
+			</div>
+			<div class="phones" aria-live="polite">
+				{out.map((l, i) => (
+					<figure class={`phone p${i}`} data-lang={l}>
+						<div class="glass">
+							<p class="bar"><span class="on" /><span class="st">{c.how.live[l]}</span><span class="brand">Tarjima</span></p>
+							<div class="feed">
+								<p class="row old" lang={l} data-i="2"><span class="tx">{samples[2][l]}</span></p>
+								<p class="row old" lang={l} data-i="3"><span class="tx">{samples[3][l]}</span></p>
+								<p class="row now" lang={l} data-i="0"><span class="tx">{samples[0][l]}</span><span class="or" lang={src}>{samples[0][src]}</span></p>
+							</div>
+						</div>
+						<figcaption>{c.how.reads[l]}</figcaption>
+					</figure>
+				))}
+				<button class="abc" type="button" aria-pressed="false"><span>{c.how.script[0]}</span><i /><span>{c.how.script[1]}</span></button>
+			</div>
+		</div>
+		<div class="steps">
+			<h3 class="vh">{c.how.stepsTitle}</h3>
+			<ol>
+				{c.how.steps.map((s) => <li><h4>{s.title}</h4><p>{s.text}</p></li>)}
+			</ol>
+			<p class="places">{c.how.note}</p>
+		</div>
+	</div>
+</section>

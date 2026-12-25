@@ -1,0 +1,17 @@
+---
+/**
+ * Заголовок-транспарант. Строки одной ширины: шрифт резиновый, и каждая
+ * строка растягивается начертанием, а не масштабом. Точную ширину считает
+ * скрипт banner.ts, без него заголовок стоит обычным кеглем.
+ */
+interface Props {
+	lines: readonly string[];
+	id?: string;
+	class?: string;
+}
+const { lines, id, class: cls } = Astro.props;
+---
+
+<h2 class:list={['ban', cls]} id={id} aria-label={lines.join(' ').replace(/- /g, '-')}>
+	{lines.map((l) => <span class="ln" aria-hidden="true"><span>{l}</span></span>)}
+</h2>

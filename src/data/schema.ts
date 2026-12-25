@@ -209,7 +209,7 @@ export function tarjimaSchema(
 	lang: Lang,
 	name: string,
 	description: string,
-	video?: { name: string; description: string; contentUrl: string; thumbnailUrl: string; uploadDate: string; duration: string }
+	videos: { id: string; name: string; description: string; contentUrl: string; thumbnailUrl: string; uploadDate: string; duration: string }[] = []
 ) {
 	const url = `${SITE}/tarjima/${lang === 'ru' ? '' : `${lang}/`}`;
 	return {
@@ -223,7 +223,7 @@ export function tarjimaSchema(
 				name: 'Tarjima',
 				description,
 				url,
-				serviceType: 'Live translation subtitles for FIDIC training and project meetings',
+				serviceType: 'Live translation subtitles for negotiations, project meetings and FIDIC training',
 				provider: { '@id': ORG_ID },
 				areaServed: { '@type': 'Country', name: 'Uzbekistan' },
 				availableLanguage: ['uz', 'ru', 'en'],
@@ -238,18 +238,14 @@ export function tarjimaSchema(
 				isPartOf: { '@id': `${SITE}/#website` },
 				about: { '@id': `${url}#service` },
 			},
-			...(video
-				? [
-						{
-							'@type': 'VideoObject',
-							'@id': `${url}#video-object`,
-							...video,
-							contentUrl: SITE + video.contentUrl,
-							thumbnailUrl: SITE + video.thumbnailUrl,
-							publisher: { '@id': ORG_ID },
-						},
-					]
-				: []),
+			...videos.map(({ id, ...video }) => ({
+				'@type': 'VideoObject',
+				'@id': `${url}#${id}`,
+				...video,
+				contentUrl: SITE + video.contentUrl,
+				thumbnailUrl: SITE + video.thumbnailUrl,
+				publisher: { '@id': ORG_ID },
+			})),
 		],
 	};
 }
