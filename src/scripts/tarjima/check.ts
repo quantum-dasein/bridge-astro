@@ -43,7 +43,7 @@ export function check(d: Data) {
 		},
 		enter(s) {
 			s.jump(0);
-			s.set(state === 'idle' ? board(c.start, 'guest') : state === 'guest' ? s.guest(text).at(-1)! : state === 'right' ? board(known()!.b, 'tarjima') : board(c.later, 'gold'));
+			s.set(state === 'idle' ? board(c.start, 'guest') : state === 'guest' ? s.guest(text).pop()! : state === 'right' ? board(known()!.b, 'tarjima') : board(c.later, 'gold'));
 			s.setMood(state === 'right' ? 'b' : 'a');
 		},
 		tap(s, x, y) { const h = s.hitWall(x, y); if (h) { s.ripple(h[0], h[1]); play('hit'); } },
@@ -155,7 +155,8 @@ async function picture(s: NonNullable<ReturnType<typeof hall>>, text: string, gr
 	const w = Math.max(c.measureText(groom).width, 200) + 76, h = gloss ? 146 : 108, cx = Math.min(W - w / 2 - 24, Math.max(w / 2 + 24, x)), top = y - h - 34;
 	c.fillStyle = '#fff';
 	c.beginPath();
-	c.roundRect(cx - w / 2, top, w, h, 30);
+	// До iOS 16 скруглять прямоугольник холст не умел: там углы останутся прямыми.
+	if ('roundRect' in c) c.roundRect(cx - w / 2, top, w, h, 30); else (c as CanvasRenderingContext2D).rect(cx - w / 2, top, w, h);
 	c.moveTo(x - 26, top + h - 1);
 	c.lineTo(x + 26, top + h - 1);
 	c.lineTo(x, top + h + 28);
